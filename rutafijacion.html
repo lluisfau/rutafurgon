@@ -526,13 +526,22 @@ document.addEventListener('click',function(event){
             alert('Abre este marcador cuando estés dentro de Cronos (planning.alphapublicidad.com/site/fixations).');
             return;
           }
-          const rows = Array.from(document.querySelectorAll('table tbody tr'));
-          const selected = rows.filter(tr => {
-            const cb = tr.querySelector('input[type="checkbox"]');
-            return cb && cb.checked;
-          });
+          function collectCheckedRows(doc){
+            const out = [];
+            doc.querySelectorAll('input[type="checkbox"]:checked').forEach(cb => {
+              const tr = cb.closest('tr');
+              if(tr && tr.querySelectorAll('td').length >= 5 && !tr.querySelector('th')) out.push(tr);
+            });
+            return out;
+          }
+          let selected = collectCheckedRows(document);
           if(!selected.length){
-            alert('Marca primero con el cuadradito azul (☑) las vallas que quieres mandar a Ruta Fijación.');
+            document.querySelectorAll('iframe').forEach(ifr => {
+              try{ if(ifr.contentDocument) selected = selected.concat(collectCheckedRows(ifr.contentDocument)); }catch(e){}
+            });
+          }
+          if(!selected.length){
+            alert('No detecto filas marcadas. Marca con ☑ las vallas que quieres mandar a Ruta Fijación.');
             return;
           }
           const banner = document.createElement('div');
@@ -542,12 +551,11 @@ document.addEventListener('click',function(event){
           const results = [];
           for(let i=0; i<selected.length; i++){
             const tr = selected[i];
-            const tds = tr.querySelectorAll('td');
-            if(tds.length < 7) continue;
+            const tds = Array.from(tr.querySelectorAll('td'));
+            const soporteLink = tr.querySelector('a[href*="soporte"], a[href*="support"], td:nth-child(3) a, a');
+            const soporteTxt = soporteLink ? soporteLink.innerText.replace(/\\s+/g,' ').trim() : (tds[2]?.innerText || '').replace(/\\s+/g,' ').trim();
             const nueva = (tds[1]?.innerText || '').replace(/\\s+/g,' ').trim();
-            const soporteLink = tds[2]?.querySelector('a');
-            const soporteTxt = (tds[2]?.innerText || '').replace(/\\s+/g,' ').trim();
-            const tipo = (tds[7]?.innerText || '').replace(/\\s+/g,' ').trim();
+            const tipo = (tds[7]?.innerText || tds[tds.length - 2]?.innerText || '').replace(/\\s+/g,' ').trim();
             const cronosUrl = soporteLink ? soporteLink.href : '';
             let lat = null, lng = null, numero = '', fotoUrl = '';
             if(cronosUrl){
@@ -585,7 +593,7 @@ document.addEventListener('click',function(event){
           }
           banner.remove();
           if(!results.length){
-            alert('No se pudieron leer coordenadas de las filas marcadas. Asegúrate de marcar las filas con ☑.');
+            alert('Se encontraron ' + selected.length + ' filas marcadas, pero no se pudieron extraer coordenadas del enlace de soporte.');
             return;
           }
           const payload = encodeURIComponent(JSON.stringify(results));
