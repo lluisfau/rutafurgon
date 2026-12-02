@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="es"><head><script>(function(){
+function slug(s){
+  try{return s.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,'').replace(/\s+/g,'-');}
+  catch(e){return s.trim().toLowerCase().replace(/[^a-z0-9\s_-]/g,'').replace(/\s+/g,'-');}
+}
+function findHashTarget(hash){
+  if(!hash||hash==='#')return null;
+  var raw=hash.charAt(0)==='#'?hash.slice(1):hash;
+  var dec=raw;
+  try{dec=decodeURIComponent(raw);}catch(e){}
+  var el=document.getElementById(raw)||document.getElementById(dec);
+  if(el)return el;
+  try{
+    if(typeof CSS!=='undefined'&&CSS.escape){
+      el=document.querySelector('[name="'+CSS.escape(raw)+'"]')||
+         document.querySelector('[name="'+CSS.escape(dec)+'"]');
+    }else{
+      var named=document.getElementsByName(raw);
+      if(named&&named.length>0)return named[0];
+    }
+  }catch(e){}
+  if(el)return el;
+  var targetSlug=slug(dec);
+  if(targetSlug){
+    var headings=document.querySelectorAll('h1,h2,h3,h4,h5,h6');
+    for(var i=0;i<headings.length;i++){
+      if(slug(headings[i].textContent||'')===targetSlug)return headings[i];
+    }
+  }
+  return null;
+}
+function getInPageHash(a,href){
+  if(href.charAt(0)==='#')return href;
+  try{
+    var u=new URL(href,window.location.href);
+    if(u.hash&&u.origin===window.location.origin&&u.pathname===window.location.pathname){
+      return u.hash;
+    }
+  }catch(e){}
+  return null;
+}
+function findAnchor(target){
+  var el=target instanceof Element?target:(target&&target.parentElement?target.parentElement:null);
+  return el&&typeof el.closest==='function'?el.closest('a'):null;
+}
+function configureAnchor(a){
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  if(getInPageHash(a,href)!==null)return;
+  var t=a.getAttribute('target');
+  if(!t||t.toLowerCase()!=='_blank'){a.setAttribute('target','_blank');}
+  if(!a.getAttribute('rel')){a.setAttribute('rel','noopener noreferrer');}
+}
+function configureAllAnchors(){
+  var anchors=document.querySelectorAll('a[href]');
+  for(var i=0;i<anchors.length;i++){configureAnchor(anchors[i]);}
+}
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',configureAllAnchors,{once:true});
+}else{
+  configureAllAnchors();
+}
+document.addEventListener('click',function(event){
+  var a=findAnchor(event.target);
+  if(a)configureAnchor(a);
+},{capture:true});
+document.addEventListener('click',function(event){
+  if(event.defaultPrevented)return;
+  var a=findAnchor(event.target);
+  if(!a)return;
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  var hash=getInPageHash(a,href);
+  if(hash===null)return;
+  event.preventDefault();
+  if(hash==='#'){window.scrollTo({top:0,behavior:'smooth'});return;}
+  var targetEl=findHashTarget(hash);
+  if(targetEl){targetEl.scrollIntoView({behavior:'smooth',block:'start'});}
+});
+})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Ruta Fijación">
+  <title>Ruta Fijación · Vallas, Coordenadas y Cronos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    #map { height: 360px; width: 100%; z-index: 10; }
+    @media (min-width: 1024px) { #map { height: 430px; } }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.sticky{position:sticky}.inset-0{inset:0px}.bottom-4{bottom:1rem}.right-4{right:1rem}.top-0{top:0px}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-4{margin-bottom:1rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-2\.5{height:0.625rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-9{height:2.25rem}.max-h-\[90vh\]{max-height:90vh}.max-h-\[92vh\]{max-height:92vh}.min-h-screen{min-height:100vh}.min-h-\[140px\]{min-height:140px}.w-2\.5{width:0.625rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-9{width:2.25rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-7xl{max-width:80rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.list-inside{list-style-position:inside}.list-decimal{list-style-type:decimal}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254 / var(--tw-border-opacity, 1))}.border-blue-200\/80{border-color:rgb(191 219 254 / 0.8)}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-rose-800\/60{border-color:rgb(159 18 57 / 0.6)}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\/80{border-color:rgb(226 232 240 / 0.8)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-amber-600{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-blue-50\/50{background-color:rgb(239 246 255 / 0.5)}.bg-blue-50\/70{background-color:rgb(239 246 255 / 0.7)}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-50\/40{background-color:rgb(236 253 245 / 0.4)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-rose-950\/70{background-color:rgb(76 5 25 / 0.7)}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/60{background-color:rgb(15 23 42 / 0.6)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pr-1{padding-right:0.25rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-blue-900{--tw-text-opacity:1;color:rgb(30 58 138 / var(--tw-text-opacity, 1))}.text-blue-950{--tw-text-opacity:1;color:rgb(23 37 84 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-950{--tw-text-opacity:1;color:rgb(2 44 34 / var(--tw-text-opacity, 1))}.text-rose-200{--tw-text-opacity:1;color:rgb(254 205 211 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:bg-amber-400:hover{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-700:hover{--tw-bg-opacity:1;background-color:rgb(180 83 9 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-500:hover{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-900:hover{--tw-bg-opacity:1;background-color:rgb(136 19 55 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-900:hover{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-blue-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(59 130 246 / var(--tw-ring-opacity, 1))}.focus\:ring-emerald-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(16 185 129 / var(--tw-ring-opacity, 1))}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 1024px){.lg\:sticky{position:sticky}.lg\:top-20{top:5rem}.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-6{grid-template-columns:repeat(6, minmax(0, 1fr))}}</style></head>
+<body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Toast de notificaciones -->
+  <div id="toastBox" class="fixed bottom-4 right-4 z-50 hidden max-w-sm px-4 py-3 rounded-xl shadow-lg text-sm font-semibold text-white transition-all"></div>
+
+  <!-- Modal Conector Cronos (Marcador Mágico) -->
+  <div id="cronosConnectorModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-2xl w-full p-5 space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-100 text-amber-800">Conector directo</span>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">Conectar Cronos con Ruta Fijación en 1 toque</h3>
+          <p class="text-xs text-slate-600 mt-0.5">
+            Marca en Cronos las vallas que quieres hacer hoy con su checkbox azul (☑), toca el marcador mágico y se cargarán aquí automáticamente con coordenadas, imagen a poner y enlace a foto.
+          </p>
+        </div>
+        <button id="btnCloseCronosModal" type="button" class="px-2.5 py-1 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg">
+          Cerrar
+        </button>
+      </div>
+
+      <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+        <div class="text-xs font-bold text-slate-800">1. Copia este código del Marcador Mágico:</div>
+        <textarea id="cronosBookmarkletTextarea" rows="4" readonly="" class="w-full p-2.5 text-[11px] font-mono bg-white border border-slate-300 rounded-xl focus:outline-none text-slate-700"></textarea>
+        <button id="btnCopyBookmarklet" type="button" class="w-full py-2.5 px-4 bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs transition">
+          📋 Copiar código del Marcador Mágico
+        </button>
+      </div>
+
+      <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200 space-y-2 text-xs text-slate-700">
+        <div class="font-bold text-blue-950">2. Cómo guardarlo en Chrome de tu móvil (solo se hace 1 vez):</div>
+        <ol class="list-decimal list-inside space-y-1.5 leading-relaxed">
+          <li>Estando en esta página, toca los <strong>tres puntitos (⋮)</strong> de Chrome y pulsa la <strong>estrella (☆)</strong> para añadirla a marcadores.</li>
+          <li>Justo abajo te saldrá un aviso <strong>"Guardado en marcadores · Editar"</strong> → toca en <strong>Editar</strong> (o entra en Marcadores → Editar).</li>
+          <li>En <strong>Nombre</strong> pon: <code class="bg-white px-1.5 py-0.5 rounded border border-blue-200 font-bold">Mandar a Ruta Fijación</code></li>
+          <li>En <strong>URL</strong> borra lo que hay, <strong>pega el código</strong> que acabas de copiar y dale atrás para guardar.</li>
+        </ol>
+        <div class="pt-1 border-t border-blue-200/80 font-semibold text-blue-900">
+          3. Uso diario: Entra a Cronos, marca con ☑ las vallas de hoy, toca la barra de direcciones de Chrome, escribe <strong>"Mandar"</strong> y toca el marcador con estrella. ¡Listo!
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal para Guardar Ruta con Nombre -->
+  <div id="saveRouteModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full p-5 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Guardar Ruta con Nombre</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Asigna un nombre o código (si ya existe, se actualizará).</p>
+        </div>
+        <button id="btnCloseSaveModal" type="button" class="px-2.5 py-1 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg">
+          Cerrar
+        </button>
+      </div>
+      <div>
+        <label for="saveRouteNameInput" class="block text-xs font-bold text-slate-700 mb-1">Nombre de la ruta *</label>
+        <input id="saveRouteNameInput" type="text" placeholder="Ej. Vallas Lleida + Igualada" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+      <div class="flex justify-end gap-2">
+        <button id="btnConfirmSaveRoute" type="button" class="px-4 py-2 text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white rounded-xl transition">
+          Guardar en biblioteca
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal para Recuperar Rutas Guardadas -->
+  <div id="routesLibraryModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-2xl w-full p-5 space-y-4 max-h-[90vh] flex flex-col">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Biblioteca de Rutas Guardadas</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Busca por <strong>nombre</strong> o escribe su <strong>número (#)</strong> y pulsa Enter o Cargar.</p>
+        </div>
+        <button id="btnCloseLibraryModal" type="button" class="px-2.5 py-1 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg">
+          Cerrar
+        </button>
+      </div>
+
+      <div class="flex gap-2">
+        <input id="librarySearchInput" type="text" placeholder="Escribe #1, #2... o el nombre de la ruta..." class="flex-1 px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <button id="btnLoadBySearchMatch" type="button" class="px-4 py-2 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl transition">
+          Cargar selección
+        </button>
+      </div>
+
+      <div id="savedRoutesListContainer" class="flex-1 overflow-y-auto space-y-2 pr-1 min-h-[140px]"></div>
+
+      <div class="pt-2 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <span class="text-[11px] text-slate-500">Respaldo portable en texto JSON:</span>
+        <div class="flex items-center gap-2">
+          <button id="btnExportLibraryJson" type="button" class="px-3 py-1.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg transition">
+            Copiar respaldo de rutas
+          </button>
+          <button id="btnImportLibraryJson" type="button" class="px-3 py-1.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg transition">
+            Pegar respaldo
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de respaldo -->
+  <div id="backupModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-xl w-full p-5 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 id="backupModalTitle" class="text-base font-bold text-slate-900">Respaldo</h3>
+          <p id="backupModalDesc" class="text-xs text-slate-600 mt-1"></p>
+        </div>
+        <button id="btnCloseBackupModal" type="button" class="px-2.5 py-1 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg">
+          Cerrar
+        </button>
+      </div>
+      <textarea id="backupModalTextarea" rows="8" class="w-full p-3 text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+      <div class="flex flex-wrap items-center justify-end gap-2">
+        <button id="btnCopyModalText" type="button" class="px-4 py-2 text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white rounded-xl transition">
+          Copiar todo al portapapeles
+        </button>
+        <button id="btnApplyRestoreCode" type="button" class="hidden px-4 py-2 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl transition">
+          Importar respaldo ahora
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra superior -->
+  <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center font-extrabold text-white shadow-inner">
+          RF
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">Ruta Fijación · Vallas &amp; Cronos</h1>
+          <p class="text-[11px] text-slate-400">Coordenadas exactas · Cartel a fijar · GPS &amp; Maps</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btnOpenCronosConnector" type="button" class="px-3 py-1.5 text-xs font-extrabold bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl shadow-xs transition">
+          ⚡ Conectar Cronos
+        </button>
+        <button id="btnSaveRoute" type="button" class="px-3 py-1.5 text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl border border-slate-700 transition">
+          Guardar ruta
+        </button>
+        <button id="btnRestoreRoute" type="button" class="px-3 py-1.5 text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl border border-slate-700 transition">
+          Recuperar guardada
+        </button>
+        <button id="btnClearAll" type="button" class="px-3 py-1.5 text-xs font-semibold bg-rose-950/70 hover:bg-rose-900 text-rose-200 rounded-xl border border-rose-800/60 transition">
+          Limpiar
+        </button>
+        <button id="btnDownloadApp" type="button" class="px-3.5 py-1.5 text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl shadow-sm transition">
+          Guardar archivo HTML
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Resumen superior de totales -->
+  <section class="bg-white border-b border-slate-200 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 py-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 block">Paradas / Vallas</span>
+        <span id="statStops" class="text-lg sm:text-xl font-extrabold text-slate-900">0</span>
+      </div>
+      <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 block">Distancia total</span>
+        <span id="statDistance" class="text-lg sm:text-xl font-extrabold text-blue-700">0 km</span>
+      </div>
+      <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 block">Conducción (c/ tráfico)</span>
+        <span id="statDriveTime" class="text-lg sm:text-xl font-extrabold text-slate-900">0 min</span>
+      </div>
+      <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 block">Fijación / Trabajo</span>
+        <span id="statWorkTime" class="text-lg sm:text-xl font-extrabold text-amber-700">0 min</span>
+      </div>
+      <div class="bg-blue-50 rounded-xl p-3 border border-blue-200">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700 block">Total Jornada</span>
+        <span id="statTotalTime" class="text-lg sm:text-xl font-extrabold text-blue-950">0 min</span>
+      </div>
+      <div class="bg-emerald-50 rounded-xl p-3 border border-emerald-200">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 block">Fin Estimado</span>
+        <span id="statEndTime" class="text-lg sm:text-xl font-extrabold text-emerald-950">--:--</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenido principal -->
+  <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-1">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- COLUMNA IZQUIERDA -->
+      <div class="lg:col-span-7 space-y-6">
+
+        <!-- 1. Parámetros -->
+        <section class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+          <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+            1. Parámetros de Jornada y Tráfico
+          </h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="startTimeInput" class="block text-xs font-bold text-slate-700 mb-1">Hora de salida</label>
+              <input id="startTimeInput" type="time" value="08:00" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+
+            <div>
+              <label for="trafficPresetSelect" class="block text-xs font-bold text-slate-700 mb-1">Escenario de tráfico</label>
+              <select id="trafficPresetSelect" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="0">Fluido (+0%)</option>
+                <option value="10" selected="">Normal (+10%)</option>
+                <option value="25">Hora punta (+25%)</option>
+                <option value="45">Denso / Obras (+45%)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="trafficCustomInput" class="block text-xs font-bold text-slate-700 mb-1">Ajuste tráfico manual (%)</label>
+              <input id="trafficCustomInput" type="number" min="0" max="200" step="5" value="10" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+            <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+              <input id="roundTripCheckbox" type="checkbox" class="w-4 h-4 rounded text-blue-600 focus:ring-blue-500">
+              <span class="text-xs sm:text-sm font-semibold text-slate-700">Incluir regreso al punto de origen al finalizar</span>
+            </label>
+            <span class="text-[11px] text-slate-500 hidden sm:inline">Autoguardado activo</span>
+          </div>
+        </section>
+
+        <!-- 2. Añadir ubicación / Valla -->
+        <section class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+              2. Añadir Valla / Ubicación Manual
+            </h2>
+            <button id="btnLoadExample" type="button" class="px-2.5 py-1 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition">
+              Cargar ejemplo vallas
+            </button>
+          </div>
+
+          <form id="addStopForm" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="stopNameInput" class="block text-xs font-bold text-slate-700 mb-1">Nº Valla y Ubicación</label>
+                <input id="stopNameInput" type="text" placeholder="Ej. 2620 (B) · N240 Junto CLH Lleida" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+              </div>
+              <div>
+                <label for="combinedCoordsInput" class="block text-xs font-bold text-slate-700 mb-1">Pegar Lat, Lng juntas (rápido)</label>
+                <input id="combinedCoordsInput" type="text" placeholder="Ej. 41.617260, 0.661946" class="w-full px-3 py-2 text-sm font-mono bg-blue-50/50 border border-blue-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-3">
+              <div>
+                <label for="newCreatividadInput" class="block text-xs font-bold text-emerald-700 mb-1">Imagen / Campaña a poner</label>
+                <input id="newCreatividadInput" type="text" placeholder="Ej. BRICODEPOT SUELO VINÍLICO" class="w-full px-3 py-2 text-xs bg-emerald-50/40 border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div>
+                <label for="latInput" class="block text-xs font-bold text-slate-700 mb-1">Latitud *</label>
+                <input id="latInput" type="number" step="any" required="" placeholder="41.617260" class="w-full px-3 py-2 text-sm font-mono bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+              </div>
+              <div>
+                <label for="lngInput" class="block text-xs font-bold text-slate-700 mb-1">Longitud *</label>
+                <input id="lngInput" type="number" step="any" required="" placeholder="0.661946" class="w-full px-3 py-2 text-sm font-mono bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+              </div>
+              <div>
+                <label for="supportTypeInput" class="block text-xs font-bold text-slate-700 mb-1">Material / Tipo</label>
+                <input id="supportTypeInput" type="text" placeholder="Papel / Lona" value="Papel" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+              </div>
+              <div>
+                <label for="workMinsInput" class="block text-xs font-bold text-slate-700 mb-1">Minutos fijación</label>
+                <input id="workMinsInput" type="number" min="0" max="600" step="5" value="25" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-2.5 px-4 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm rounded-xl shadow-sm transition">
+              + Añadir valla a la ruta
+            </button>
+          </form>
+        </section>
+
+        <!-- 3. Itinerario -->
+        <section class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+                3. Itinerario de Vallas y Tiempos
+              </h2>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Cambia el número (#) para reordenar, consulta la imagen a fijar o abre la foto en Cronos.
+              </p>
+            </div>
+            <span id="routeStatusBadge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">
+              Añade al menos 2 puntos
+            </span>
+          </div>
+
+          <div id="stopsListContainer" class="space-y-3"></div>
+        </section>
+      </div>
+
+      <!-- COLUMNA DERECHA -->
+      <div class="lg:col-span-5 space-y-6 lg:sticky lg:top-20">
+
+        <!-- Mapa -->
+        <section class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200">
+          <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Mapa Interactivo (Toca para añadir pin)</span>
+            <span class="text-[11px] text-slate-500">Verde: Origen · Azul: Valla · Rojo: Fin</span>
+          </div>
+          <div id="map"></div>
+        </section>
+
+        <!-- 4. Google Maps + GPS -->
+        <section class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+              4. Navegar con Google Maps
+            </h2>
+            <span id="activeLegBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200">
+              Tramo 1
+            </span>
+          </div>
+
+          <div id="gpsAutoModePanel" class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-800">📡 Detección GPS (Llegar y al irte, pasar a la siguiente)</span>
+              <span id="gpsStatusBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-200 text-slate-700">GPS apagado</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <label class="text-[11px] font-semibold text-slate-600">
+                Radio llegada (m)
+                <input id="gpsArrivalRadiusInput" type="number" min="20" max="1500" step="10" value="100" class="mt-0.5 w-full px-2 py-1 text-xs font-mono bg-white border border-slate-300 rounded-lg">
+              </label>
+              <label class="text-[11px] font-semibold text-slate-600">
+                Radio salida (m)
+                <input id="gpsDepartureRadiusInput" type="number" min="20" max="2000" step="5" value="30" class="mt-0.5 w-full px-2 py-1 text-xs font-mono bg-white border border-slate-300 rounded-lg">
+              </label>
+            </div>
+            <label class="inline-flex items-center gap-2 text-[11px] font-semibold text-slate-700 cursor-pointer select-none">
+              <input id="gpsAutoOpenMapsCheckbox" type="checkbox" checked="" class="w-3.5 h-3.5 rounded text-emerald-600">
+              <span>Abrir automáticamente Google Maps al pasar a la siguiente</span>
+            </label>
+            <div id="gpsLiveTelemetry" class="text-[11px] font-mono text-slate-600 bg-white px-2.5 py-1.5 rounded-lg border border-slate-200">
+              Distancia a destino actual: --
+            </div>
+            <button id="btnToggleGpsWatcher" type="button" class="w-full py-2 px-3 text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl transition">
+              Activar detección GPS automática
+            </button>
+          </div>
+
+          <div id="gmapsExportContainer" class="space-y-2 pt-1"></div>
+        </section>
+
+        <!-- Copia rápida de seguridad -->
+        <section class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-bold text-slate-900">Copia rápida de seguridad (Texto)</h2>
+            <div class="flex items-center gap-2">
+              <button id="btnExportText" type="button" class="px-3 py-1.5 text-xs font-bold bg-slate-800 hover:bg-slate-900 text-white rounded-lg transition">
+                Copiar lista
+              </button>
+              <button id="btnToggleImport" type="button" class="px-3 py-1.5 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg transition">
+                Pegar lista
+              </button>
+            </div>
+          </div>
+          <div id="bulkImportBox" class="hidden space-y-2 pt-1">
+            <textarea id="bulkImportTextarea" rows="5" placeholder="41.617260, 0.661946 | 2620 (B) Lleida | 25" class="w-full p-2.5 text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+            <button id="btnApplyBulkImport" type="button" class="w-full py-2 text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white rounded-xl transition">
+              Cargar estas paradas en la ruta
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const state = {
+      stops: [],
+      legs: [],
+      routeGeometry: null,
+      trafficPercent: 10,
+      roundTrip: false,
+      startTime: '08:00',
+      currentLegIndex: 0,
+      savedRoutes: [],
+      gps: {
+        active: false,
+        watchId: null,
+        arrivedAtCurrentTarget: false,
+        lastDistanceM: null,
+        lastCoords: null,
+        arrivalRadiusM: 100,
+        departureRadiusM: 30,
+        autoOpenMaps: true
+      }
+    };
+
+    const STORAGE_KEY = 'rutafurgon_library_v2';
+    const ACTIVE_SESSION_KEY = 'rutafijacion_active_session_v1';
+    let map = null;
+    let markersLayer = null;
+    let routeLineLayer = null;
+    let initialCleanTemplate = null;
+
+    function buildCronosBookmarkletCode() {
+      const appUrl = window.location.origin + window.location.pathname;
+      const scriptBody = `
+        (async function(){
+          if(!location.hostname.includes('alphapublicidad.com')){
+            alert('Abre este marcador cuando estés dentro de Cronos (planning.alphapublicidad.com/site/fixations).');
+            return;
+          }
+          const rows = Array.from(document.querySelectorAll('table tbody tr'));
+          const selected = rows.filter(tr => {
+            const cb = tr.querySelector('input[type="checkbox"]');
+            return cb && cb.checked;
+          });
+          if(!selected.length){
+            alert('Marca primero con el cuadradito azul (☑) las vallas que quieres mandar a Ruta Fijación.');
+            return;
+          }
+          const banner = document.createElement('div');
+          banner.style.cssText = 'position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:999999;background:#0f172a;color:#fff;padding:12px 18px;border-radius:12px;font-family:sans-serif;font-size:13px;font-weight:bold;box-shadow:0 10px 25px rgba(0,0,0,0.4);';
+          banner.textContent = 'Leyendo ' + selected.length + ' vallas de Cronos...';
+          document.body.appendChild(banner);
+          const results = [];
+          for(let i=0; i<selected.length; i++){
+            const tr = selected[i];
+            const tds = tr.querySelectorAll('td');
+            if(tds.length < 7) continue;
+            const nueva = (tds[1]?.innerText || '').replace(/\\s+/g,' ').trim();
+            const soporteLink = tds[2]?.querySelector('a');
+            const soporteTxt = (tds[2]?.innerText || '').replace(/\\s+/g,' ').trim();
+            const tipo = (tds[7]?.innerText || '').replace(/\\s+/g,' ').trim();
+            const cronosUrl = soporteLink ? soporteLink.href : '';
+            let lat = null, lng = null, numero = '', fotoUrl = '';
+            if(cronosUrl){
+              try{
+                banner.textContent = 'Extrayendo GPS y foto (' + (i+1) + '/' + selected.length + ')...';
+                const html = await (await fetch(cronosUrl)).text();
+                const doc = new DOMParser().parseFromString(html, 'text/html');
+                doc.querySelectorAll('tr').forEach(r => {
+                  const cells = Array.from(r.querySelectorAll('th,td')).map(c => c.textContent.trim());
+                  for(let k=0; k<cells.length-1; k++){
+                    const key = cells[k].toLowerCase();
+                    if(key === 'latitud') lat = parseFloat(cells[k+1].replace(',','.'));
+                    if(key === 'longitud') lng = parseFloat(cells[k+1].replace(',','.'));
+                    if(key === 'número' || key === 'numero') numero = cells[k+1];
+                  }
+                });
+                const img = doc.querySelector('img[src*="soporte"], img[src*="uploads"], .img-thumbnail, img');
+                if(img && img.getAttribute('src')){
+                  fotoUrl = new URL(img.getAttribute('src'), cronosUrl).href;
+                }
+              }catch(e){}
+            }
+            if(lat && lng && !isNaN(lat) && !isNaN(lng)){
+              results.push({
+                name: (numero ? '#' + numero + ' · ' : '') + soporteTxt,
+                lat: Number(lat.toFixed(6)),
+                lng: Number(lng.toFixed(6)),
+                workMinutes: tipo.toLowerCase().includes('lona') ? 40 : 25,
+                newCreatividad: nueva,
+                supportType: tipo,
+                cronosUrl: cronosUrl,
+                photoUrl: fotoUrl
+              });
+            }
+          }
+          banner.remove();
+          if(!results.length){
+            alert('No se pudieron leer coordenadas de las filas marcadas. Asegúrate de marcar las filas con ☑.');
+            return;
+          }
+          const payload = encodeURIComponent(JSON.stringify(results));
+          window.open('${appUrl}#cronos=' + payload, '_blank');
+        })();
+      `.replace(/\s+/g, ' ').trim();
+      return 'javascript:' + encodeURIComponent(scriptBody);
+    }
+
+    function checkIncomingCronosPayload() {
+      const hash = window.location.hash || '';
+      if (!hash.includes('cronos=')) return false;
+      try {
+        const rawPart = hash.split('cronos=')[1].split('&')[0];
+        const decoded = JSON.parse(decodeURIComponent(rawPart));
+        if (Array.isArray(decoded) && decoded.length > 0) {
+          const imported = decoded.map((item, idx) => ({
+            id: `cronos-${Date.now()}-${idx}`,
+            name: item.name || `Valla #${idx + 1}`,
+            lat: Number(item.lat),
+            lng: Number(item.lng),
+            workMinutes: Math.max(0, Number(item.workMinutes) || 25),
+            newCreatividad: item.newCreatividad || '',
+            supportType: item.supportType || '',
+            cronosUrl: item.cronosUrl || '',
+            photoUrl: item.photoUrl || ''
+          }));
+          state.stops = imported;
+          state.currentLegIndex = 0;
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+          return imported.length;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    function persistActiveSession() {
+      try {
+        const snapshot = {
+          stops: state.stops,
+          trafficPercent: state.trafficPercent,
+          roundTrip: state.roundTrip,
+          startTime: state.startTime,
+          currentLegIndex: state.currentLegIndex,
+          updatedAt: Date.now()
+        };
+        localStorage.setItem(ACTIVE_SESSION_KEY, JSON.stringify(snapshot));
+      } catch (e) {}
+    }
+
+    function restoreActiveSessionIfAvailable() {
+      try {
+        const raw = localStorage.getItem(ACTIVE_SESSION_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.stops) || parsed.stops.length === 0) return false;
+
+        state.stops = parsed.stops;
+        state.startTime = parsed.startTime || '08:00';
+        state.trafficPercent = typeof parsed.trafficPercent === 'number' ? parsed.trafficPercent : 10;
+        state.roundTrip = !!parsed.roundTrip;
+        state.currentLegIndex = Math.max(0, parseInt(parsed.currentLegIndex, 10) || 0);
+
+        const startInput = document.getElementById('startTimeInput');
+        const trafficInput = document.getElementById('trafficCustomInput');
+        const roundCheck = document.getElementById('roundTripCheckbox');
+        if (startInput) startInput.value = state.startTime;
+        if (trafficInput) trafficInput.value = state.trafficPercent;
+        if (roundCheck) roundCheck.checked = state.roundTrip;
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function initMap() {
+      if (typeof L === 'undefined') return;
+      map = L.map('map').setView([41.62, 1.55], 8);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap'
+      }).addTo(map);
+
+      routeLineLayer = L.layerGroup().addTo(map);
+      markersLayer = L.layerGroup().addTo(map);
+
+      map.on('click', (e) => {
+        const lat = Number(e.latlng.lat.toFixed(6));
+        const lng = Number(e.latlng.lng.toFixed(6));
+        addStop({
+          name: `Punto mapa #${state.stops.length + 1}`,
+          lat,
+          lng,
+          workMinutes: 25
+        });
+        showToast(`Coordenada añadida desde el mapa: ${lat}, ${lng}`, 'success');
+      });
+    }
+
+    function showToast(msg, type = 'info') {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.className = 'fixed bottom-4 right-4 z-50 max-w-sm px-4 py-3 rounded-xl shadow-lg text-sm font-semibold text-white transition-all';
+      if (type === 'success') box.classList.add('bg-emerald-600');
+      else if (type === 'error') box.classList.add('bg-rose-600');
+      else box.classList.add('bg-slate-800');
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3600);
+    }
+
+    function parseCombinedCoords(raw) {
+      if (!raw) return null;
+      const cleaned = raw.replace(/[()[\]]/g, '').trim();
+      const parts = cleaned.split(/[\s,;]+/).filter(Boolean);
+      if (parts.length < 2) return null;
+      const lat = parseFloat(parts[0]);
+      const lng = parseFloat(parts[1]);
+      if (isNaN(lat) || isNaN(lng)) return null;
+      if (lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
+      return { lat: Number(lat.toFixed(6)), lng: Number(lng.toFixed(6)) };
+    }
+
+    function formatMinutes(totalMins) {
+      const rounded = Math.round(totalMins);
+      if (rounded < 60) return `${rounded} min`;
+      const h = Math.floor(rounded / 60);
+      const m = rounded % 60;
+      return m === 0 ? `${h} h` : `${h} h ${m} min`;
+    }
+
+    function addMinutesToTimeStr(baseHHMM, addMins) {
+      const [hStr, mStr] = (baseHHMM || '08:00').split(':');
+      const startTotal = (parseInt(hStr, 10) || 0) * 60 + (parseInt(mStr, 10) || 0);
+      const endTotal = Math.round(startTotal + addMins);
+      const dayOffset = Math.floor(endTotal / 1440);
+      const wrapped = ((endTotal % 1440) + 1440) % 1440;
+      const hh = String(Math.floor(wrapped / 60)).padStart(2, '0');
+      const mm = String(wrapped % 60).padStart(2, '0');
+      return dayOffset > 0 ? `${hh}:${mm} (+${dayOffset}d)` : `${hh}:${mm}`;
+    }
+
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = ((lat2 - lat1) * Math.PI) / 180;
+      const dLon = ((lon2 - lon1) * Math.PI) / 180;
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos((lat1 * Math.PI) / 180) *
+          Math.cos((lat2 * Math.PI) / 180) *
+          Math.sin(dLon / 2) *
+          Math.sin(dLon / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return R * c * 1.25;
+    }
+
+    function distanceMetersExact(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const dLat = ((lat2 - lat1) * Math.PI) / 180;
+      const dLon = ((lon2 - lon1) * Math.PI) / 180;
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos((lat1 * Math.PI) / 180) *
+          Math.cos((lat2 * Math.PI) / 180) *
+          Math.sin(dLon / 2) *
+          Math.sin(dLon / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return R * c;
+    }
+
+    function addStop({ name, lat, lng, workMinutes = 25, newCreatividad = '', supportType = '', cronosUrl = '', photoUrl = '' }) {
+      state.stops.push({
+        id: `stop-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        name: name || `Valla #${state.stops.length + 1}`,
+        lat: Number(lat),
+        lng: Number(lng),
+        workMinutes: Math.max(0, Number(workMinutes) || 0),
+        newCreatividad,
+        supportType,
+        cronosUrl,
+        photoUrl
+      });
+      calculateRouteAndRender();
+    }
+
+    function moveStopToPosition(fromIndex, targetPos1Based) {
+      const total = state.stops.length;
+      if (total < 2) return;
+      const clampedPos = Math.max(1, Math.min(total, parseInt(targetPos1Based, 10) || (fromIndex + 1)));
+      const toIndex = clampedPos - 1;
+      if (fromIndex === toIndex) {
+        renderStopsList();
+        return;
+      }
+      const [moved] = state.stops.splice(fromIndex, 1);
+      state.stops.splice(toIndex, 0, moved);
+      calculateRouteAndRender();
+      showToast(`Parada movida a la posición #${clampedPos}`, 'info');
+    }
+
+    function moveStopStep(index, delta) {
+      const target = index + delta;
+      if (target < 0 || target >= state.stops.length) return;
+      const [moved] = state.stops.splice(index, 1);
+      state.stops.splice(target, 0, moved);
+      calculateRouteAndRender();
+    }
+
+    function removeStop(index) {
+      state.stops.splice(index, 1);
+      calculateRouteAndRender();
+    }
+
+    function updateStopWorkTime(index, hours, mins) {
+      const total = Math.max(0, (parseInt(hours, 10) || 0) * 60 + (parseInt(mins, 10) || 0));
+      state.stops[index].workMinutes = total;
+      renderAll();
+    }
+
+    async function calculateRouteAndRender() {
+      const badge = document.getElementById('routeStatusBadge');
+      if (state.stops.length < 2) {
+        state.legs = [];
+        state.routeGeometry = null;
+        badge.textContent = state.stops.length === 1 ? 'Añade 1 punto más para calcular' : 'Añade al menos 2 puntos';
+        badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600';
+        renderAll();
+        return;
+      }
+
+      badge.textContent = 'Calculando ruta...';
+      badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg bg-blue-100 text-blue-700';
+
+      const waypoints = [...state.stops];
+      if (state.roundTrip && waypoints.length >= 2) {
+        waypoints.push({ ...waypoints[0], isReturn: true });
+      }
+
+      const coordsParam = waypoints.map((w) => `${w.lng},${w.lat}`).join(';');
+      const url = `https://router.project-osrm.org/route/v1/driving/${coordsParam}?overview=full&geometries=geojson`;
+
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('Error OSRM');
+        const data = await res.json();
+        if (!data.routes || !data.routes[0]) throw new Error('Sin ruta');
+
+        const route = data.routes[0];
+        state.legs = route.legs.map((leg) => ({
+          distanceKm: leg.distance / 1000,
+          baseDurationMin: leg.duration / 60
+        }));
+        state.routeGeometry = route.geometry;
+
+        badge.textContent = 'Ruta real calculada';
+        badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-700';
+      } catch (err) {
+        state.legs = [];
+        for (let i = 0; i < waypoints.length - 1; i++) {
+          const km = haversineKm(waypoints[i].lat, waypoints[i].lng, waypoints[i + 1].lat, waypoints[i + 1].lng);
+          state.legs.push({
+            distanceKm: km,
+            baseDurationMin: (km / 65) * 60
+          });
+        }
+        state.routeGeometry = {
+          type: 'LineString',
+          coordinates: waypoints.map((w) => [w.lng, w.lat])
+        };
+        badge.textContent = 'Estimación offline';
+        badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800';
+      }
+
+      renderAll();
+    }
+
+    function renderAll() {
+      const trafficFactor = 1 + (Number(state.trafficPercent) || 0) / 100;
+      let totalKm = 0;
+      let totalDriveMin = 0;
+      let totalWorkMin = 0;
+
+      state.stops.forEach((s) => {
+        totalWorkMin += Number(s.workMinutes) || 0;
+      });
+
+      state.legs.forEach((leg) => {
+        totalKm += leg.distanceKm;
+        totalDriveMin += leg.baseDurationMin * trafficFactor;
+      });
+
+      const totalJourneyMin = totalDriveMin + totalWorkMin;
+
+      document.getElementById('statStops').textContent = state.stops.length;
+      document.getElementById('statDistance').textContent = `${totalKm.toFixed(1)} km`;
+      document.getElementById('statDriveTime').textContent = formatMinutes(totalDriveMin);
+      document.getElementById('statWorkTime').textContent = formatMinutes(totalWorkMin);
+      document.getElementById('statTotalTime').textContent = formatMinutes(totalJourneyMin);
+      document.getElementById('statEndTime').textContent =
+        state.stops.length > 0 ? addMinutesToTimeStr(state.startTime, totalJourneyMin) : '--:--';
+
+      renderStopsList(trafficFactor);
+      renderMap();
+      renderGoogleMapsLinks();
+      updateGpsUiTelemetry();
+      persistActiveSession();
+    }
+
+    function renderStopsList(trafficFactor = 1) {
+      const container = document.getElementById('stopsListContainer');
+      if (state.stops.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 px-4 bg-slate-50 rounded-xl border border-dashed border-slate-300">
+            <p class="text-sm font-semibold text-slate-600">Aún no hay vallas en la ruta</p>
+            <p class="text-xs text-slate-500 mt-1">Usa <strong>⚡ Conectar Cronos</strong> arriba para importar las vallas marcadas hoy, o añádelas manualmente.</p>
+          </div>
+        `;
+        return;
+      }
+
+      let elapsedMin = 0;
+      let html = '';
+
+      state.stops.forEach((stop, index) => {
+        const isFirst = index === 0;
+        const isLast = index === state.stops.length - 1 && !state.roundTrip;
+
+        if (index > 0 && state.legs[index - 1]) {
+          const leg = state.legs[index - 1];
+          const legDriveMin = leg.baseDurationMin * trafficFactor;
+          elapsedMin += legDriveMin;
+          html += `
+            <div class="flex items-center justify-center gap-2 py-1 text-[11px] font-semibold text-slate-500">
+              <span class="h-px flex-1 bg-slate-200"></span>
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+                ↓ ${leg.distanceKm.toFixed(1)} km · ${formatMinutes(legDriveMin)} conducción
+              </span>
+              <span class="h-px flex-1 bg-slate-200"></span>
+            </div>
+          `;
+        }
+
+        const arrivalStr = addMinutesToTimeStr(state.startTime, elapsedMin);
+        elapsedMin += Number(stop.workMinutes) || 0;
+        const departureStr = addMinutesToTimeStr(state.startTime, elapsedMin);
+
+        const wHours = Math.floor((stop.workMinutes || 0) / 60);
+        const wMins = (stop.workMinutes || 0) % 60;
+        const singleGmapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${stop.lat},${stop.lng}&travelmode=driving`;
+
+        let roleBadge = '<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-blue-100 text-blue-800">Valla</span>';
+        if (isFirst) roleBadge = '<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800">Origen</span>';
+        else if (isLast) roleBadge = '<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-rose-100 text-rose-800">Fin</span>';
+
+        const typeBadge = stop.supportType
+          ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-200 text-slate-800">${stop.supportType}</span>`
+          : '';
+
+        const creatividadesHtml = stop.newCreatividad
+          ? `
+            <div class="p-2.5 rounded-lg bg-emerald-50/90 border border-emerald-200 text-xs">
+              <span class="text-[10px] font-extrabold uppercase text-emerald-700 block">Imagen / Campaña a poner</span>
+              <span class="font-bold text-slate-900">${stop.newCreatividad}</span>
+            </div>
+          `
+          : '';
+
+        const cronosPhotoBtn = stop.cronosUrl
+          ? `<a href="${stop.cronosUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 text-xs font-bold bg-amber-500 hover:bg-amber-600 text-slate-950 rounded-lg transition">📸 Ficha / Foto Cronos</a>`
+          : '';
+
+        html += `
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-300 transition space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5 flex-1 min-w-[200px]">
+                <label class="inline-flex items-center gap-1 bg-white border border-slate-300 rounded-lg px-2 py-1 shadow-2xs" title="Cambia el número para mover esta parada de puesto">
+                  <span class="text-xs font-extrabold text-slate-500">#</span>
+                  <input
+                    type="number"
+                    min="1"
+                    max="${state.stops.length}"
+                    value="${index + 1}"
+                    onchange="moveStopToPosition(${index}, this.value)"
+                    onkeydown="if(event.key==='Enter'){event.preventDefault(); moveStopToPosition(${index}, this.value);}"
+                    class="w-10 text-center text-xs font-extrabold text-blue-700 focus:outline-none"
+                  />
+                </label>
+                ${roleBadge}
+                ${typeBadge}
+                <input
+                  type="text"
+                  value="${stop.name.replace(/"/g, '&quot;')}"
+                  onchange="state.stops[${index}].name = this.value; persistActiveSession(); renderGoogleMapsLinks();"
+                  class="font-bold text-sm text-slate-900 bg-transparent border-b border-transparent hover:border-slate-300 focus:border-blue-500 focus:outline-none px-1 flex-1 min-w-[140px]"
+                />
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1">
+                ${cronosPhotoBtn}
+                <button type="button" onclick="moveStopStep(${index}, -1)" ${index === 0 ? 'disabled' : ''} class="px-2 py-1 text-xs font-bold bg-white border border-slate-200 rounded-lg hover:bg-slate-100 disabled:opacity-40" title="Subir">↑</button>
+                <button type="button" onclick="moveStopStep(${index}, 1)" ${index === state.stops.length - 1 ? 'disabled' : ''} class="px-2 py-1 text-xs font-bold bg-white border border-slate-200 rounded-lg hover:bg-slate-100 disabled:opacity-40" title="Bajar">↓</button>
+                <a href="${singleGmapsUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg transition">
+                  Ir (Maps)
+                </a>
+                <button type="button" onclick="removeStop(${index})" class="px-2 py-1 text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-lg" title="Eliminar">✕</button>
+              </div>
+            </div>
+
+            ${creatividadesHtml}
+
+            <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600 pt-1.5 border-t border-slate-200/70">
+              <div class="font-mono text-[11px] bg-white px-2 py-1 rounded-md border border-slate-200">
+                ${stop.lat}, ${stop.lng}
+              </div>
+
+              <div class="flex items-center gap-2">
+                <span class="font-semibold text-slate-700">Fijación:</span>
+                <input type="number" min="0" max="24" value="${wHours}" onchange="updateStopWorkTime(${index}, this.value, ${wMins})" class="w-11 px-1 py-1 text-center font-bold bg-white border border-slate-300 rounded-md" />
+                <span>h</span>
+                <input type="number" min="0" max="59" step="5" value="${wMins}" onchange="updateStopWorkTime(${index}, ${wHours}, this.value)" class="w-13 px-1 py-1 text-center font-bold bg-white border border-slate-300 rounded-md" />
+                <span>min</span>
+              </div>
+
+              <div class="text-right">
+                <span class="text-slate-500">Llegada:</span> <strong class="text-slate-900">${arrivalStr}</strong>
+                <span class="mx-1 text-slate-300">|</span>
+                <span class="text-slate-500">Salida:</span> <strong class="text-blue-700">${departureStr}</strong>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      if (state.roundTrip && state.stops.length >= 2 && state.legs[state.stops.length - 1]) {
+        const retLeg = state.legs[state.stops.length - 1];
+        const retMin = retLeg.baseDurationMin * trafficFactor;
+        elapsedMin += retMin;
+        const backTime = addMinutesToTimeStr(state.startTime, elapsedMin);
+        html += `
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold text-amber-900">↩ Regreso al origen (${state.stops[0].name})</span>
+            <span class="font-semibold text-amber-800">${retLeg.distanceKm.toFixed(1)} km · ${formatMinutes(retMin)} · Llegada final: <strong>${backTime}</strong></span>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function renderMap() {
+      if (!map || !markersLayer || !routeLineLayer) return;
+      markersLayer.clearLayers();
+      routeLineLayer.clearLayers();
+
+      if (state.stops.length === 0) return;
+
+      const bounds = [];
+      state.stops.forEach((s, idx) => {
+        bounds.push([s.lat, s.lng]);
+        let color = '#2563eb';
+        if (idx === 0) color = '#059669';
+        else if (idx === state.stops.length - 1 && !state.roundTrip) color = '#e11d48';
+
+        const icon = L.divIcon({
+          className: '',
+          html: `<div style="background:${color};color:#fff;width:26px;height:26px;border-radius:9999px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.35);">${idx + 1}</div>`,
+          iconSize: [26, 26],
+          iconAnchor: [13, 13]
+        });
+
+        const popupInfo = `<strong>#${idx + 1} ${s.name}</strong>${s.newCreatividad ? `<br/>Poner: <b>${s.newCreatividad}</b>` : ''}<br/>${s.lat}, ${s.lng}`;
+        L.marker([s.lat, s.lng], { icon })
+          .bindPopup(popupInfo)
+          .addTo(markersLayer);
+      });
+
+      if (state.routeGeometry && state.routeGeometry.coordinates) {
+        const latLngs = state.routeGeometry.coordinates.map((c) => [c[1], c[0]]);
+        L.polyline(latLngs, { color: '#2563eb', weight: 4, opacity: 0.85 }).addTo(routeLineLayer);
+      }
+
+      if (bounds.length === 1) {
+        map.setView(bounds[0], 13);
+      } else {
+        map.fitBounds(bounds, { padding: [30, 30] });
+      }
+    }
+
+    function renderGoogleMapsLinks() {
+      const box = document.getElementById('gmapsExportContainer');
+      const legBadge = document.getElementById('activeLegBadge');
+      const waypoints = [...state.stops];
+      if (state.roundTrip && waypoints.length >= 2) {
+        waypoints.push({ ...waypoints[0], name: `${waypoints[0].name} (Regreso)` });
+      }
+
+      if (waypoints.length < 2) {
+        if (legBadge) legBadge.textContent = 'Sin tramos';
+        box.innerHTML = `<p class="text-xs text-slate-400 italic">Añade al menos 2 ubicaciones para generar la navegación en Google Maps.</p>`;
+        return;
+      }
+
+      const maxLegIndex = waypoints.length - 2;
+      if (state.currentLegIndex < 0) state.currentLegIndex = 0;
+      if (state.currentLegIndex > maxLegIndex) state.currentLegIndex = maxLegIndex;
+
+      const fromPt = waypoints[state.currentLegIndex];
+      const toPt = waypoints[state.currentLegIndex + 1];
+      const stepMapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(`${fromPt.lat},${fromPt.lng}`)}&destination=${encodeURIComponent(`${toPt.lat},${toPt.lng}`)}&travelmode=driving`;
+
+      if (legBadge) {
+        legBadge.textContent = `Tramo ${state.currentLegIndex + 1} de ${maxLegIndex + 1}`;
+      }
+
+      const stepCardHtml = `
+        <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-200 space-y-2.5">
+          <div class="flex items-center justify-between text-[11px] font-bold text-blue-900">
+            <span>PASO ACTUAL EN RUTA</span>
+            <span>#${state.currentLegIndex + 1} → #${state.currentLegIndex + 2}</span>
+          </div>
+          <div class="text-xs text-slate-700 space-y-1">
+            <div><span class="font-semibold text-slate-500">Desde:</span> <strong>#${state.currentLegIndex + 1} ${fromPt.name}</strong></div>
+            <div><span class="font-semibold text-slate-500">Hasta:</span> <strong>#${state.currentLegIndex + 2} ${toPt.name}</strong></div>
+          </div>
+          <a href="${stepMapsUrl}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-sm transition">
+            <span>🚗 Ir a #${state.currentLegIndex + 2}: ${toPt.name} (Maps)</span>
+          </a>
+          <div class="grid grid-cols-2 gap-2 pt-0.5">
+            <button type="button" onclick="prevNavigationLeg()" ${state.currentLegIndex === 0 ? 'disabled' : ''} class="py-2 px-3 text-xs font-bold bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 rounded-xl disabled:opacity-40 transition">
+              ← Tramo anterior
+            </button>
+            <button type="button" onclick="completeCurrentLegAndAdvance()" class="py-2 px-3 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow-xs transition">
+              ${state.currentLegIndex < maxLegIndex ? 'Terminé aquí · Siguiente →' : 'Finalizar ruta ✓'}
+            </button>
+          </div>
+        </div>
+      `;
+
+      const chunkSize = 10;
+      const chunks = [];
+      for (let i = 0; i < waypoints.length - 1; i += chunkSize - 1) {
+        chunks.push(waypoints.slice(i, i + chunkSize));
+      }
+
+      const fullRouteHtml = chunks
+        .map((chunk, idx) => {
+          const origin = `${chunk[0].lat},${chunk[0].lng}`;
+          const destination = `${chunk[chunk.length - 1].lat},${chunk[chunk.length - 1].lng}`;
+          const mids = chunk
+            .slice(1, -1)
+            .map((p) => `${p.lat},${p.lng}`)
+            .join('|');
+          let url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}&travelmode=driving`;
+          if (mids) url += `&waypoints=${encodeURIComponent(mids)}`;
+
+          const label =
+            chunks.length === 1
+              ? `Ver ruta completa en Google Maps (${chunk.length} puntos)`
+              : `Ver Tramo ${idx + 1} completo en Maps (#${idx * 9 + 1} a #${idx * 9 + chunk.length})`;
+
+          return `
+            <a href="${url}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-2 px-3 bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs rounded-xl transition">
+              <span>🗺️ ${label}</span>
+            </a>
+          `;
+        })
+        .join('');
+
+      box.innerHTML = stepCardHtml + fullRouteHtml;
+    }
+
+    function prevNavigationLeg() {
+      if (state.currentLegIndex > 0) {
+        state.currentLegIndex -= 1;
+        state.gps.arrivedAtCurrentTarget = false;
+        renderGoogleMapsLinks();
+        updateGpsUiTelemetry();
+        persistActiveSession();
+      }
+    }
+
+    function completeCurrentLegAndAdvance() {
+      const waypointsCount = state.stops.length + (state.roundTrip && state.stops.length >= 2 ? 1 : 0);
+      const maxLegIndex = Math.max(0, waypointsCount - 2);
+      state.gps.arrivedAtCurrentTarget = false;
+      if (state.currentLegIndex < maxLegIndex) {
+        state.currentLegIndex += 1;
+        renderGoogleMapsLinks();
+        updateGpsUiTelemetry();
+        persistActiveSession();
+        showToast(`Avanzado al tramo ${state.currentLegIndex + 1} de ${maxLegIndex + 1}.`, 'success');
+        if (state.gps.active && state.gps.autoOpenMaps) {
+          const waypoints = [...state.stops];
+          if (state.roundTrip && state.stops.length >= 2) {
+            waypoints.push({ ...state.stops[0], name: `${state.stops[0].name} (Regreso)` });
+          }
+          const fromPt = waypoints[state.currentLegIndex];
+          const toPt = waypoints[state.currentLegIndex + 1];
+          if (fromPt && toPt) {
+            const nextUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(`${fromPt.lat},${fromPt.lng}`)}&destination=${encodeURIComponent(`${toPt.lat},${toPt.lng}`)}&travelmode=driving`;
+            window.open(nextUrl, '_blank', 'noopener,noreferrer');
+          }
+        }
+      } else {
+        showToast('¡Has completado todos los tramos de la ruta!', 'success');
+      }
+    }
+
+    function updateGpsUiTelemetry() {
+      const badge = document.getElementById('gpsStatusBadge');
+      const liveBox = document.getElementById('gpsLiveTelemetry');
+      const btn = document.getElementById('btnToggleGpsWatcher');
+      if (!badge || !liveBox || !btn) return;
+
+      if (!state.gps.active) {
+        badge.textContent = 'GPS apagado';
+        badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-200 text-slate-700';
+        btn.textContent = 'Activar detección GPS automática';
+        btn.className = 'w-full py-2 px-3 text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl transition';
+        liveBox.textContent = 'Distancia a destino actual: --';
+        return;
+      }
+
+      btn.textContent = 'Detener detección GPS';
+      btn.className = 'w-full py-2 px-3 text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white rounded-xl transition';
+
+      const waypoints = [...state.stops];
+      if (state.roundTrip && state.stops.length >= 2) {
+        waypoints.push({ ...state.stops[0], name: `${state.stops[0].name} (Regreso)` });
+      }
+      const targetPt = waypoints[state.currentLegIndex + 1];
+      const distText =
+        typeof state.gps.lastDistanceM === 'number'
+          ? state.gps.lastDistanceM >= 1000
+            ? `${(state.gps.lastDistanceM / 1000).toFixed(2)} km`
+            : `${Math.round(state.gps.lastDistanceM)} m`
+          : 'buscando señal...';
+
+      if (state.gps.arrivedAtCurrentTarget) {
+        badge.textContent = 'En ubicación (esperando salida)';
+        badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-200';
+      } else {
+        badge.textContent = 'GPS activo · En camino';
+        badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-200';
+      }
+
+      liveBox.textContent = targetPt
+        ? `Destino #${state.currentLegIndex + 2} (${targetPt.name}): ${distText} · Llegada ≤${state.gps.arrivalRadiusM}m / Salida ≥${state.gps.departureRadiusM}m`
+        : `Distancia: ${distText}`;
+    }
+
+    function handleGpsPositionUpdate(pos) {
+      if (!state.gps.active) return;
+      const waypoints = [...state.stops];
+      if (state.roundTrip && state.stops.length >= 2) {
+        waypoints.push({ ...state.stops[0], name: `${state.stops[0].name} (Regreso)` });
+      }
+      if (waypoints.length < 2) {
+        updateGpsUiTelemetry();
+        return;
+      }
+
+      const maxLegIndex = waypoints.length - 2;
+      if (state.currentLegIndex > maxLegIndex) state.currentLegIndex = maxLegIndex;
+      const targetPt = waypoints[state.currentLegIndex + 1];
+      if (!targetPt) return;
+
+      const userLat = pos.coords.latitude;
+      const userLng = pos.coords.longitude;
+      state.gps.lastCoords = { lat: userLat, lng: userLng };
+      const distM = distanceMetersExact(userLat, userLng, targetPt.lat, targetPt.lng);
+      state.gps.lastDistanceM = distM;
+
+      if (!state.gps.arrivedAtCurrentTarget && distM <= state.gps.arrivalRadiusM) {
+        state.gps.arrivedAtCurrentTarget = true;
+        showToast(`Llegada detectada a #${state.currentLegIndex + 2} (${targetPt.name}). Al salir pasarás al siguiente tramo.`, 'success');
+      } else if (state.gps.arrivedAtCurrentTarget && distM >= state.gps.departureRadiusM) {
+        showToast(`Salida detectada de ${targetPt.name}. Avanzando a la siguiente parada...`, 'info');
+        completeCurrentLegAndAdvance();
+      }
+
+      updateGpsUiTelemetry();
+    }
+
+    function toggleGpsWatcher() {
+      if (state.gps.active) {
+        if (state.gps.watchId !== null && navigator.geolocation) {
+          navigator.geolocation.clearWatch(state.gps.watchId);
+        }
+        state.gps.watchId = null;
+        state.gps.active = false;
+        state.gps.arrivedAtCurrentTarget = false;
+        updateGpsUiTelemetry();
+        showToast('Detección GPS detenida.', 'info');
+        return;
+      }
+
+      if (!navigator.geolocation) {
+        showToast('Este navegador o dispositivo no soporta geolocalización GPS.', 'error');
+        return;
+      }
+
+      if (!window.isSecureContext) {
+        showToast('Abre la app desde tu enlace https:// para activar el GPS sin restricciones.', 'error');
+        return;
+      }
+
+      state.gps.arrivalRadiusM = Math.max(20, parseInt(document.getElementById('gpsArrivalRadiusInput')?.value, 10) || 100);
+      state.gps.departureRadiusM = Math.max(
+        20,
+        parseInt(document.getElementById('gpsDepartureRadiusInput')?.value, 10) || 30
+      );
+      state.gps.autoOpenMaps = !!document.getElementById('gpsAutoOpenMapsCheckbox')?.checked;
+      state.gps.active = true;
+      state.gps.arrivedAtCurrentTarget = false;
+      updateGpsUiTelemetry();
+      showToast('Detección GPS activada. Vigilando llegada y salida...', 'success');
+
+      state.gps.watchId = navigator.geolocation.watchPosition(
+        handleGpsPositionUpdate,
+        (err) => {
+          const isPermissionDenied = err && err.code === 1;
+          const detail = isPermissionDenied
+            ? 'Permiso de ubicación denegado. Revisa el candado en la barra de Chrome -> Permisos -> Ubicación.'
+            : (err.message || 'No se pudo obtener señal GPS.');
+          showToast(`Error de GPS: ${detail}`, 'error');
+        },
+        { enableHighAccuracy: true, maximumAge: 3000, timeout: 15000 }
+      );
+    }
+
+    function parseBatchStopsText(rawText) {
+      const lines = (rawText || '').split('\n').map((l) => l.trim()).filter(Boolean);
+      const parsedStops = [];
+      lines.forEach((line, idx) => {
+        const [coordPart, namePart, minsPart] = line.split('|').map((p) => (p || '').trim());
+        const coords = parseCombinedCoords(coordPart);
+        if (coords) {
+          parsedStops.push({
+            id: `batch-${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 5)}`,
+            name: namePart || `Valla #${idx + 1}`,
+            lat: coords.lat,
+            lng: coords.lng,
+            workMinutes: Math.max(0, parseInt(minsPart, 10) || 25)
+          });
+        }
+      });
+      return parsedStops;
+    }
+
+    function loadSavedRoutesFromStorage() {
+      let loaded = [];
+      try {
+        const rawLib = localStorage.getItem(STORAGE_KEY);
+        if (rawLib) {
+          const parsed = JSON.parse(rawLib);
+          if (Array.isArray(parsed)) loaded = parsed;
+        }
+      } catch (e) {}
+      if (loaded.length > 0) {
+        state.savedRoutes = loaded;
+        persistSavedRoutesToStorage();
+      }
+    }
+
+    function persistSavedRoutesToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.savedRoutes));
+      } catch (e) {}
+    }
+
+    function saveCurrentRouteWithName(routeName) {
+      const cleanName = (routeName || '').trim();
+      if (!cleanName) {
+        showToast('Escribe un nombre para guardar la ruta.', 'error');
+        return;
+      }
+      if (state.stops.length === 0) {
+        showToast('Añade al menos 1 parada antes de guardar.', 'error');
+        return;
+      }
+
+      const existingIdx = state.savedRoutes.findIndex(
+        (r) => r.name.toLowerCase() === cleanName.toLowerCase()
+      );
+
+      const entry = {
+        id: existingIdx >= 0 ? state.savedRoutes[existingIdx].id : `route-${Date.now()}`,
+        name: cleanName,
+        savedAt: new Date().toLocaleString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+        stops: JSON.parse(JSON.stringify(state.stops)),
+        startTime: state.startTime,
+        trafficPercent: state.trafficPercent,
+        roundTrip: state.roundTrip
+      };
+
+      if (existingIdx >= 0) {
+        state.savedRoutes[existingIdx] = entry;
+        showToast(`Ruta #${existingIdx + 1} "${cleanName}" actualizada.`, 'success');
+      } else {
+        state.savedRoutes.push(entry);
+        showToast(`Ruta guardada como #${state.savedRoutes.length} "${cleanName}".`, 'success');
+      }
+
+      persistSavedRoutesToStorage();
+      document.getElementById('saveRouteModal').classList.add('hidden');
+    }
+
+    function loadSavedRouteByIndex(idx) {
+      const item = state.savedRoutes[idx];
+      if (!item) return;
+
+      state.stops = JSON.parse(JSON.stringify(item.stops || []));
+      state.startTime = item.startTime || '08:00';
+      state.trafficPercent = typeof item.trafficPercent === 'number' ? item.trafficPercent : 10;
+      state.roundTrip = !!item.roundTrip;
+      state.currentLegIndex = 0;
+
+      document.getElementById('startTimeInput').value = state.startTime;
+      document.getElementById('trafficCustomInput').value = state.trafficPercent;
+      document.getElementById('roundTripCheckbox').checked = state.roundTrip;
+
+      document.getElementById('routesLibraryModal').classList.add('hidden');
+      calculateRouteAndRender();
+      showToast(`Cargada #${idx + 1}: ${item.name} (${state.stops.length} paradas)`, 'success');
+    }
+
+    function deleteSavedRouteByIndex(idx) {
+      const item = state.savedRoutes[idx];
+      if (!item) return;
+      state.savedRoutes.splice(idx, 1);
+      persistSavedRoutesToStorage();
+      renderSavedRoutesLibrary(document.getElementById('librarySearchInput').value);
+      showToast(`Ruta "${item.name}" eliminada.`, 'info');
+    }
+
+    function filterSavedRoutes(query) {
+      const q = (query || '').trim().toLowerCase();
+      return state.savedRoutes
+        .map((route, originalIndex) => ({ route, originalIndex, number: originalIndex + 1 }))
+        .filter(({ route, number }) => {
+          if (!q) return true;
+          const numMatch = q.replace('#', '') === String(number);
+          const nameMatch = route.name.toLowerCase().includes(q);
+          return numMatch || nameMatch;
+        });
+    }
+
+    function renderSavedRoutesLibrary(filterText = '') {
+      const container = document.getElementById('savedRoutesListContainer');
+      const matches = filterSavedRoutes(filterText);
+
+      if (state.savedRoutes.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 px-4 bg-slate-50 rounded-xl border border-dashed border-slate-300">
+            <p class="text-sm font-semibold text-slate-600">Todavía no tienes rutas guardadas</p>
+            <p class="text-xs text-slate-500 mt-1">Pulsa "Guardar ruta" en la barra superior para asignar un nombre a tu itinerario actual.</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (matches.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-6 px-4 bg-slate-50 rounded-xl border border-slate-200">
+            <p class="text-xs font-semibold text-slate-600">Ninguna ruta coincide con "${filterText}".</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = matches
+        .map(
+          ({ route, originalIndex, number }) => `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-300 flex flex-wrap items-center justify-between gap-2 transition">
+            <div class="space-y-0.5">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 text-xs font-extrabold bg-blue-600 text-white rounded-md">#${number}</span>
+                <span class="font-bold text-sm text-slate-900">${route.name}</span>
+              </div>
+              <p class="text-[11px] text-slate-500">
+                ${route.stops.length} paradas · Salida ${route.startTime || '08:00'} · Guardada: ${route.savedAt || ''}
+              </p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="loadSavedRouteByIndex(${originalIndex})" class="px-3 py-1.5 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg transition">
+                Cargar
+              </button>
+              <button type="button" onclick="deleteSavedRouteByIndex(${originalIndex})" class="px-2.5 py-1.5 text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-lg transition" title="Eliminar">
+                ✕
+              </button>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function openBackupModal(title, desc, textValue, showApplyBtn) {
+      document.getElementById('backupModalTitle').textContent = title;
+      document.getElementById('backupModalDesc').textContent = desc;
+      const ta = document.getElementById('backupModalTextarea');
+      ta.value = textValue;
+      const applyBtn = document.getElementById('btnApplyRestoreCode');
+      if (showApplyBtn) applyBtn.classList.remove('hidden');
+      else applyBtn.classList.add('hidden');
+      const modal = document.getElementById('backupModal');
+      modal.classList.remove('hidden');
+      modal.style.display = 'flex';
+    }
+
+    function closeBackupModal() {
+      const modal = document.getElementById('backupModal');
+      modal.classList.add('hidden');
+      modal.style.display = 'none';
+    }
+
+    function applyImportedLibraryJson(raw) {
+      try {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          state.savedRoutes = parsed;
+          persistSavedRoutesToStorage();
+          closeBackupModal();
+          renderSavedRoutesLibrary('');
+          document.getElementById('routesLibraryModal').classList.remove('hidden');
+          showToast(`Biblioteca importada (${parsed.length} rutas).`, 'success');
+        } else if (parsed && Array.isArray(parsed.stops)) {
+          state.stops = parsed.stops;
+          closeBackupModal();
+          calculateRouteAndRender();
+          showToast(`Ruta cargada (${state.stops.length} paradas).`, 'success');
+        } else {
+          throw new Error('Formato inválido');
+        }
+      } catch (e) {
+        showToast('El código pegado no tiene un formato válido.', 'error');
+      }
+    }
+
+    function setupEventListeners() {
+      document.getElementById('btnOpenCronosConnector').addEventListener('click', () => {
+        document.getElementById('cronosBookmarkletTextarea').value = buildCronosBookmarkletCode();
+        document.getElementById('cronosConnectorModal').classList.remove('hidden');
+      });
+
+      document.getElementById('btnCloseCronosModal').addEventListener('click', () => {
+        document.getElementById('cronosConnectorModal').classList.add('hidden');
+      });
+
+      document.getElementById('btnCopyBookmarklet').addEventListener('click', () => {
+        const ta = document.getElementById('cronosBookmarkletTextarea');
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Código del Marcador Mágico copiado.', 'success');
+        } catch (e) {
+          showToast('Selecciona el texto y cópialo.', 'info');
+        }
+      });
+
+      document.getElementById('combinedCoordsInput').addEventListener('input', (e) => {
+        const coords = parseCombinedCoords(e.target.value);
+        if (coords) {
+          document.getElementById('latInput').value = coords.lat;
+          document.getElementById('lngInput').value = coords.lng;
+        }
+      });
+
+      document.getElementById('addStopForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const lat = parseFloat(document.getElementById('latInput').value);
+        const lng = parseFloat(document.getElementById('lngInput').value);
+        if (isNaN(lat) || isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+          showToast('Introduce una latitud y longitud válidas.', 'error');
+          return;
+        }
+        const name = document.getElementById('stopNameInput').value.trim();
+        const newCreatividad = document.getElementById('newCreatividadInput').value.trim();
+        const supportType = document.getElementById('supportTypeInput').value.trim();
+        const mins = parseInt(document.getElementById('workMinsInput').value, 10) || 0;
+
+        addStop({
+          name: name || `Valla #${state.stops.length + 1}`,
+          lat: Number(lat.toFixed(6)),
+          lng: Number(lng.toFixed(6)),
+          workMinutes: mins,
+          newCreatividad,
+          supportType
+        });
+
+        document.getElementById('stopNameInput').value = '';
+        document.getElementById('combinedCoordsInput').value = '';
+        document.getElementById('newCreatividadInput').value = '';
+        document.getElementById('latInput').value = '';
+        document.getElementById('lngInput').value = '';
+        showToast('Valla añadida correctamente.', 'success');
+      });
+
+      document.getElementById('startTimeInput').addEventListener('change', (e) => {
+        state.startTime = e.target.value || '08:00';
+        renderAll();
+      });
+
+      document.getElementById('trafficPresetSelect').addEventListener('change', (e) => {
+        const val = parseInt(e.target.value, 10) || 0;
+        state.trafficPercent = val;
+        document.getElementById('trafficCustomInput').value = val;
+        renderAll();
+      });
+
+      document.getElementById('trafficCustomInput').addEventListener('input', (e) => {
+        state.trafficPercent = Math.max(0, parseInt(e.target.value, 10) || 0);
+        renderAll();
+      });
+
+      document.getElementById('roundTripCheckbox').addEventListener('change', (e) => {
+        state.roundTrip = e.target.checked;
+        calculateRouteAndRender();
+      });
+
+      document.getElementById('btnLoadExample').addEventListener('click', () => {
+        state.stops = [
+          {
+            id: 'ex-1',
+            name: '#2620 · 2520A (B) N240 L11 Junto CLH Lleida',
+            lat: 41.61726,
+            lng: 0.661946,
+            workMinutes: 25,
+            newCreatividad: 'BRICODEPOT - SUELO VINÍLICO CLICK SPC ADINA',
+            supportType: 'Papel',
+            cronosUrl: 'https://planning.alphapublicidad.com/site/fixations'
+          },
+          {
+            id: 'ex-2',
+            name: '208A (C) N-II Km 555.2 Dir Fundiciones de Ódena',
+            lat: 41.58412,
+            lng: 1.63891,
+            workMinutes: 40,
+            newCreatividad: 'RETIRAR LONA + PONER LONA DISPONIBLE',
+            supportType: 'Lona Brida',
+            cronosUrl: 'https://planning.alphapublicidad.com/site/fixations'
+          }
+        ];
+        state.currentLegIndex = 0;
+        calculateRouteAndRender();
+        showToast('Ejemplo de vallas Cronos cargado.', 'success');
+      });
+
+      document.getElementById('btnClearAll').addEventListener('click', () => {
+        state.stops = [];
+        state.legs = [];
+        state.routeGeometry = null;
+        state.currentLegIndex = 0;
+        try {
+          localStorage.removeItem(ACTIVE_SESSION_KEY);
+        } catch (e) {}
+        calculateRouteAndRender();
+        showToast('Ruta limpiada.', 'info');
+      });
+
+      document.getElementById('btnSaveRoute').addEventListener('click', () => {
+        if (state.stops.length === 0) {
+          showToast('Añade al menos 1 parada antes de guardar.', 'error');
+          return;
+        }
+        const input = document.getElementById('saveRouteNameInput');
+        input.value = `Ruta ${state.savedRoutes.length + 1} (${state.stops[0].name})`;
+        document.getElementById('saveRouteModal').classList.remove('hidden');
+        setTimeout(() => {
+          input.focus();
+          input.select();
+        }, 50);
+      });
+
+      document.getElementById('btnCloseSaveModal').addEventListener('click', () => {
+        document.getElementById('saveRouteModal').classList.add('hidden');
+      });
+
+      document.getElementById('btnConfirmSaveRoute').addEventListener('click', () => {
+        saveCurrentRouteWithName(document.getElementById('saveRouteNameInput').value);
+      });
+
+      document.getElementById('saveRouteNameInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          saveCurrentRouteWithName(e.target.value);
+        }
+      });
+
+      document.getElementById('btnRestoreRoute').addEventListener('click', () => {
+        loadSavedRoutesFromStorage();
+        const searchInput = document.getElementById('librarySearchInput');
+        searchInput.value = '';
+        renderSavedRoutesLibrary('');
+        document.getElementById('routesLibraryModal').classList.remove('hidden');
+        setTimeout(() => searchInput.focus(), 50);
+      });
+
+      document.getElementById('btnCloseLibraryModal').addEventListener('click', () => {
+        document.getElementById('routesLibraryModal').classList.add('hidden');
+      });
+
+      document.getElementById('librarySearchInput').addEventListener('input', (e) => {
+        renderSavedRoutesLibrary(e.target.value);
+      });
+
+      document.getElementById('librarySearchInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const matches = filterSavedRoutes(e.target.value);
+          if (matches.length > 0) {
+            loadSavedRouteByIndex(matches[0].originalIndex);
+          } else {
+            showToast('No hay ninguna ruta con ese número o nombre.', 'error');
+          }
+        }
+      });
+
+      document.getElementById('btnLoadBySearchMatch').addEventListener('click', () => {
+        const matches = filterSavedRoutes(document.getElementById('librarySearchInput').value);
+        if (matches.length > 0) {
+          loadSavedRouteByIndex(matches[0].originalIndex);
+        } else {
+          showToast('No hay ninguna ruta seleccionada.', 'error');
+        }
+      });
+
+      document.getElementById('btnExportLibraryJson').addEventListener('click', () => {
+        document.getElementById('routesLibraryModal').classList.add('hidden');
+        openBackupModal(
+          'Respaldo de todas tus rutas guardadas',
+          'Copia este texto para guardar una copia de seguridad de tu biblioteca de rutas.',
+          JSON.stringify(state.savedRoutes, null, 2),
+          false
+        );
+      });
+
+      document.getElementById('btnImportLibraryJson').addEventListener('click', () => {
+        document.getElementById('routesLibraryModal').classList.add('hidden');
+        openBackupModal(
+          'Importar respaldo de rutas',
+          'Pega aquí el código JSON exportado previamente y pulsa "Importar respaldo ahora".',
+          '',
+          true
+        );
+      });
+
+      document.getElementById('btnDownloadApp').addEventListener('click', () => {
+        const currentStopsJson = JSON.stringify(state.stops);
+        const currentSavedRoutesJson = JSON.stringify(state.savedRoutes);
+        let htmlContent = initialCleanTemplate || ('<!DOCTYPE html>\n' + document.documentElement.outerHTML);
+
+        htmlContent = htmlContent.replace(
+          /stops:\s*\[[\s\S]*?\],\s*legs:/,
+          `stops: ${currentStopsJson},\n      legs:`
+        );
+        htmlContent = htmlContent.replace(
+          /savedRoutes:\s*\[[\s\S]*?\]\s*,/,
+          `savedRoutes: ${currentSavedRoutesJson},`
+        );
+
+        try {
+          const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'rutafijacion.html';
+          a.style.display = 'none';
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(() => {
+            if (a.parentNode) a.parentNode.removeChild(a);
+            URL.revokeObjectURL(url);
+          }, 300);
+        } catch (err) {}
+
+        openBackupModal(
+          'Código HTML de Ruta Fijación',
+          'Pulsa "Copiar todo al portapapeles" para pegarlo en tu archivo rutafijacion.html en GitHub (incluye tus vallas y rutas guardadas).',
+          htmlContent,
+          false
+        );
+      });
+
+      document.getElementById('btnCloseBackupModal').addEventListener('click', closeBackupModal);
+
+      document.getElementById('btnCopyModalText').addEventListener('click', () => {
+        const ta = document.getElementById('backupModalTextarea');
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Copiado al portapapeles.', 'success');
+        } catch (e) {
+          showToast('Selecciona el texto y cópialo manualmente.', 'info');
+        }
+      });
+
+      document.getElementById('btnApplyRestoreCode').addEventListener('click', () => {
+        const raw = document.getElementById('backupModalTextarea').value.trim();
+        if (!raw) {
+          showToast('Pega primero el código.', 'info');
+          return;
+        }
+        applyImportedLibraryJson(raw);
+      });
+
+      document.getElementById('btnExportText').addEventListener('click', () => {
+        if (state.stops.length === 0) {
+          showToast('No hay paradas para copiar.', 'info');
+          return;
+        }
+        const lines = state.stops.map((s) => `${s.lat}, ${s.lng} | ${s.name} | ${s.workMinutes}`).join('\n');
+        const tempArea = document.createElement('textarea');
+        tempArea.value = lines;
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        try {
+          document.execCommand('copy');
+          showToast('Lista de paradas copiada al portapapeles.', 'success');
+        } catch (err) {
+          showToast('No se pudo copiar automáticamente.', 'error');
+        }
+        document.body.removeChild(tempArea);
+      });
+
+      document.getElementById('btnToggleImport').addEventListener('click', () => {
+        document.getElementById('bulkImportBox').classList.toggle('hidden');
+      });
+
+      document.getElementById('btnApplyBulkImport').addEventListener('click', () => {
+        const raw = document.getElementById('bulkImportTextarea').value;
+        const imported = parseBatchStopsText(raw);
+
+        if (imported.length === 0) {
+          showToast('No se detectaron coordenadas válidas. Usa: lat, lng | nombre | minutos', 'error');
+          return;
+        }
+
+        state.stops = imported;
+        state.currentLegIndex = 0;
+        document.getElementById('bulkImportBox').classList.add('hidden');
+        calculateRouteAndRender();
+        showToast(`${imported.length} paradas cargadas correctamente.`, 'success');
+      });
+
+      document.getElementById('btnToggleGpsWatcher').addEventListener('click', toggleGpsWatcher);
+
+      document.getElementById('gpsArrivalRadiusInput').addEventListener('change', (e) => {
+        state.gps.arrivalRadiusM = Math.max(20, parseInt(e.target.value, 10) || 100);
+        updateGpsUiTelemetry();
+      });
+
+      document.getElementById('gpsDepartureRadiusInput').addEventListener('change', (e) => {
+        state.gps.departureRadiusM = Math.max(20, parseInt(e.target.value, 10) || 30);
+        updateGpsUiTelemetry();
+      });
+
+      document.getElementById('gpsAutoOpenMapsCheckbox').addEventListener('change', (e) => {
+        state.gps.autoOpenMaps = !!e.target.checked;
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') {
+          persistActiveSession();
+        }
+      });
+      window.addEventListener('pagehide', persistActiveSession);
+      window.addEventListener('beforeunload', persistActiveSession);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initialCleanTemplate = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      loadSavedRoutesFromStorage();
+      const importedFromCronosCount = checkIncomingCronosPayload();
+      const restoredSession = !importedFromCronosCount && restoreActiveSessionIfAvailable();
+      initMap();
+      setupEventListeners();
+      if (state.stops.length > 0) {
+        calculateRouteAndRender();
+        if (importedFromCronosCount) {
+          showToast(`¡${importedFromCronosCount} vallas importadas desde Cronos!`, 'success');
+        } else if (restoredSession) {
+          showToast(`Sesión recuperada (${state.stops.length} vallas · Tramo ${state.currentLegIndex + 1}).`, 'info');
+        }
+      } else {
+        renderAll();
+      }
+    });
+  </script>
+
+</body></html>
