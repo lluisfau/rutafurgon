@@ -526,11 +526,41 @@ document.addEventListener('click',function(event){
             alert('Abre este marcador cuando estés dentro de Cronos (planning.alphapublicidad.com/site/fixations).');
             return;
           }
+          function isRowMarked(tr){
+            if(!tr || tr.querySelector('th')) return false;
+            const tds = tr.querySelectorAll('td');
+            if(tds.length < 3) return false;
+            const cb = tr.querySelector('input[type="checkbox"], [role="checkbox"]');
+            if(cb){
+              if(cb.checked === true) return true;
+              if(cb.getAttribute('aria-checked') === 'true') return true;
+              if(cb.classList && (cb.classList.contains('checked') || cb.classList.contains('active'))) return true;
+            }
+            const trCls = (tr.className || '').toLowerCase();
+            if(/(selected|active|table-active|row-selected|is-selected|checked)/.test(trCls)){
+              return true;
+            }
+            if(tr.getAttribute('aria-selected') === 'true' || tr.getAttribute('data-selected') === 'true'){
+              return true;
+            }
+            const firstCell = tds[0];
+            if(firstCell){
+              const fcCls = (firstCell.className || '').toLowerCase();
+              if(/(selected|active|checked)/.test(fcCls)) return true;
+              const fcText = (firstCell.innerText || '').trim();
+              if(/[✓✔☑]/.test(fcText)) return true;
+              const checkIcon = firstCell.querySelector('[class*="check"], [class*="tick"], [class*="selected"]');
+              if(checkIcon){
+                const icCls = (checkIcon.className || '').toLowerCase();
+                if(!/uncheck|empty|box/.test(icCls) || /checked|active|selected/.test(icCls)) return true;
+              }
+            }
+            return false;
+          }
           function collectCheckedRows(doc){
             const out = [];
-            doc.querySelectorAll('input[type="checkbox"]:checked').forEach(cb => {
-              const tr = cb.closest('tr');
-              if(tr && tr.querySelectorAll('td').length >= 5 && !tr.querySelector('th')) out.push(tr);
+            doc.querySelectorAll('tr').forEach(tr => {
+              if(isRowMarked(tr) && !out.includes(tr)) out.push(tr);
             });
             return out;
           }
@@ -541,7 +571,7 @@ document.addEventListener('click',function(event){
             });
           }
           if(!selected.length){
-            alert('No detecto filas marcadas. Marca con ☑ las vallas que quieres mandar a Ruta Fijación.');
+            alert('No detecto filas marcadas. Asegúrate de marcar con ✓ las vallas que quieres mandar a Ruta Fijación.');
             return;
           }
           const banner = document.createElement('div');
