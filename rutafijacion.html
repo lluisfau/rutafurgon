@@ -111,7 +111,7 @@ document.addEventListener('click',function(event){
           <span class="text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-100 text-amber-800">Conector directo</span>
           <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">Conectar Cronos con Ruta Fijación en 1 toque</h3>
           <p class="text-xs text-slate-600 mt-0.5">
-            Marca en Cronos las vallas que quieres hacer hoy con su checkbox azul (☑), toca el marcador mágico y se cargarán aquí automáticamente con coordenadas, imagen a poner y enlace a foto.
+            Marca en Cronos las vallas que quieres hacer hoy con su checkbox azul, toca el marcador mágico y se cargarán aquí automáticamente con coordenadas, imagen a poner y enlace a foto.
           </p>
         </div>
         <button id="btnCloseCronosModal" type="button" class="px-2.5 py-1 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg">
@@ -136,7 +136,7 @@ document.addEventListener('click',function(event){
           <li>En <strong>URL</strong> borra lo que hay, <strong>pega el código</strong> que acabas de copiar y dale atrás para guardar.</li>
         </ol>
         <div class="pt-1 border-t border-blue-200/80 font-semibold text-blue-900">
-          3. Uso diario: Entra a Cronos, marca con ☑ las vallas de hoy, toca la barra de direcciones de Chrome, escribe <strong>"Mandar"</strong> y toca el marcador con estrella. ¡Listo!
+          3. Uso diario: Entra a Cronos, marca las vallas de hoy, toca la barra de direcciones de Chrome, escribe <strong>"Mandar"</strong> y toca el marcador con estrella. ¡Listo!
         </div>
       </div>
     </div>
@@ -523,55 +523,43 @@ document.addEventListener('click',function(event){
       const scriptBody = `
         (async function(){
           if(!location.hostname.includes('alphapublicidad.com')){
-            alert('Abre este marcador cuando estés dentro de Cronos (planning.alphapublicidad.com/site/fixations).');
+            alert('Abre este marcador cuando estes dentro de Cronos.');
             return;
           }
-          function isRowMarked(tr){
-            if(!tr || tr.querySelector('th')) return false;
-            const tds = tr.querySelectorAll('td');
-            if(tds.length < 3) return false;
-            const cb = tr.querySelector('input[type="checkbox"], [role="checkbox"]');
-            if(cb){
-              if(cb.checked === true) return true;
-              if(cb.getAttribute('aria-checked') === 'true') return true;
-              if(cb.classList && (cb.classList.contains('checked') || cb.classList.contains('active'))) return true;
-            }
-            const trCls = (tr.className || '').toLowerCase();
-            if(/(selected|active|table-active|row-selected|is-selected|checked)/.test(trCls)){
-              return true;
-            }
-            if(tr.getAttribute('aria-selected') === 'true' || tr.getAttribute('data-selected') === 'true'){
-              return true;
-            }
-            const firstCell = tds[0];
-            if(firstCell){
-              const fcCls = (firstCell.className || '').toLowerCase();
-              if(/(selected|active|checked)/.test(fcCls)) return true;
-              const fcText = (firstCell.innerText || '').trim();
-              if(/[✓✔☑]/.test(fcText)) return true;
-              const checkIcon = firstCell.querySelector('[class*="check"], [class*="tick"], [class*="selected"]');
-              if(checkIcon){
-                const icCls = (checkIcon.className || '').toLowerCase();
-                if(!/uncheck|empty|box/.test(icCls) || /checked|active|selected/.test(icCls)) return true;
-              }
-            }
-            return false;
+          function getContainerForElement(el){
+            if(!el) return null;
+            return el.closest('tr, li, article, [class*="row"], [class*="item"], [class*="card"], [role="row"]') || el.parentElement;
           }
-          function collectCheckedRows(doc){
-            const out = [];
-            doc.querySelectorAll('tr').forEach(tr => {
-              if(isRowMarked(tr) && !out.includes(tr)) out.push(tr);
+          function collectCheckedContainers(doc){
+            const found = [];
+            const inputs = Array.from(doc.querySelectorAll('input[type="checkbox"]:checked, [role="checkbox"][aria-checked="true"], [aria-checked="true"]'));
+            inputs.forEach(inp => {
+              const id = inp.id || '';
+              if(id.toLowerCase().includes('select-all') || id.toLowerCase().includes('checkall')) return;
+              const box = getContainerForElement(inp);
+              if(box && !found.includes(box)) found.push(box);
             });
-            return out;
+            if(!found.length){
+              doc.querySelectorAll('tr, [role="row"]').forEach(tr => {
+                if(tr.querySelector('th')) return;
+                const cls = (tr.className || '').toLowerCase();
+                if(/(selected|active|table-active|row-selected|is-selected|checked|info)/.test(cls)){
+                  if(!found.includes(tr)) found.push(tr);
+                }
+              });
+            }
+            return found;
           }
-          let selected = collectCheckedRows(document);
+          let selected = collectCheckedContainers(document);
           if(!selected.length){
             document.querySelectorAll('iframe').forEach(ifr => {
-              try{ if(ifr.contentDocument) selected = selected.concat(collectCheckedRows(ifr.contentDocument)); }catch(e){}
+              try{ if(ifr.contentDocument) selected = selected.concat(collectCheckedContainers(ifr.contentDocument)); }catch(e){}
             });
           }
           if(!selected.length){
-            alert('No detecto filas marcadas. Asegúrate de marcar con ✓ las vallas que quieres mandar a Ruta Fijación.');
+            var totalCbs = document.querySelectorAll('input[type="checkbox"]').length;
+            var checkedCbs = document.querySelectorAll('input[type="checkbox"]:checked').length;
+            alert('No detecto filas marcadas. Checkboxes en pagina: ' + totalCbs + ', marcados: ' + checkedCbs + '. Comprueba que el marcador este guardado con su URL exacta.');
             return;
           }
           const banner = document.createElement('div');
@@ -580,10 +568,10 @@ document.addEventListener('click',function(event){
           document.body.appendChild(banner);
           const results = [];
           for(let i=0; i<selected.length; i++){
-            const tr = selected[i];
-            const tds = Array.from(tr.querySelectorAll('td'));
-            const soporteLink = tr.querySelector('a[href*="soporte"], a[href*="support"], td:nth-child(3) a, a');
-            const soporteTxt = soporteLink ? soporteLink.innerText.replace(/\\s+/g,' ').trim() : (tds[2]?.innerText || '').replace(/\\s+/g,' ').trim();
+            const box = selected[i];
+            const tds = Array.from(box.querySelectorAll('td'));
+            const soporteLink = box.querySelector('a[href*="soporte"], a[href*="support"], a[href*="view"], td:nth-child(3) a, a');
+            const soporteTxt = soporteLink ? soporteLink.innerText.replace(/\\s+/g,' ').trim() : (tds[2]?.innerText || box.innerText.split('\\n')[0] || '').replace(/\\s+/g,' ').trim();
             const nueva = (tds[1]?.innerText || '').replace(/\\s+/g,' ').trim();
             const tipo = (tds[7]?.innerText || tds[tds.length - 2]?.innerText || '').replace(/\\s+/g,' ').trim();
             const cronosUrl = soporteLink ? soporteLink.href : '';
@@ -623,7 +611,7 @@ document.addEventListener('click',function(event){
           }
           banner.remove();
           if(!results.length){
-            alert('Se encontraron ' + selected.length + ' filas marcadas, pero no se pudieron extraer coordenadas del enlace de soporte.');
+            alert('Se detectaron ' + selected.length + ' elementos marcados, pero no se pudieron extraer coordenadas.');
             return;
           }
           const payload = encodeURIComponent(JSON.stringify(results));
