@@ -120,7 +120,7 @@ document.addEventListener('click',function(event){
       </div>
 
       <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
-        <div class="text-xs font-bold text-slate-800">1. Copia este código del Marcador Mágico:</div>
+        <div class="text-xs font-bold text-slate-800">1. Copia este código compacto del Marcador Mágico:</div>
         <textarea id="cronosBookmarkletTextarea" rows="4" readonly="" class="w-full p-2.5 text-[11px] font-mono bg-white border border-slate-300 rounded-xl focus:outline-none text-slate-700"></textarea>
         <button id="btnCopyBookmarklet" type="button" class="w-full py-2.5 px-4 bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs transition">
           📋 Copiar código del Marcador Mágico
@@ -520,109 +520,8 @@ document.addEventListener('click',function(event){
 
     function buildCronosBookmarkletCode() {
       const appUrl = window.location.origin + window.location.pathname;
-      const scriptBody = `
-        (async function(){
-          if(!location.hostname.includes('alphapublicidad.com')){
-            alert('Abre este marcador cuando estes dentro de Cronos.');
-            return;
-          }
-          function getContainerForElement(el){
-            if(!el) return null;
-            return el.closest('tr, li, article, [class*="row"], [class*="item"], [class*="card"], [role="row"]') || el.parentElement;
-          }
-          function collectCheckedContainers(doc){
-            const found = [];
-            const inputs = Array.from(doc.querySelectorAll('input[type="checkbox"]:checked, [role="checkbox"][aria-checked="true"], [aria-checked="true"]'));
-            inputs.forEach(inp => {
-              const id = inp.id || '';
-              if(id.toLowerCase().includes('select-all') || id.toLowerCase().includes('checkall')) return;
-              const box = getContainerForElement(inp);
-              if(box && !found.includes(box)) found.push(box);
-            });
-            if(!found.length){
-              doc.querySelectorAll('tr, [role="row"]').forEach(tr => {
-                if(tr.querySelector('th')) return;
-                const cls = (tr.className || '').toLowerCase();
-                if(/(selected|active|table-active|row-selected|is-selected|checked|info)/.test(cls)){
-                  if(!found.includes(tr)) found.push(tr);
-                }
-              });
-            }
-            return found;
-          }
-          let selected = collectCheckedContainers(document);
-          if(!selected.length){
-            document.querySelectorAll('iframe').forEach(ifr => {
-              try{ if(ifr.contentDocument) selected = selected.concat(collectCheckedContainers(ifr.contentDocument)); }catch(e){}
-            });
-          }
-          if(!selected.length){
-            var totalCbs = document.querySelectorAll('input[type="checkbox"]').length;
-            var checkedCbs = document.querySelectorAll('input[type="checkbox"]:checked').length;
-            alert('No detecto filas marcadas. Checkboxes en pagina: ' + totalCbs + ', marcados: ' + checkedCbs);
-            return;
-          }
-          const banner = document.createElement('div');
-          banner.style.cssText = 'position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:999999;background:#0f172a;color:#fff;padding:12px 18px;border-radius:12px;font-family:sans-serif;font-size:13px;font-weight:bold;box-shadow:0 10px 25px rgba(0,0,0,0.4);';
-          banner.textContent = 'Leyendo ' + selected.length + ' vallas de Cronos...';
-          document.body.appendChild(banner);
-          const results = [];
-          for(let i=0; i<selected.length; i++){
-            try{
-              const box = selected[i];
-              const tds = Array.from(box.querySelectorAll('td'));
-              const soporteLink = box.querySelector('a[href*="soporte"], a[href*="support"], a[href*="view"], td:nth-child(3) a, a');
-              const soporteTxt = soporteLink ? soporteLink.innerText.replace(/\\s+/g,' ').trim() : (tds[2]?.innerText || box.innerText.split('\\n')[0] || '').replace(/\\s+/g,' ').trim();
-              const nueva = (tds[1]?.innerText || '').replace(/\\s+/g,' ').trim();
-              const tipo = (tds[7]?.innerText || tds[tds.length - 2]?.innerText || '').replace(/\\s+/g,' ').trim();
-              const cronosUrl = soporteLink ? soporteLink.href : '';
-              let lat = null, lng = null, numero = '', fotoUrl = '';
-              if(cronosUrl){
-                banner.textContent = 'Extrayendo GPS (' + (i+1) + '/' + selected.length + ')...';
-                const resp = await fetch(cronosUrl);
-                const html = await resp.text();
-                const doc = new DOMParser().parseFromString(html, 'text/html');
-                doc.querySelectorAll('tr').forEach(r => {
-                  const cells = Array.from(r.querySelectorAll('th,td')).map(c => c.textContent.trim());
-                  for(let k=0; k<cells.length-1; k++){
-                    const key = cells[k].toLowerCase();
-                    if(key === 'latitud') lat = parseFloat(cells[k+1].replace(',','.'));
-                    if(key === 'longitud') lng = parseFloat(cells[k+1].replace(',','.'));
-                    if(key === 'número' || key === 'numero') numero = cells[k+1];
-                  }
-                });
-                const img = doc.querySelector('img[src*="soporte"], img[src*="uploads"], .img-thumbnail, img');
-                if(img && img.getAttribute('src')){
-                  fotoUrl = new URL(img.getAttribute('src'), cronosUrl).href;
-                }
-              }
-              if(lat && lng && !isNaN(lat) && !isNaN(lng)){
-                results.push({
-                  name: (numero ? '#' + numero + ' · ' : '') + soporteTxt,
-                  lat: Number(lat.toFixed(6)),
-                  lng: Number(lng.toFixed(6)),
-                  workMinutes: tipo.toLowerCase().includes('lona') ? 40 : 25,
-                  newCreatividad: nueva,
-                  supportType: tipo,
-                  cronosUrl: cronosUrl,
-                  photoUrl: fotoUrl
-                });
-              }
-            }catch(rowErr){}
-          }
-          banner.remove();
-          if(!results.length){
-            alert('Se detectaron ' + selected.length + ' filas marcadas, pero no se pudieron extraer coordenadas.');
-            return;
-          }
-          const targetUrl = '${appUrl}#cronos=' + encodeURIComponent(JSON.stringify(results));
-          const win = window.open(targetUrl, '_blank');
-          if(!win){
-            location.href = targetUrl;
-          }
-        })();
-      `.replace(/\s+/g, ' ').trim();
-      return 'javascript:' + encodeURIComponent(scriptBody);
+      const code = "(async()=>{if(!location.hostname.includes('alphapublicidad.com')){alert('Abre esto dentro de Cronos.');return;}const rows=[...document.querySelectorAll('tr')].filter(r=>r.querySelector('input[type=checkbox]:checked')&&!r.querySelector('th'));if(!rows.length){alert('Marca primero las casillas de las vallas.');return;}const res=[];for(const r of rows){try{const tds=[...r.querySelectorAll('td')];const a=r.querySelector('a[href]');const nom=a?a.innerText.trim():(tds[2]?.innerText||'').trim();const camp=(tds[1]?.innerText||'').trim();const tipo=(tds[7]?.innerText||'').trim();const u=a?a.href:'';let lat=null,lng=null,num='';if(u){const t=await(await fetch(u)).text();const d=new DOMParser().parseFromString(t,'text/html');d.querySelectorAll('tr').forEach(x=>{const c=[...x.querySelectorAll('th,td')].map(z=>z.textContent.trim());for(let i=0;i<c.length-1;i++){const k=c[i].toLowerCase();if(k==='latitud')lat=parseFloat(c[i+1].replace(',','.'));if(k==='longitud')lng=parseFloat(c[i+1].replace(',','.'));if(k==='número'||k==='numero')num=c[i+1];}});}if(lat&&lng)res.push({name:(num?'#'+num+' · ':'')+nom,lat:+lat.toFixed(6),lng:+lng.toFixed(6),workMinutes:tipo.toLowerCase().includes('lona')?40:25,newCreatividad:camp,supportType:tipo,cronosUrl:u});}catch(e){}}if(!res.length){alert('No se pudieron sacar coordenadas de las filas marcadas.');return;}location.href='" + appUrl + "#cronos='+encodeURIComponent(JSON.stringify(res));})();";
+      return "javascript:" + code;
     }
 
     function checkIncomingCronosPayload() {
