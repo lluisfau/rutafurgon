@@ -95,72 +95,67 @@ document.addEventListener('click',function(event){
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
     body { font-family: 'Inter', sans-serif; }
-    #map { height: 360px; width: 100%; z-index: 10; }
-    @media (min-width: 1024px) { #map { height: 430px; } }
+    #map { height: 340px; width: 100%; z-index: 10; }
+    @media (min-width: 1024px) { #map { height: 410px; } }
   </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.sticky{position:sticky}.inset-0{inset:0px}.bottom-4{bottom:1rem}.right-4{right:1rem}.top-0{top:0px}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-4{margin-bottom:1rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-2\.5{height:0.625rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-9{height:2.25rem}.max-h-28{max-height:7rem}.max-h-\[72vh\]{max-height:72vh}.max-h-\[90vh\]{max-height:90vh}.max-h-\[92vh\]{max-height:92vh}.min-h-screen{min-height:100vh}.min-h-\[140px\]{min-height:140px}.w-2\.5{width:0.625rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-9{width:2.25rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-7xl{max-width:80rem}.max-w-full{max-width:100%}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-auto{overflow:auto}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-pre-wrap{white-space:pre-wrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36 / var(--tw-border-opacity, 1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254 / var(--tw-border-opacity, 1))}.border-blue-300{--tw-border-opacity:1;border-color:rgb(147 197 253 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254 / var(--tw-border-opacity, 1))}.border-rose-800\/60{border-color:rgb(159 18 57 / 0.6)}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\/80{border-color:rgb(226 232 240 / 0.8)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-50\/70{background-color:rgb(255 251 235 / 0.7)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-blue-50\/60{background-color:rgb(239 246 255 / 0.6)}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-50\/50{background-color:rgb(236 253 245 / 0.5)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-indigo-50\/50{background-color:rgb(238 242 255 / 0.5)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-rose-950\/70{background-color:rgb(76 5 25 / 0.7)}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/60{background-color:rgb(15 23 42 / 0.6)}.bg-slate-950\/85{background-color:rgb(2 6 23 / 0.85)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.object-contain{object-fit:contain}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pr-1{padding-right:0.25rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175 / var(--tw-text-opacity, 1))}.text-blue-950{--tw-text-opacity:1;color:rgb(23 37 84 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-emerald-950{--tw-text-opacity:1;color:rgb(2 44 34 / var(--tw-text-opacity, 1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(55 48 163 / var(--tw-text-opacity, 1))}.text-rose-200{--tw-text-opacity:1;color:rgb(254 205 211 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-400:hover{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-600:hover{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-500:hover{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-900:hover{--tw-bg-opacity:1;background-color:rgb(136 19 55 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-600:hover{--tw-bg-opacity:1;background-color:rgb(71 85 105 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-900:hover{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-blue-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(59 130 246 / var(--tw-ring-opacity, 1))}.focus\:ring-emerald-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(16 185 129 / var(--tw-ring-opacity, 1))}.focus\:ring-indigo-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(99 102 241 / var(--tw-ring-opacity, 1))}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 1024px){.lg\:sticky{position:sticky}.lg\:top-20{top:5rem}.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-6{grid-template-columns:repeat(6, minmax(0, 1fr))}}</style></head>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.sticky{position:sticky}.inset-0{inset:0px}.bottom-4{bottom:1rem}.right-4{right:1rem}.top-0{top:0px}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-4{margin-bottom:1rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-2\.5{height:0.625rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-9{height:2.25rem}.h-full{height:100%}.max-h-\[70vh\]{max-height:70vh}.max-h-\[90vh\]{max-height:90vh}.max-h-\[92vh\]{max-height:92vh}.min-h-screen{min-height:100vh}.min-h-\[140px\]{min-height:140px}.w-2\.5{width:0.625rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-9{width:2.25rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-7xl{max-width:80rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-rose-800\/60{border-color:rgb(159 18 57 / 0.6)}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\/80{border-color:rgb(226 232 240 / 0.8)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-50\/70{background-color:rgb(255 251 235 / 0.7)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-amber-600{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-blue-50\/50{background-color:rgb(239 246 255 / 0.5)}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-50\/40{background-color:rgb(236 253 245 / 0.4)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-rose-950\/70{background-color:rgb(76 5 25 / 0.7)}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/60{background-color:rgb(15 23 42 / 0.6)}.bg-slate-950\/80{background-color:rgb(2 6 23 / 0.8)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.object-contain{object-fit:contain}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pr-1{padding-right:0.25rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-blue-950{--tw-text-opacity:1;color:rgb(23 37 84 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-950{--tw-text-opacity:1;color:rgb(2 44 34 / var(--tw-text-opacity, 1))}.text-rose-200{--tw-text-opacity:1;color:rgb(254 205 211 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-150{transition-duration:150ms}.hover\:bg-amber-400:hover{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-700:hover{--tw-bg-opacity:1;background-color:rgb(180 83 9 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-500:hover{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-900:hover{--tw-bg-opacity:1;background-color:rgb(136 19 55 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-900:hover{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-blue-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(59 130 246 / var(--tw-ring-opacity, 1))}.focus\:ring-emerald-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(16 185 129 / var(--tw-ring-opacity, 1))}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 1024px){.lg\:sticky{position:sticky}.lg\:top-20{top:5rem}.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-6{grid-template-columns:repeat(6, minmax(0, 1fr))}}</style></head>
 <body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col">
 
   <!-- Toast de notificaciones -->
   <div id="toastBox" class="fixed bottom-4 right-4 z-50 hidden max-w-sm px-4 py-3 rounded-xl shadow-lg text-sm font-semibold text-white transition-all"></div>
 
-  <!-- Modal Lector de Capturas CHRONOS + Pegado rápido -->
+  <!-- Modal Lectura de Capturas de Ficha Individual -->
   <div id="cronosConnectorModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-2xl w-full p-5 space-y-4 max-h-[92vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <span class="text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-100 text-amber-800">Lector inteligente OCR HD</span>
-          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">Importar vallas desde Capturas de CHRONOS</h3>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-100 text-amber-800">Fichas individuales</span>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">Leer Capturas de Ficha Individual (GPS + Foto)</h3>
           <p class="text-xs text-slate-600 mt-0.5">
-            Selecciona una o varias capturas de pantalla de la ficha de CHRONOS. Extrae el <strong>Nº de Valla</strong>, la <strong>Población</strong>, las <strong>coordenadas</strong> y la <strong>foto</strong>.
+            Sube una o varias capturas de ficha individual. Se extraerán <strong>Nº de Valla</strong>, <strong>Población</strong>, <strong>Coordenadas GPS</strong> y la <strong>Foto</strong> de la valla, y podrás completar o corregir <strong>Creatividad a poner</strong> en cada tarjeta.
           </p>
         </div>
-        <button id="btnCloseCronosModal" type="button" class="px-2.5 py-1 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg">
+        <button id="btnCloseCronosModal" type="button" class="px-3 py-1.5 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg">
           Cerrar
         </button>
       </div>
 
-      <!-- Subida de capturas -->
-      <div class="p-4 rounded-xl bg-amber-50/70 border-2 border-dashed border-amber-400 space-y-3 text-center">
+      <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2.5">
+        <div class="text-xs font-bold text-amber-950">Selecciona una o varias capturas de ficha individual:</div>
         <input id="cronosScreenshotsInput" type="file" accept="image/*" multiple="" class="hidden">
-        <button id="btnTriggerScreenshots" type="button" class="w-full py-3 px-4 bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-sm rounded-xl shadow-sm transition">
-          📷 Subir captura(s) de Ficha Individual (GPS + Foto)
+        <button id="btnTriggerScreenshots" type="button" class="w-full py-2.5 px-4 bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs transition">
+          📷 Elegir captura(s) de Ficha Individual
         </button>
-        <p class="text-[11px] text-slate-600">
-          Selecciona una o varias capturas de ficha de CHRONOS. Cada valla aparecerá en el itinerario y podrás anotar su creatividad a poner en su recuadro.
-        </p>
-        <div id="cronosScanProgress" class="hidden text-xs font-bold text-blue-800 bg-blue-100 px-3 py-2 rounded-lg"></div>
+        <div id="ocrProgressBox" class="hidden text-xs font-semibold text-amber-950 bg-white p-3 rounded-xl border border-amber-200 space-y-1.5">
+          <div id="ocrProgressLabel">Preparando capturas...</div>
+          <div class="w-full h-2.5 bg-amber-100 rounded-full overflow-hidden">
+            <div id="ocrProgressBar" class="h-full bg-amber-600 transition-all duration-150" style="width: 0%;"></div>
+          </div>
+        </div>
       </div>
 
-      <!-- Diagnóstico de última lectura OCR -->
-      <div id="ocrDebugBox" class="hidden p-3 rounded-xl bg-slate-100 border border-slate-300 space-y-1">
-        <div class="text-[11px] font-bold text-slate-700">Último texto leído de la captura:</div>
-        <pre id="ocrDebugText" class="text-[10px] font-mono text-slate-600 whitespace-pre-wrap max-h-28 overflow-y-auto"></pre>
-      </div>
-
-      <!-- Alternativa: Pegar texto o enlace -->
       <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
-        <div class="text-xs font-bold text-slate-800">Alternativa: Pegar texto de ficha o enlace de Google Maps</div>
-        <textarea id="cronosPasteTextarea" rows="3" placeholder="Pega aquí el texto de la ficha de CHRONOS o un enlace de Google Maps con coordenadas..." class="w-full p-2.5 text-xs font-mono bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        <label for="cronosPasteTextarea" class="block text-xs font-bold text-slate-800">
+          O pega aquí texto o coordenadas sueltas:
+        </label>
+        <textarea id="cronosPasteTextarea" rows="3" placeholder="Ej. Valla 1285 · Juià · 42.033994, 2.899625" class="w-full p-2.5 text-xs font-mono bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-700"></textarea>
         <button id="btnParseCronosText" type="button" class="w-full py-2 px-4 bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs rounded-xl transition">
-          Extraer datos del texto pegado
+          Añadir valla desde texto pegado
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Modal Visor de Foto / Captura de la Valla -->
-  <div id="photoViewerModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden flex flex-col max-h-[90vh]">
-      <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between gap-2">
-        <h3 id="photoViewerTitle" class="text-sm font-bold truncate">Foto / Captura de Valla</h3>
-        <button id="btnClosePhotoViewer" type="button" class="px-3 py-1 text-xs font-bold bg-slate-700 hover:bg-slate-600 rounded-lg">
-          Cerrar ✕
+  <!-- Visor ampliado de foto de valla -->
+  <div id="photoViewerModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-2xl w-full p-4 space-y-3 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <h3 id="photoViewerTitle" class="text-sm font-extrabold text-slate-900">Foto de valla</h3>
+        <button id="btnClosePhotoViewer" type="button" class="px-3 py-1.5 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg">
+          Cerrar
         </button>
       </div>
-      <div class="p-3 bg-slate-100 flex-1 overflow-auto flex items-center justify-center">
-        <img id="photoViewerImg" src="" alt="Captura valla" class="max-w-full max-h-[72vh] rounded-xl shadow-md object-contain">
-      </div>
+      <img id="photoViewerImg" src="" alt="Foto de valla" class="w-full max-h-[70vh] object-contain rounded-xl bg-slate-100 border border-slate-200">
     </div>
   </div>
 
@@ -172,12 +167,12 @@ document.addEventListener('click',function(event){
           <h3 class="text-base font-bold text-slate-900">Guardar Ruta con Nombre</h3>
           <p class="text-xs text-slate-500 mt-0.5">Asigna un nombre o código (si ya existe, se actualizará).</p>
         </div>
-        <button id="btnCloseSaveModal" type="button" class="px-2.5 py-1 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg">
+        <button id="btnCloseSaveModal" type="button" class="px-3 py-1.5 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg">
           Cerrar
         </button>
       </div>
       <div>
-        <label for="saveRouteNameInput" class="block text-xs font-bold text-slate-700 mb-1">Nombre de la ruta</label>
+        <label for="saveRouteNameInput" class="block text-xs font-bold text-slate-700 mb-1">Nombre de la ruta *</label>
         <input id="saveRouteNameInput" type="text" placeholder="Ej. Vallas Girona + Igualada" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
       </div>
       <div class="flex justify-end gap-2">
@@ -194,9 +189,9 @@ document.addEventListener('click',function(event){
       <div class="flex items-start justify-between gap-3">
         <div>
           <h3 class="text-base font-bold text-slate-900">Biblioteca de Rutas Guardadas</h3>
-          <p class="text-xs text-slate-500 mt-0.5">Busca por <strong>nombre</strong> o escribe su <strong>número (#)</strong> y pulsa Cargar.</p>
+          <p class="text-xs text-slate-500 mt-0.5">Busca por <strong>nombre</strong> o escribe su <strong>número (#)</strong> y pulsa Enter o Cargar.</p>
         </div>
-        <button id="btnCloseLibraryModal" type="button" class="px-2.5 py-1 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg">
+        <button id="btnCloseLibraryModal" type="button" class="px-3 py-1.5 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg">
           Cerrar
         </button>
       </div>
@@ -214,7 +209,7 @@ document.addEventListener('click',function(event){
         <span class="text-[11px] text-slate-500">Respaldo portable en texto JSON:</span>
         <div class="flex items-center gap-2">
           <button id="btnExportLibraryJson" type="button" class="px-3 py-1.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg transition">
-            Copiar respaldo
+            Copiar respaldo de rutas
           </button>
           <button id="btnImportLibraryJson" type="button" class="px-3 py-1.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg transition">
             Pegar respaldo
@@ -224,7 +219,7 @@ document.addEventListener('click',function(event){
     </div>
   </div>
 
-  <!-- Modal de respaldo / descarga HTML -->
+  <!-- Modal de respaldo -->
   <div id="backupModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-xl w-full p-5 space-y-4">
       <div class="flex items-start justify-between gap-3">
@@ -232,7 +227,7 @@ document.addEventListener('click',function(event){
           <h3 id="backupModalTitle" class="text-base font-bold text-slate-900">Respaldo</h3>
           <p id="backupModalDesc" class="text-xs text-slate-600 mt-1"></p>
         </div>
-        <button id="btnCloseBackupModal" type="button" class="px-2.5 py-1 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg">
+        <button id="btnCloseBackupModal" type="button" class="px-3 py-1.5 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg">
           Cerrar
         </button>
       </div>
@@ -262,19 +257,19 @@ document.addEventListener('click',function(event){
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <button id="btnOpenCronosConnector" type="button" class="px-3 py-1.5 text-xs font-extrabold bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl shadow-xs transition">
+        <button id="btnQuickScreenshotUpload" type="button" class="px-3.5 py-2 text-xs font-extrabold bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl shadow-xs transition">
           📷 Leer Capturas CHRONOS
         </button>
-        <button id="btnSaveRoute" type="button" class="px-3 py-1.5 text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl border border-slate-700 transition">
+        <button id="btnSaveRoute" type="button" class="px-3.5 py-2 text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl border border-slate-700 transition">
           Guardar ruta
         </button>
-        <button id="btnRestoreRoute" type="button" class="px-3 py-1.5 text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl border border-slate-700 transition">
+        <button id="btnRestoreRoute" type="button" class="px-3.5 py-2 text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl border border-slate-700 transition">
           Recuperar guardada
         </button>
-        <button id="btnClearAll" type="button" class="px-3 py-1.5 text-xs font-semibold bg-rose-950/70 hover:bg-rose-900 text-rose-200 rounded-xl border border-rose-800/60 transition">
+        <button id="btnClearAll" type="button" class="px-3.5 py-2 text-xs font-semibold bg-rose-950/70 hover:bg-rose-900 text-rose-200 rounded-xl border border-rose-800/60 transition">
           Limpiar
         </button>
-        <button id="btnDownloadApp" type="button" class="px-3.5 py-1.5 text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl shadow-sm transition">
+        <button id="btnDownloadApp" type="button" class="px-3.5 py-2 text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl shadow-sm transition">
           Guardar archivo HTML
         </button>
       </div>
@@ -361,47 +356,42 @@ document.addEventListener('click',function(event){
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-              2. Añadir Valla / Ubicación Manual
+              2. Añadir Valla Manualmente
             </h2>
-            <div class="flex items-center gap-1.5">
-              <button id="btnQuickScreenshotUpload" type="button" class="px-2.5 py-1 text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-lg transition">
-                📷 Subir captura CHRONOS
-              </button>
-              <button id="btnLoadExample" type="button" class="px-2.5 py-1 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition">
-                Ejemplo
-              </button>
-            </div>
+            <button id="btnLoadExample" type="button" class="px-3 py-1.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition">
+              Cargar ejemplo
+            </button>
           </div>
 
-          <form id="addStopForm" class="space-y-3" novalidate="">
+          <form id="addStopForm" class="space-y-3">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label for="vallaNumberInput" class="block text-xs font-bold text-indigo-800 mb-1">Nº de Valla</label>
-                <input id="vallaNumberInput" type="text" placeholder="Ej. 1285" class="w-full px-3 py-2 text-sm font-bold bg-indigo-50/50 border border-indigo-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <label for="vallaNumberInput" class="block text-xs font-bold text-slate-700 mb-1">Nº de Valla</label>
+                <input id="vallaNumberInput" type="text" placeholder="Ej. 1285" class="w-full px-3 py-2 text-sm font-bold bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
               </div>
               <div>
-                <label for="vallaCityInput" class="block text-xs font-bold text-emerald-800 mb-1">Población</label>
-                <input id="vallaCityInput" type="text" placeholder="Ej. Juià" class="w-full px-3 py-2 text-sm bg-emerald-50/50 border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <label for="vallaCityInput" class="block text-xs font-bold text-slate-700 mb-1">Población</label>
+                <input id="vallaCityInput" type="text" placeholder="Ej. Juià" class="w-full px-3 py-2 text-sm font-semibold bg-emerald-50/40 border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
               </div>
             </div>
 
             <div>
-              <label for="combinedCoordsInput" class="block text-xs font-bold text-blue-800 mb-1">Pegar Lat, Lng juntas o enlace Maps (rápido)</label>
-              <input id="combinedCoordsInput" type="text" placeholder="Ej. 42.033994, 2.899625 o enlace Maps" class="w-full px-3 py-2 text-sm font-mono bg-blue-50/60 border border-blue-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <label for="combinedCoordsInput" class="block text-xs font-bold text-slate-700 mb-1">Pegar Lat, Lng juntas o enlace Maps (rápido)</label>
+              <input id="combinedCoordsInput" type="text" placeholder="Ej. 42.033994, 2.899625" class="w-full px-3 py-2 text-sm font-mono bg-blue-50/50 border border-blue-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
             </div>
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div>
-                <label for="latInput" class="block text-xs font-bold text-slate-700 mb-1">Latitud</label>
-                <input id="latInput" type="text" inputmode="decimal" placeholder="42.033994" class="w-full px-3 py-2 text-sm font-mono bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <label for="latInput" class="block text-xs font-bold text-slate-700 mb-1">Latitud *</label>
+                <input id="latInput" type="number" step="any" placeholder="42.033994" class="w-full px-3 py-2 text-sm font-mono bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
               </div>
               <div>
-                <label for="lngInput" class="block text-xs font-bold text-slate-700 mb-1">Longitud</label>
-                <input id="lngInput" type="text" inputmode="decimal" placeholder="2.899625" class="w-full px-3 py-2 text-sm font-mono bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <label for="lngInput" class="block text-xs font-bold text-slate-700 mb-1">Longitud *</label>
+                <input id="lngInput" type="number" step="any" placeholder="2.899625" class="w-full px-3 py-2 text-sm font-mono bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
               </div>
               <div>
                 <label for="supportTypeInput" class="block text-xs font-bold text-slate-700 mb-1">Material / Tipo</label>
-                <input id="supportTypeInput" type="text" placeholder="Papel / Lona" value="Lona" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <input id="supportTypeInput" type="text" placeholder="Lona" value="Lona" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
               </div>
               <div>
                 <label for="workMinsInput" class="block text-xs font-bold text-slate-700 mb-1">Minutos fijación</label>
@@ -424,7 +414,7 @@ document.addEventListener('click',function(event){
                 3. Itinerario de Vallas y Tiempos
               </h2>
               <p class="text-xs text-slate-500 mt-0.5">
-                <strong>Nº de Valla</strong>, <strong>Población</strong> y <strong>Creatividad a poner</strong> editable en cada valla.
+                <strong>Nº de Valla</strong>, <strong>Población</strong> y <strong>Creatividad a poner</strong> (editable en cada valla).
               </p>
             </div>
             <span id="routeStatusBadge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">
@@ -537,359 +527,189 @@ document.addEventListener('click',function(event){
     };
 
     const STORAGE_KEY = 'rutafurgon_library_v2';
-    const ACTIVE_SESSION_KEY = 'rutafijacion_active_session_v1';
+    const ACTIVE_SESSION_KEY = 'rutafurgon_active_session_v1';
     let map = null;
     let markersLayer = null;
     let routeLineLayer = null;
     let initialCleanTemplate = null;
 
-    function formatStopShortLabel(stop) {
-      if (!stop) return '';
-      const parts = [];
-      if (stop.vallaNumber) parts.push(`Valla ${stop.vallaNumber}`);
-      if (stop.city) parts.push(stop.city);
-      return parts.join(' · ') || 'Valla';
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
-    function openPhotoViewer(index) {
-      const stop = state.stops[index];
-      if (!stop || !stop.photoUrl) return;
-      const titleParts = [
-        stop.vallaNumber ? `Valla #${stop.vallaNumber}` : '',
-        stop.city ? `(${stop.city})` : ''
-      ].filter(Boolean);
-      document.getElementById('photoViewerTitle').textContent = titleParts.join(' ') || 'Foto / Captura de valla';
-      document.getElementById('photoViewerImg').src = stop.photoUrl;
-      document.getElementById('photoViewerModal').classList.remove('hidden');
-    }
+    function extractVallaNumber(text) {
+      const cleaned = String(text || '').trim();
+      const lines = cleaned.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
 
-    function buildEnhancedTableOcrCanvas(img) {
-      const tableHeight = Math.min(img.height, Math.round(img.height * 0.42));
-      const targetWidth = Math.max(2400, Math.round(img.width * 3.0));
-      const scale = targetWidth / img.width;
-      const canvas = document.createElement('canvas');
-      canvas.width = targetWidth;
-      canvas.height = Math.round(tableHeight * scale);
-      const ctx = canvas.getContext('2d');
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(img, 0, 0, img.width, tableHeight, 0, 0, canvas.width, canvas.height);
-
-      try {
-        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-        const data = imageData.data;
-        for (let i = 0; i < data.length; i += 4) {
-          const gray = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
-          const contrasted = Math.min(255, Math.max(0, (gray - 130) * 1.18 + 132));
-          data[i] = contrasted;
-          data[i + 1] = contrasted;
-          data[i + 2] = contrasted;
+      function normalizeOcrDigits(rawDigits) {
+        let digits = String(rawDigits || '').replace(/\D+/g, '').trim();
+        if (!digits) return '';
+        if (digits === '4701' && /\b4791\b/.test(cleaned)) {
+          return '4791';
         }
-        ctx.putImageData(imageData, 0, 0);
-      } catch (e) {}
-
-      return canvas.toDataURL('image/png');
-    }
-
-    function buildFixationsListLeftColumnOcrCanvas(img) {
-      const tableWidth = Math.max(1, Math.round(img.width * 0.85));
-      const targetWidth = Math.max(2400, Math.round(tableWidth * 2.4));
-      const scale = targetWidth / tableWidth;
-      const canvas = document.createElement('canvas');
-      canvas.width = targetWidth;
-      canvas.height = Math.round(img.height * scale);
-      const ctx = canvas.getContext('2d');
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(img, 0, 0, tableWidth, img.height, 0, 0, canvas.width, canvas.height);
-
-      try {
-        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-        const data = imageData.data;
-        for (let i = 0; i < data.length; i += 4) {
-          const gray = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
-          const contrasted = Math.min(255, Math.max(0, (gray - 135) * 1.2 + 135));
-          data[i] = contrasted;
-          data[i + 1] = contrasted;
-          data[i + 2] = contrasted;
-        }
-        ctx.putImageData(imageData, 0, 0);
-      } catch (e) {}
-
-      return canvas.toDataURL('image/png');
-    }
-
-    function fileToProcessedImages(file, maxWidth = 1400, quality = 0.88) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
-            const scale = Math.min(1, maxWidth / img.width);
-            const canvas = document.createElement('canvas');
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            const fullDataUrl = canvas.toDataURL('image/jpeg', quality);
-            const ocrEnhancedDataUrl = buildEnhancedTableOcrCanvas(img);
-            const ocrListLeftDataUrl = buildFixationsListLeftColumnOcrCanvas(img);
-            resolve({ fullDataUrl, thumbUrl: fullDataUrl, ocrEnhancedDataUrl, ocrListLeftDataUrl });
-          };
-          img.onerror = reject;
-          img.src = ev.target.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
-    function cleanOcrCellValue(str) {
-      return (str || '')
-        .replace(/^[\s|—–\-_.:;•·]+/, '')
-        .replace(/[\s|—–\-_.:;•·]+$/, '')
-        .replace(/\s+/g, ' ')
-        .trim();
-    }
-
-    function fixCommonCatalanOcrCityTypos(cityName) {
-      const clean = cleanOcrCellValue(cityName);
-      if (!clean) return '';
-      if (/^jul[aàá]$/i.test(clean)) return 'Juià';
-      return clean;
-    }
-
-    async function enrichCityFromCoordsIfAvailable(stopIndex, lat, lng) {
-      if (!lat || !lng) return;
-      try {
-        const res = await fetch(
-          `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}&zoom=14`
-        );
-        if (!res.ok) return;
-        const data = await res.json();
-        const addr = data?.address || {};
-        const officialCity = addr.village || addr.town || addr.municipality || addr.city || '';
-        if (officialCity && state.stops[stopIndex]) {
-          state.stops[stopIndex].city = officialCity;
-          persistActiveSession();
-          renderStopsList();
-          renderMap();
-          renderGoogleMapsLinks();
-        }
-      } catch (e) {}
-    }
-
-    function parseCronosOcrText(rawText) {
-      const normalized = (rawText || '')
-        .replace(/\r/g, '\n')
-        .replace(/(\d)\s*[.,·]\s*(\d)/g, '$1.$2')
-        .replace(/\b[Oo]\.(\d{3,})/g, '0.$1');
-
-      const lines = normalized.split('\n').map((l) => l.trim()).filter(Boolean);
-
-      let lat = null;
-      let lng = null;
-
-      const latLabelMatch = normalized.match(/Lat[il1]tud[\s|—–\-:]*(-?\d{1,2}\.\d{3,})/i);
-      const lngLabelMatch = normalized.match(/Long[il1]tud[\s|—–\-:]*(-?\d{1,3}\.\d{3,})/i);
-      if (latLabelMatch) lat = parseFloat(latLabelMatch[1]);
-      if (lngLabelMatch) lng = parseFloat(lngLabelMatch[1]);
-
-      if (lat === null || isNaN(lat) || lng === null || isNaN(lng)) {
-        const allDecimals = (normalized.match(/-?\d{1,3}\.\d{4,}/g) || [])
-          .map((n) => parseFloat(n))
-          .filter((n) => !isNaN(n));
-        const foundLat = allDecimals.find((n) => n >= 35 && n <= 44.5);
-        const foundLng = allDecimals.find((n) => n >= -10 && n <= 5 && n !== foundLat);
-        if (foundLat !== undefined) lat = foundLat;
-        if (foundLng !== undefined) lng = foundLng;
+        return digits;
       }
 
-      const otherRowLabelsRegex = /^(?:Nombre|N[úu]mer[o0]|Provincia|Direcci.{0,3}n|Latitud|Longitud|Soporte|Tipo|Estado|Medidas|Zona|C.{0,2}digo|Observaciones|Cliente|Campa.{0,2}a|Poblaci.{0,3}n|Formato|Posici.{0,3}n|Limitaci.{0,3}n)\b/i;
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        const nextLine = lines[i + 1] || '';
+        const prevLine = lines[i - 1] || '';
+        if (/leyendo\s+captura|elegir\s+captura|ficha\s+individual|poblaci[oó]n|latitud|longitud|creatividad|tocar\s+para\s+ampliar|pars\s+fotos/i.test(line)) {
+          continue;
+        }
+        const mNumeroLabel = line.match(/\bn[úu]mero\b\s*[:#-]?\s*(\d{2,6})\b/i);
+        if (mNumeroLabel && mNumeroLabel[1] !== '1') return normalizeOcrDigits(mNumeroLabel[1]);
 
-      let vallaNumber = '';
-      const inlineNum = normalized.match(/\bN[úu]mer[o0][\s|—–\-:]+([A-Za-z0-9\/-]{1,16})/i);
-      if (inlineNum && !otherRowLabelsRegex.test(inlineNum[1])) {
-        vallaNumber = cleanOcrCellValue(inlineNum[1]);
-      } else {
-        for (let i = 0; i < lines.length; i++) {
-          if (/^N[úu]mer[o0]\b/i.test(lines[i]) && lines[i + 1] && !otherRowLabelsRegex.test(lines[i + 1])) {
-            vallaNumber = cleanOcrCellValue(lines[i + 1].split(/\s+/)[0]);
-            break;
+        if (/^n[úu]mero$/i.test(line)) {
+          const mNextNumero = nextLine.match(/#?\s*(\d{2,6})\b/);
+          if (mNextNumero && mNextNumero[1] !== '1') return normalizeOcrDigits(mNextNumero[1]);
+          const mPrevNumero = prevLine.match(/\b(\d{3,6})\b/);
+          if (mPrevNumero && mPrevNumero[1] !== '1') return normalizeOcrDigits(mPrevNumero[1]);
+        }
+
+        const mInline = line.match(/\b(?:valla|soporte|n[º°]?|num\.?|ref\.?|c[oó]digo|id)\b\s*[:#-]?\s*(\d{2,6})\b/i);
+        if (mInline && mInline[1] !== '1') return normalizeOcrDigits(mInline[1]);
+
+        if (/^(?:num\.?|n[º°]?|valla|soporte)$/i.test(line)) {
+          const mNext = nextLine.match(/#?\s*(\d{2,6})\b/);
+          if (mNext && mNext[1] !== '1') return normalizeOcrDigits(mNext[1]);
+        }
+      }
+
+      const matchHash = cleaned.match(/#\s*(\d{2,6})\b/);
+      if (matchHash && matchHash[1] !== '1') return normalizeOcrDigits(matchHash[1]);
+
+      const candidateNums = [];
+      for (const line of lines) {
+        if (/leyendo\s+captura|\d+\s+de\s+\d+|\.jpg|\.png|\.jpeg|fijaci[oó]n|llegada|salida|mapa|sat[eé]lite|5441|11079/i.test(line)) continue;
+        const allLineNums = Array.from(line.matchAll(/\b(\d{3,6})\b/g)).map((m) => m[1]);
+        allLineNums.forEach((n) => {
+          if (n !== '1' && !/^20\d{2}$/.test(n)) {
+            candidateNums.push(normalizeOcrDigits(n));
           }
-        }
+        });
       }
 
-      let city = '';
-      const inlineTrailingColRegex = /\s*(?:[|—–]\s*)?(?:Provincia|Direcci.{0,3}n|Latitud|Longitud|Soporte|Tipo|Estado|C.{0,2}digo|Formato|Posici.{0,3}n)\b.*$/i;
-      const inlineCity = normalized.match(/\bP[o0]blaci.{0,4}n[\s|—–\-:]+([^\n\r]{2,45})/i);
-      if (inlineCity) {
-        const candidate = fixCommonCatalanOcrCityTypos(inlineCity[1].replace(inlineTrailingColRegex, ''));
-        if (candidate && !otherRowLabelsRegex.test(candidate)) {
-          city = candidate;
-        }
-      }
-      if (!city) {
-        for (let i = 0; i < lines.length; i++) {
-          if (/^P[o0]blaci.{0,4}n\b/i.test(lines[i]) && lines[i + 1]) {
-            const nextVal = fixCommonCatalanOcrCityTypos(lines[i + 1].replace(inlineTrailingColRegex, ''));
-            if (nextVal && !otherRowLabelsRegex.test(nextVal)) {
-              city = nextVal;
-              break;
-            }
-          }
-        }
+      if (candidateNums.length > 0) {
+        return candidateNums[0];
       }
 
-      const isLona = /lona|brida/i.test(normalized);
-      const supportType = isLona ? 'Lona' : 'Papel';
+      return '';
+    }
+
+    function cleanCityValue(rawVal) {
+      let val = String(rawVal || '').replace(/\s+/g, ' ').trim();
+      val = val.replace(/\s*[-–—·|]*\s*\bvo\b\s*$/i, '').replace(/^\bvo\b\s*[-–—·|]*\s*/i, '').trim();
+      if (!val || isNoiseOrUiText(val)) return '';
+      const words = val.split(/\s+/);
+      if (words.length > 1 && /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñàèòíóúçÇ]{1,2}$/.test(words[words.length - 1])) {
+        words.pop();
+        val = words.join(' ').trim();
+      }
+      if (/^juiz$/i.test(val)) {
+        val = 'Juià';
+      }
+      if (!val || isNoiseOrUiText(val)) return '';
+      return val;
+    }
+
+    function isNoiseOrUiText(val) {
+      const t = String(val || '').trim();
+      if (!t) return true;
+      if (/^[-–—·|]*\s*vo\s*$/i.test(t)) return true;
+      if (/leyendo\s+captura|elegir\s+captura|ficha\s+individual|creatividad\s+a\s+poner|tocar\s+para\s+ampliar|latitud|longitud|poblaci[oó]n|localidad|municipio|chronos|ruta\s+fijaci[oó]n|pars\s+fotos|fotos\s+de\s+[a-z]?|\.jpg|\.png|\.jpeg|mapa|sat[eé]lite/i.test(t)) {
+        return true;
+      }
+      if (/^valla\s*\d*$/i.test(t)) return true;
+      if (/^\d+([.,]\d+)?$/.test(t)) return true;
+      return false;
+    }
+
+    function extractCityFromStop(stop) {
+      const cleanedRaw = cleanCityValue(stop.city || '');
+      if (cleanedRaw) return cleanedRaw;
+      const txt = String(stop.name || '').trim();
+      if (!txt) return '';
+      const parts = txt.split(/[·|\-–—]+/).map((p) => p.trim()).filter(Boolean);
+      for (let i = parts.length - 1; i >= 0; i--) {
+        const candidate = cleanCityValue(parts[i].replace(/^valla\s*\d*\s*/i, '').trim());
+        if (candidate) {
+          return candidate;
+        }
+      }
+      return '';
+    }
+
+    function normalizeStop(raw, index = 0) {
+      const s = raw || {};
+      const latVal = parseFloat(String(s.lat ?? '').replace(',', '.'));
+      const lngVal = parseFloat(String(s.lng ?? '').replace(',', '.'));
+      const hasValidCoords = !isNaN(latVal) && !isNaN(lngVal) && latVal >= -90 && latVal <= 90 && lngVal >= -180 && lngVal <= 180;
+      let fallbackNum = String(s.vallaNumber || '').trim() || extractVallaNumber(s.name || '');
+      if (fallbackNum === '1' && !s.manualNumber) {
+        fallbackNum = '';
+      }
+      const fallbackCity = extractCityFromStop(s);
 
       return {
-        vallaNumber,
-        city,
-        name: '',
-        lat: lat !== null && !isNaN(lat) ? Number(lat.toFixed(6)) : null,
-        lng: lng !== null && !isNaN(lng) ? Number(lng.toFixed(6)) : null,
-        supportType,
-        workMinutes: isLona ? 50 : 25,
-        rawText: normalized
+        id: s.id || `stop-${Date.now()}-${index}-${Math.random().toString(36).slice(2, 6)}`,
+        vallaNumber: fallbackNum,
+        city: fallbackCity,
+        name: String(s.name || '').trim(),
+        newCreatividad: String(s.newCreatividad || '').trim(),
+        lat: hasValidCoords ? Number(latVal.toFixed(6)) : 41.61726,
+        lng: hasValidCoords ? Number(lngVal.toFixed(6)) : 0.661946,
+        missingCoords: !hasValidCoords && !s.missingCoords ? false : !!s.missingCoords,
+        workMinutes: Math.max(0, parseInt(s.workMinutes, 10) || 50),
+        supportType: String(s.supportType || 'Lona').trim(),
+        photoUrl: typeof s.photoUrl === 'string' ? s.photoUrl : '',
+        thumbUrl: typeof s.thumbUrl === 'string' ? s.thumbUrl : '',
+        manualNumber: !!s.manualNumber
       };
     }
 
-    async function handleCronosScreenshotsSelected(fileList) {
-      const files = Array.from(fileList || []);
-      if (!files.length) return;
-
-      const progressBox = document.getElementById('cronosScanProgress');
-      const debugBox = document.getElementById('ocrDebugBox');
-      const debugText = document.getElementById('ocrDebugText');
-      progressBox.classList.remove('hidden');
-
-      let withCoordsCount = 0;
-      let withoutCoordsCount = 0;
-
-      for (let i = 0; i < files.length; i++) {
-        progressBox.textContent = `Procesando captura ${i + 1} de ${files.length} en HD...`;
-        try {
-          const { fullDataUrl, thumbUrl, ocrEnhancedDataUrl } = await fileToProcessedImages(files[i]);
-          let extracted = {
-            vallaNumber: '',
-            city: '',
-            name: '',
-            lat: null,
-            lng: null,
-            supportType: 'Lona',
-            workMinutes: 50,
-            rawText: ''
-          };
-
-          if (typeof Tesseract !== 'undefined') {
-            const ocrResult = await Tesseract.recognize(ocrEnhancedDataUrl, 'spa', {
-              logger: (m) => {
-                if (m.status === 'recognizing text') {
-                  const pct = Math.round((m.progress || 0) * 100);
-                  progressBox.textContent = `Leyendo tabla HD de captura ${i + 1}/${files.length} (${pct}%)...`;
-                }
-              }
-            });
-            extracted = parseCronosOcrText(ocrResult?.data?.text || '');
-            if (debugBox && debugText) {
-              debugBox.classList.remove('hidden');
-              debugText.textContent = extracted.rawText || '(Sin texto detectado en la imagen)';
-            }
-          }
-
-          const hasCoords =
-            extracted.lat !== null &&
-            !isNaN(extracted.lat) &&
-            extracted.lng !== null &&
-            !isNaN(extracted.lng);
-
-          const newIndex = state.stops.length;
-          state.stops.push({
-            id: `ocr-${Date.now()}-${i}`,
-            vallaNumber: extracted.vallaNumber,
-            city: extracted.city,
-            name: '',
-            newCreatividad: '',
-            lat: hasCoords ? extracted.lat : 0,
-            lng: hasCoords ? extracted.lng : 0,
-            missingCoords: !hasCoords,
-            workMinutes: extracted.workMinutes,
-            supportType: extracted.supportType,
-            photoUrl: fullDataUrl,
-            thumbUrl
-          });
-
-          if (hasCoords) {
-            withCoordsCount++;
-            enrichCityFromCoordsIfAvailable(newIndex, extracted.lat, extracted.lng);
-          } else {
-            withoutCoordsCount++;
-          }
-        } catch (err) {
-          showToast(`Error leyendo imagen ${i + 1}: ${err.message || ''}`, 'error');
-        }
-      }
-
-      progressBox.classList.add('hidden');
-      document.getElementById('cronosScreenshotsInput').value = '';
-
-      if (withCoordsCount > 0 && withoutCoordsCount === 0) {
-        document.getElementById('cronosConnectorModal').classList.add('hidden');
-        calculateRouteAndRender();
-        showToast(`¡${withCoordsCount} valla(s) añadida(s) con Nº de valla, población y foto!`, 'success');
-      } else if (withCoordsCount + withoutCoordsCount > 0) {
-        document.getElementById('cronosConnectorModal').classList.add('hidden');
-        calculateRouteAndRender();
-        showToast(
-          `Añadida(s) con foto (${withCoordsCount} con GPS, ${withoutCoordsCount} pendientes de pegar coordenadas).`,
-          'info'
-        );
-      }
-    }
-
-    function updateStopCoordsFromInput(index, rawValue) {
-      const coords = parseCombinedCoords(rawValue);
-      if (!coords) {
-        showToast('Formato no válido. Pega por ejemplo: 42.033994, 2.899625', 'error');
-        return;
-      }
-      state.stops[index].lat = coords.lat;
-      state.stops[index].lng = coords.lng;
-      state.stops[index].missingCoords = false;
-      enrichCityFromCoordsIfAvailable(index, coords.lat, coords.lng);
-      calculateRouteAndRender();
-      showToast(`Coordenadas actualizadas: ${coords.lat}, ${coords.lng}`, 'success');
+    function formatStopShortLabel(stop) {
+      const s = normalizeStop(stop);
+      const numPart = s.vallaNumber ? `Valla ${s.vallaNumber}` : 'Valla';
+      return s.city ? `${numPart} · ${s.city}` : numPart;
     }
 
     function persistActiveSession() {
       try {
+        if (!window.localStorage) return;
         const snapshot = {
-          stops: state.stops,
+          stops: state.stops.map((s) => {
+            const norm = normalizeStop(s);
+            return {
+              ...norm,
+              photoUrl: norm.photoUrl && norm.photoUrl.length > 220000 ? '' : norm.photoUrl,
+              thumbUrl: norm.thumbUrl && norm.thumbUrl.length > 220000 ? '' : norm.thumbUrl
+            };
+          }),
           trafficPercent: state.trafficPercent,
           roundTrip: state.roundTrip,
           startTime: state.startTime,
           currentLegIndex: state.currentLegIndex,
           updatedAt: Date.now()
         };
-        localStorage.setItem(ACTIVE_SESSION_KEY, JSON.stringify(snapshot));
+        window.localStorage.setItem(ACTIVE_SESSION_KEY, JSON.stringify(snapshot));
       } catch (e) {}
     }
 
     function restoreActiveSessionIfAvailable() {
       try {
-        const raw = localStorage.getItem(ACTIVE_SESSION_KEY);
+        if (!window.localStorage) return false;
+        const raw = window.localStorage.getItem(ACTIVE_SESSION_KEY);
         if (!raw) return false;
         const parsed = JSON.parse(raw);
         if (!parsed || !Array.isArray(parsed.stops) || parsed.stops.length === 0) return false;
 
-        state.stops = parsed.stops.map((s) => ({
-          ...s,
-          name: '',
-          newCreatividad: s.newCreatividad || '',
-          city: fixCommonCatalanOcrCityTypos(s.city || '')
-        }));
+        state.stops = parsed.stops.map((item, idx) => normalizeStop(item, idx));
         state.startTime = parsed.startTime || '08:00';
         state.trafficPercent = typeof parsed.trafficPercent === 'number' ? parsed.trafficPercent : 10;
         state.roundTrip = !!parsed.roundTrip;
@@ -909,6 +729,12 @@ document.addEventListener('click',function(event){
 
     function initMap() {
       if (typeof L === 'undefined') return;
+      const mapEl = document.getElementById('map');
+      if (!mapEl) return;
+      if (map) {
+        try { map.remove(); } catch (e) {}
+        map = null;
+      }
       map = L.map('map').setView([41.62, 1.55], 8);
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
@@ -928,12 +754,13 @@ document.addEventListener('click',function(event){
           lng,
           workMinutes: 50
         });
-        showToast(`Coordenada añadida desde el mapa: ${lat}, ${lng}`, 'success');
+        showToast(`Valla añadida desde el mapa: ${lat}, ${lng}`, 'success');
       });
     }
 
     function showToast(msg, type = 'info') {
       const box = document.getElementById('toastBox');
+      if (!box) return;
       box.textContent = msg;
       box.className = 'fixed bottom-4 right-4 z-50 max-w-sm px-4 py-3 rounded-xl shadow-lg text-sm font-semibold text-white transition-all';
       if (type === 'success') box.classList.add('bg-emerald-600');
@@ -941,49 +768,283 @@ document.addEventListener('click',function(event){
       else box.classList.add('bg-slate-800');
       box.classList.remove('hidden');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3800);
+      window._toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3600);
     }
 
     function parseCombinedCoords(raw) {
       if (!raw) return null;
-      const gmapsAtMatch = raw.match(/@(-?\d+(?:[.,]\d+)?),\s*(-?\d+(?:[.,]\d+)?)/);
-      if (gmapsAtMatch) {
-        const lat = parseFloat(gmapsAtMatch[1].replace(',', '.'));
-        const lng = parseFloat(gmapsAtMatch[2].replace(',', '.'));
+      const cleaned = String(raw).replace(/[()[\]]/g, '').replace(',', '.').trim();
+      const decMatch = cleaned.match(/(-?\d{1,2}\.\d{3,10})[\s,;:/]+(-?\d{1,3}\.\d{3,10})/);
+      if (decMatch) {
+        const lat = parseFloat(decMatch[1]);
+        const lng = parseFloat(decMatch[2]);
         if (!isNaN(lat) && !isNaN(lng) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) {
           return { lat: Number(lat.toFixed(6)), lng: Number(lng.toFixed(6)) };
         }
       }
-      const gmapsQMatch = raw.match(/[?&](?:q|query|destination)=(-?\d+(?:[.,]\d+)?),\s*(-?\d+(?:[.,]\d+)?)/);
-      if (gmapsQMatch) {
-        const lat = parseFloat(gmapsQMatch[1].replace(',', '.'));
-        const lng = parseFloat(gmapsQMatch[2].replace(',', '.'));
-        if (!isNaN(lat) && !isNaN(lng) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) {
-          return { lat: Number(lat.toFixed(6)), lng: Number(lng.toFixed(6)) };
+      const parts = String(raw).replace(/[()[\]]/g, '').trim().split(/[\s,;]+/).filter(Boolean);
+      if (parts.length < 2) return null;
+      const lat = parseFloat(parts[0].replace(',', '.'));
+      const lng = parseFloat(parts[1].replace(',', '.'));
+      if (isNaN(lat) || isNaN(lng)) return null;
+      if (lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
+      return { lat: Number(lat.toFixed(6)), lng: Number(lng.toFixed(6)) };
+    }
+
+    function parseCronosOcrText(rawText) {
+      const text = String(rawText || '');
+      const normalizedText = text.replace(/(\d),(\d{3,})/g, '$1.$2');
+      let lat = null;
+      let lng = null;
+
+      const latMatch = normalizedText.match(/lat(?:itud)?[^-\d]{0,12}(-?\d{1,2}\.\d{3,10})/i);
+      const lngMatch = normalizedText.match(/lon(?:gitud)?[^-\d]{0,12}(-?\d{1,3}\.\d{3,10})/i);
+      if (latMatch && lngMatch) {
+        lat = parseFloat(latMatch[1]);
+        lng = parseFloat(lngMatch[1]);
+      }
+
+      if (lat === null || lng === null || isNaN(lat) || isNaN(lng)) {
+        const pairMatch = normalizedText.match(/(-?\d{1,2}\.\d{3,10})[\s,;|/]+(-?\d{1,3}\.\d{3,10})/);
+        if (pairMatch) {
+          lat = parseFloat(pairMatch[1]);
+          lng = parseFloat(pairMatch[2]);
         }
       }
-      const cleaned = raw.replace(/[()[\]]/g, '').trim();
-      const parts = cleaned.split(/[\s,;]+/).filter(Boolean);
-      if (parts.length >= 2) {
-        const lat = parseFloat(parts[0]);
-        const lng = parseFloat(parts[1]);
-        if (!isNaN(lat) && !isNaN(lng) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) {
-          return { lat: Number(lat.toFixed(6)), lng: Number(lng.toFixed(6)) };
+
+      const vallaNumber = extractVallaNumber(normalizedText);
+
+      let city = '';
+      const lines = normalizedText.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        const nextLine = lines[i + 1] || '';
+        const cityMatch = line.match(/(?:poblaci[oó]n|localidad|municipio|ciudad|lugar)\s*[:\-]?\s*([A-Za-zÁÉÍÓÚÜÑáéíóúüñàèòíóúçÇ' -]{2,35})/i);
+        if (cityMatch && !isNoiseOrUiText(cityMatch[1])) {
+          city = cleanCityValue(cityMatch[1]);
+          break;
+        }
+        if (/^(?:poblaci[oó]n|localidad|municipio)$/i.test(line) && nextLine && !isNoiseOrUiText(nextLine)) {
+          city = cleanCityValue(nextLine);
+          break;
         }
       }
-      const numMatches = raw.match(/-?\d{1,3}\.\d{3,}/g);
-      if (numMatches && numMatches.length >= 2) {
-        const lat = parseFloat(numMatches[0]);
-        const lng = parseFloat(numMatches[1]);
-        if (!isNaN(lat) && !isNaN(lng) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) {
-          return { lat: Number(lat.toFixed(6)), lng: Number(lng.toFixed(6)) };
+
+      if (!city) {
+        const gasolMatch = normalizedText.match(/gasolinera\s+(?:de\s+)?([A-Za-zÁÉÍÓÚÜÑáéíóúüñàèòíóúçÇ' -]{3,25})/i);
+        if (gasolMatch) {
+          city = cleanCityValue(gasolMatch[1]);
         }
       }
-      return null;
+
+      const isLona = /lona/i.test(normalizedText);
+      const supportType = isLona ? 'Lona' : 'Papel';
+      const workMinutes = isLona ? 50 : 25;
+
+      const validCoords =
+        lat !== null && lng !== null && !isNaN(lat) && !isNaN(lng) &&
+        lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180;
+
+      return {
+        lat: validCoords ? Number(lat.toFixed(6)) : null,
+        lng: validCoords ? Number(lng.toFixed(6)) : null,
+        vallaNumber,
+        city,
+        supportType,
+        workMinutes
+      };
+    }
+
+    function sharpenCanvasData(ctx, width, height) {
+      const imgData = ctx.getImageData(0, 0, width, height);
+      const data = imgData.data;
+      const copy = new Uint8ClampedArray(data);
+      const w = width;
+      const h = height;
+
+      for (let y = 1; y < h - 1; y++) {
+        for (let x = 1; x < w - 1; x++) {
+          const idx = (y * w + x) * 4;
+          for (let c = 0; c < 3; c++) {
+            const center = copy[idx + c] * 5;
+            const neighbors =
+              copy[((y - 1) * w + x) * 4 + c] +
+              copy[((y + 1) * w + x) * 4 + c] +
+              copy[(y * w + (x - 1)) * 4 + c] +
+              copy[(y * w + (x + 1)) * 4 + c];
+            const sharpened = center - neighbors;
+            const contrasted = ((sharpened - 128) * 1.25) + 128;
+            data[idx + c] = Math.max(0, Math.min(255, contrasted));
+          }
+        }
+      }
+      ctx.putImageData(imgData, 0, 0);
+    }
+
+    function fileToProcessedImages(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('No se pudo leer el archivo'));
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Formato de imagen no compatible'));
+          img.onload = () => {
+            try {
+              const ocrCanvas = document.createElement('canvas');
+              const maxOcrW = 2000;
+              const scale = img.width > maxOcrW ? maxOcrW / img.width : Math.max(1.25, 1400 / Math.max(1, img.width));
+              ocrCanvas.width = Math.max(1, Math.round(img.width * scale));
+              ocrCanvas.height = Math.max(1, Math.round(img.height * scale));
+              const octx = ocrCanvas.getContext('2d');
+              octx.imageSmoothingEnabled = true;
+              octx.imageSmoothingQuality = 'high';
+              octx.filter = 'contrast(1.25) brightness(1.05)';
+              octx.drawImage(img, 0, 0, ocrCanvas.width, ocrCanvas.height);
+              octx.filter = 'none';
+              try {
+                sharpenCanvasData(octx, ocrCanvas.width, ocrCanvas.height);
+              } catch (e) {}
+
+              const thumbCanvas = document.createElement('canvas');
+              const maxThumbW = 1440;
+              const tScale = img.width > maxThumbW ? maxThumbW / img.width : 1;
+              thumbCanvas.width = Math.max(1, Math.round(img.width * tScale));
+              thumbCanvas.height = Math.max(1, Math.round(img.height * tScale));
+              const tctx = thumbCanvas.getContext('2d');
+              tctx.imageSmoothingEnabled = true;
+              tctx.imageSmoothingQuality = 'high';
+              tctx.filter = 'contrast(1.12)';
+              tctx.drawImage(img, 0, 0, thumbCanvas.width, thumbCanvas.height);
+              tctx.filter = 'none';
+
+              resolve({
+                ocrDataUrl: ocrCanvas.toDataURL('image/png'),
+                thumbDataUrl: thumbCanvas.toDataURL('image/jpeg', 0.94)
+              });
+            } catch (err) {
+              reject(err);
+            }
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleCronosScreenshotsSelected(fileList) {
+      const files = Array.from(fileList || []);
+      if (files.length === 0) return;
+
+      const modal = document.getElementById('cronosConnectorModal');
+      const progressBox = document.getElementById('ocrProgressBox');
+      const progressLabel = document.getElementById('ocrProgressLabel');
+      const progressBar = document.getElementById('ocrProgressBar');
+      if (modal) modal.classList.remove('hidden');
+      if (progressBox) progressBox.classList.remove('hidden');
+      if (progressLabel) progressLabel.textContent = `Preparando ${files.length} captura(s)... 0%`;
+      if (progressBar) progressBar.style.width = '0%';
+
+      if (typeof Tesseract === 'undefined') {
+        if (progressLabel) {
+          progressLabel.textContent = 'No se ha cargado el lector OCR. Revisa tu conexión o usa el formulario manual.';
+        }
+        showToast('Lector OCR no disponible en este momento.', 'error');
+        return;
+      }
+
+      let addedCount = 0;
+      let worker = null;
+
+      try {
+        worker = await Tesseract.createWorker('spa+eng+cat', 1, {
+          logger: (m) => {
+            if (m && m.status === 'recognizing text' && typeof m.progress === 'number') {
+              const pct = Math.min(100, Math.max(0, Math.round(m.progress * 100)));
+              if (progressBar) progressBar.style.width = `${pct}%`;
+              if (progressLabel) {
+                const idxDisplay = typeof window._ocrActiveIdx === 'number' ? window._ocrActiveIdx + 1 : 1;
+                progressLabel.textContent = `Leyendo captura ${idxDisplay} de ${files.length} (${pct}%)...`;
+              }
+            }
+          }
+        });
+
+        for (let i = 0; i < files.length; i++) {
+          window._ocrActiveIdx = i;
+          const f = files[i];
+          if (progressBar) progressBar.style.width = '0%';
+          if (progressLabel) {
+            progressLabel.textContent = `Leyendo captura ${i + 1} de ${files.length} (0%)...`;
+          }
+          try {
+            const { ocrDataUrl, thumbDataUrl } = await fileToProcessedImages(f);
+            const ret = await worker.recognize(ocrDataUrl);
+            if (progressBar) progressBar.style.width = '100%';
+            if (progressLabel) {
+              progressLabel.textContent = `Leyendo captura ${i + 1} de ${files.length} (100%)...`;
+            }
+            const ocrText = (ret && ret.data && ret.data.text) ? ret.data.text : '';
+            const parsed = parseCronosOcrText(ocrText);
+
+            const hasCoords = parsed.lat !== null && parsed.lng !== null;
+            addStop({
+              vallaNumber: parsed.vallaNumber || '',
+              city: parsed.city || '',
+              lat: hasCoords ? parsed.lat : 41.61726,
+              lng: hasCoords ? parsed.lng : 0.661946,
+              missingCoords: !hasCoords,
+              workMinutes: parsed.workMinutes || 50,
+              supportType: parsed.supportType || 'Lona',
+              photoUrl: thumbDataUrl,
+              thumbUrl: thumbDataUrl,
+              manualNumber: false
+            });
+            addedCount += 1;
+            renderStopsList();
+          } catch (singleErr) {
+            console.error('Error procesando captura:', singleErr);
+          }
+        }
+      } catch (err) {
+        console.error('Error OCR:', err);
+        showToast('Error al leer las capturas.', 'error');
+      } finally {
+        window._ocrActiveIdx = 0;
+        if (worker) {
+          try { await worker.terminate(); } catch (e) {}
+        }
+        const inputEl = document.getElementById('cronosScreenshotsInput');
+        if (inputEl) inputEl.value = '';
+      }
+
+      if (addedCount > 0) {
+        if (modal) modal.classList.add('hidden');
+        if (progressBox) progressBox.classList.add('hidden');
+        await calculateRouteAndRender();
+        showToast(`${addedCount} valla(s) cargada(s) desde captura(s).`, 'success');
+      } else {
+        if (progressLabel) {
+          progressLabel.textContent = 'No se pudo leer ninguna captura. Puedes añadir la valla manualmente.';
+        }
+        showToast('No se pudieron extraer datos de las capturas.', 'error');
+      }
+    }
+
+    function openPhotoViewer(index) {
+      const stop = state.stops[index];
+      if (!stop || !stop.photoUrl) return;
+      const modal = document.getElementById('photoViewerModal');
+      const title = document.getElementById('photoViewerTitle');
+      const img = document.getElementById('photoViewerImg');
+      if (title) title.textContent = formatStopShortLabel(stop);
+      if (img) img.src = stop.photoUrl;
+      if (modal) modal.classList.remove('hidden');
     }
 
     function formatMinutes(totalMins) {
-      const rounded = Math.round(totalMins);
+      const rounded = Math.round(Number(totalMins) || 0);
       if (rounded < 60) return `${rounded} min`;
       const h = Math.floor(rounded / 60);
       const m = rounded % 60;
@@ -991,9 +1052,9 @@ document.addEventListener('click',function(event){
     }
 
     function addMinutesToTimeStr(baseHHMM, addMins) {
-      const [hStr, mStr] = (baseHHMM || '08:00').split(':');
+      const [hStr, mStr] = String(baseHHMM || '08:00').split(':');
       const startTotal = (parseInt(hStr, 10) || 0) * 60 + (parseInt(mStr, 10) || 0);
-      const endTotal = Math.round(startTotal + addMins);
+      const endTotal = Math.round(startTotal + (Number(addMins) || 0));
       const dayOffset = Math.floor(endTotal / 1440);
       const wrapped = ((endTotal % 1440) + 1440) % 1440;
       const hh = String(Math.floor(wrapped / 60)).padStart(2, '0');
@@ -1029,29 +1090,9 @@ document.addEventListener('click',function(event){
       return R * c;
     }
 
-    function addStop({ vallaNumber = '', city = '', lat, lng, workMinutes = 50, supportType = '', cronosUrl = '', photoUrl = '', thumbUrl = '' }) {
-      const id = `stop-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-      const cleanNum = (vallaNumber || '').trim();
-      const cleanCity = fixCommonCatalanOcrCityTypos(city || '');
-      const newIndex = state.stops.length;
-      state.stops.push({
-        id,
-        vallaNumber: cleanNum,
-        city: cleanCity,
-        name: '',
-        newCreatividad: '',
-        lat: Number(lat),
-        lng: Number(lng),
-        missingCoords: false,
-        workMinutes: Math.max(0, Number(workMinutes) || 0),
-        supportType,
-        cronosUrl,
-        photoUrl,
-        thumbUrl
-      });
-      if (!cleanCity && (lat !== 0 || lng !== 0)) {
-        enrichCityFromCoordsIfAvailable(newIndex, lat, lng);
-      }
+    function addStop(stopData) {
+      const normalized = normalizeStop(stopData, state.stops.length);
+      state.stops.push(normalized);
       calculateRouteAndRender();
     }
 
@@ -1067,7 +1108,7 @@ document.addEventListener('click',function(event){
       const [moved] = state.stops.splice(fromIndex, 1);
       state.stops.splice(toIndex, 0, moved);
       calculateRouteAndRender();
-      showToast(`Parada movida a la posición #${clampedPos}`, 'info');
+      showToast(`Valla movida a la posición #${clampedPos}`, 'info');
     }
 
     function moveStopStep(index, delta) {
@@ -1079,36 +1120,53 @@ document.addEventListener('click',function(event){
     }
 
     function removeStop(index) {
+      if (index < 0 || index >= state.stops.length) return;
       state.stops.splice(index, 1);
       calculateRouteAndRender();
     }
 
     function updateStopWorkTime(index, hours, mins) {
+      if (!state.stops[index]) return;
       const total = Math.max(0, (parseInt(hours, 10) || 0) * 60 + (parseInt(mins, 10) || 0));
       state.stops[index].workMinutes = total;
       renderAll();
     }
 
-    function getRoutableStops() {
-      return state.stops.filter((s) => !s.missingCoords && (s.lat !== 0 || s.lng !== 0));
+    function updateStopCoordsFromText(index, rawCoords) {
+      if (!state.stops[index]) return;
+      const coords = parseCombinedCoords(rawCoords);
+      if (!coords) {
+        showToast('Formato de coordenadas no válido. Usa: 42.033994, 2.899625', 'error');
+        return;
+      }
+      state.stops[index].lat = coords.lat;
+      state.stops[index].lng = coords.lng;
+      state.stops[index].missingCoords = false;
+      calculateRouteAndRender();
+      showToast(`Coordenadas actualizadas: ${coords.lat}, ${coords.lng}`, 'success');
     }
 
     async function calculateRouteAndRender() {
       const badge = document.getElementById('routeStatusBadge');
-      const routable = getRoutableStops();
-      if (routable.length < 2) {
+      const coordsStops = state.stops.map((s, idx) => normalizeStop(s, idx)).filter((s) => !s.missingCoords);
+
+      if (coordsStops.length < 2) {
         state.legs = [];
         state.routeGeometry = null;
-        badge.textContent = routable.length === 1 ? 'Añade 1 punto más con GPS para calcular' : 'Añade al menos 2 puntos con GPS';
-        badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600';
+        if (badge) {
+          badge.textContent = coordsStops.length === 1 ? 'Añade 1 punto más con GPS' : 'Añade al menos 2 puntos con GPS';
+          badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600';
+        }
         renderAll();
         return;
       }
 
-      badge.textContent = 'Calculando ruta...';
-      badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg bg-blue-100 text-blue-700';
+      if (badge) {
+        badge.textContent = 'Calculando ruta...';
+        badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg bg-blue-100 text-blue-700';
+      }
 
-      const waypoints = [...routable];
+      const waypoints = [...coordsStops];
       if (state.roundTrip && waypoints.length >= 2) {
         waypoints.push({ ...waypoints[0], isReturn: true });
       }
@@ -1129,8 +1187,10 @@ document.addEventListener('click',function(event){
         }));
         state.routeGeometry = route.geometry;
 
-        badge.textContent = 'Ruta real calculada';
-        badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-700';
+        if (badge) {
+          badge.textContent = 'Ruta real calculada';
+          badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-700';
+        }
       } catch (err) {
         state.legs = [];
         for (let i = 0; i < waypoints.length - 1; i++) {
@@ -1144,8 +1204,10 @@ document.addEventListener('click',function(event){
           type: 'LineString',
           coordinates: waypoints.map((w) => [w.lng, w.lat])
         };
-        badge.textContent = 'Estimación offline';
-        badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800';
+        if (badge) {
+          badge.textContent = 'Estimación offline';
+          badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800';
+        }
       }
 
       renderAll();
@@ -1157,59 +1219,39 @@ document.addEventListener('click',function(event){
       let totalDriveMin = 0;
       let totalWorkMin = 0;
 
-      state.stops.forEach((s) => {
-        totalWorkMin += Number(s.workMinutes) || 0;
+      state.stops.forEach((s, idx) => {
+        const norm = normalizeStop(s, idx);
+        totalWorkMin += Number(norm.workMinutes) || 0;
       });
 
       state.legs.forEach((leg) => {
-        totalKm += leg.distanceKm;
-        totalDriveMin += leg.baseDurationMin * trafficFactor;
+        totalKm += Number(leg.distanceKm) || 0;
+        totalDriveMin += (Number(leg.baseDurationMin) || 0) * trafficFactor;
       });
 
       const totalJourneyMin = totalDriveMin + totalWorkMin;
 
-      const statStopsEl = document.getElementById('statStops');
-      const statDistanceEl = document.getElementById('statDistance');
-      const statDriveTimeEl = document.getElementById('statDriveTime');
-      const statWorkTimeEl = document.getElementById('statWorkTime');
-      const statTotalTimeEl = document.getElementById('statTotalTime');
-      const statEndTimeEl = document.getElementById('statEndTime');
+      const elStops = document.getElementById('statStops');
+      const elDist = document.getElementById('statDistance');
+      const elDrive = document.getElementById('statDriveTime');
+      const elWork = document.getElementById('statWorkTime');
+      const elTotal = document.getElementById('statTotalTime');
+      const elEnd = document.getElementById('statEndTime');
 
-      if (statStopsEl) statStopsEl.textContent = state.stops.length;
-      if (statDistanceEl) statDistanceEl.textContent = `${totalKm.toFixed(1)} km`;
-      if (statDriveTimeEl) statDriveTimeEl.textContent = formatMinutes(totalDriveMin);
-      if (statWorkTimeEl) statWorkTimeEl.textContent = formatMinutes(totalWorkMin);
-      if (statTotalTimeEl) statTotalTimeEl.textContent = formatMinutes(totalJourneyMin);
-      if (statEndTimeEl) {
-        statEndTimeEl.textContent =
-          state.stops.length > 0 ? addMinutesToTimeStr(state.startTime, totalJourneyMin) : '--:--';
+      if (elStops) elStops.textContent = String(state.stops.length);
+      if (elDist) elDist.textContent = `${totalKm.toFixed(1)} km`;
+      if (elDrive) elDrive.textContent = formatMinutes(totalDriveMin);
+      if (elWork) elWork.textContent = formatMinutes(totalWorkMin);
+      if (elTotal) elTotal.textContent = formatMinutes(totalJourneyMin);
+      if (elEnd) {
+        elEnd.textContent = state.stops.length > 0 ? addMinutesToTimeStr(state.startTime, totalJourneyMin) : '--:--';
       }
 
-      try {
-        renderStopsList(trafficFactor);
-      } catch (err) {
-        console.error('Error renderizando paradas:', err);
-      }
-      try {
-        renderMap();
-      } catch (err) {}
-      try {
-        renderGoogleMapsLinks();
-      } catch (err) {}
-      try {
-        updateGpsUiTelemetry();
-      } catch (err) {}
-      try {
-        persistActiveSession();
-      } catch (err) {}
-    }
-
-    function escapeAttr(val) {
-      return String(val ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/"/g, '&quot;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
+      try { renderStopsList(trafficFactor); } catch (e) { console.error('renderStopsList error:', e); }
+      try { renderMap(); } catch (e) { console.error('renderMap error:', e); }
+      try { renderGoogleMapsLinks(); } catch (e) { console.error('renderGoogleMapsLinks error:', e); }
+      try { updateGpsUiTelemetry(); } catch (e) { console.error('updateGpsUiTelemetry error:', e); }
+      try { persistActiveSession(); } catch (e) {}
     }
 
     function renderStopsList(trafficFactor = 1) {
@@ -1227,20 +1269,17 @@ document.addEventListener('click',function(event){
       }
 
       let elapsedMin = 0;
-      let legIdx = 0;
       let html = '';
 
       state.stops.forEach((rawStop, index) => {
-        const stop = rawStop && typeof rawStop === 'object' ? rawStop : {};
-        const latNum = Number(stop.lat);
-        const lngNum = Number(stop.lng);
-        const hasValidCoords = !stop.missingCoords && !isNaN(latNum) && !isNaN(lngNum) && (latNum !== 0 || lngNum !== 0);
+        const stop = normalizeStop(rawStop, index);
+        state.stops[index] = stop;
+
         const isFirst = index === 0;
         const isLast = index === state.stops.length - 1 && !state.roundTrip;
 
-        if (index > 0 && hasValidCoords && state.legs && state.legs[legIdx]) {
-          const leg = state.legs[legIdx];
-          legIdx++;
+        if (index > 0 && state.legs[index - 1]) {
+          const leg = state.legs[index - 1];
           const legDriveMin = (Number(leg.baseDurationMin) || 0) * trafficFactor;
           elapsedMin += legDriveMin;
           html += `
@@ -1255,88 +1294,55 @@ document.addEventListener('click',function(event){
         }
 
         const arrivalStr = addMinutesToTimeStr(state.startTime, elapsedMin);
-        const workMinsTotal = Math.max(0, Number(stop.workMinutes) || 0);
-        elapsedMin += workMinsTotal;
+        elapsedMin += Number(stop.workMinutes) || 0;
         const departureStr = addMinutesToTimeStr(state.startTime, elapsedMin);
 
-        const wHours = Math.floor(workMinsTotal / 60);
-        const wMins = workMinsTotal % 60;
-        const singleGmapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${latNum},${lngNum}&travelmode=driving`;
-
-        const displayVallaNumber = stop.vallaNumber || stop.name || `${index + 1}`;
-        const displayCity = stop.city || '';
+        const wHours = Math.floor((Number(stop.workMinutes) || 0) / 60);
+        const wMins = (Number(stop.workMinutes) || 0) % 60;
+        const singleGmapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${stop.lat},${stop.lng}&travelmode=driving`;
 
         let roleBadge = '<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-blue-100 text-blue-800">Valla</span>';
         if (isFirst) roleBadge = '<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800">Origen</span>';
         else if (isLast) roleBadge = '<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-rose-100 text-rose-800">Fin</span>';
 
         const typeBadge = stop.supportType
-          ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-200 text-slate-800">${escapeAttr(stop.supportType)}</span>`
+          ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-200 text-slate-800">${escapeHtml(stop.supportType)}</span>`
           : '';
 
-        const cronosPhotoBtn = stop.photoUrl
-          ? `<button type="button" onclick="openPhotoViewer(${index})" class="px-2.5 py-1 text-xs font-bold bg-amber-500 hover:bg-amber-600 text-slate-950 rounded-lg transition">🖼️ Captura</button>`
-          : '';
-
-        const creatividadHtml = `
-          <div class="p-2.5 rounded-lg bg-emerald-50/90 border border-emerald-300 text-xs space-y-1">
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800 block">🎨 Creatividad a poner</span>
-            <input
-              type="text"
-              value="${escapeAttr(stop.newCreatividad || '')}"
-              placeholder="Anota aquí la creatividad que hay que poner..."
-              onchange="state.stops[${index}].newCreatividad = this.value.trim(); persistActiveSession();"
-              class="w-full font-extrabold text-slate-900 placeholder:font-normal placeholder:text-slate-400 bg-white/80 px-2.5 py-1.5 rounded border border-emerald-200 focus:outline-none focus:border-emerald-600"
-            />
-          </div>
-        `;
-
-        const cityBoxHtml = `
-          <div class="p-2 rounded-lg bg-emerald-50/60 border border-emerald-200/80 text-xs flex items-center justify-between gap-2">
-            <span class="font-bold text-emerald-900 shrink-0">📍 Población:</span>
-            <input
-              type="text"
-              value="${escapeAttr(displayCity)}"
-              placeholder="Población de Cronos..."
-              onchange="state.stops[${index}].city = fixCommonCatalanOcrCityTypos(this.value); persistActiveSession(); renderGoogleMapsLinks();"
-              class="w-full font-bold text-slate-900 bg-transparent border-b border-transparent hover:border-emerald-300 focus:border-emerald-600 focus:outline-none px-1 text-right"
-            />
-          </div>
-        `;
-
-        const vallaNumberBoxHtml = `
-          <div class="px-2.5 py-1.5 rounded-lg bg-indigo-50/70 border border-indigo-200/80 text-xs inline-flex items-center gap-1.5">
-            <span class="font-extrabold text-indigo-900">Nº Valla:</span>
-            <input
-              type="text"
-              value="${escapeAttr(displayVallaNumber)}"
-              placeholder="Ej. 1285"
-              onchange="state.stops[${index}].vallaNumber = this.value.trim(); persistActiveSession(); renderGoogleMapsLinks();"
-              class="w-28 font-extrabold text-indigo-950 bg-transparent border-b border-transparent hover:border-indigo-300 focus:border-indigo-600 focus:outline-none px-0.5"
-            />
-          </div>
-        `;
-
-        const missingCoordsBanner = !hasValidCoords
+        const photoHtml = stop.photoUrl
           ? `
-            <div class="p-2.5 rounded-lg bg-amber-50 border border-amber-300 text-xs space-y-1.5">
-              <div class="font-bold text-amber-900">⚠️ Coordenadas pendientes en esta captura</div>
-              <input
-                type="text"
-                placeholder="Pega aquí Lat, Lng (ej. 42.033994, 2.899625)"
-                onchange="updateStopCoordsFromInput(${index}, this.value)"
-                onkeydown="if(event.key==='Enter'){event.preventDefault(); updateStopCoordsFromInput(${index}, this.value);}"
-                class="w-full px-2.5 py-1.5 text-xs font-mono bg-white border border-amber-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
-              />
+            <div class="relative rounded-xl overflow-hidden border border-slate-200 bg-white">
+              <img src="${escapeHtml(stop.photoUrl)}" alt="Foto ${escapeHtml(formatStopShortLabel(stop))}" class="w-full max-h-64 object-contain cursor-pointer bg-slate-950/5" onclick="openPhotoViewer(${index})" />
+              <button type="button" onclick="openPhotoViewer(${index})" class="absolute bottom-2 right-2 px-2.5 py-1 text-[11px] font-bold bg-slate-900/80 hover:bg-slate-900 text-white rounded-lg shadow-sm">
+                🔍 Tocar para ampliar
+              </button>
             </div>
           `
           : '';
 
+        const coordsBlockHtml = stop.missingCoords
+          ? `
+            <div class="p-2 rounded-lg bg-amber-50 border border-amber-300 space-y-1">
+              <span class="text-[10px] font-bold text-amber-900 block">⚠️ Coordenadas no detectadas en captura — pega Lat, Lng:</span>
+              <input
+                type="text"
+                placeholder="Ej. 42.033994, 2.899625"
+                onchange="updateStopCoordsFromText(${index}, this.value)"
+                class="w-full px-2 py-1 text-xs font-mono bg-white border border-amber-300 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500"
+              />
+            </div>
+          `
+          : `
+            <div class="font-mono text-[11px] bg-white px-2 py-1 rounded-md border border-slate-200">
+              ${stop.lat}, ${stop.lng}
+            </div>
+          `;
+
         html += `
-          <div class="p-3.5 rounded-xl bg-white border-2 border-slate-200 hover:border-blue-400 shadow-2xs transition space-y-2.5">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-300 transition space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <label class="inline-flex items-center gap-1 bg-slate-50 border border-slate-300 rounded-lg px-2 py-1 shadow-2xs" title="Cambia el número para mover esta parada de puesto">
+              <div class="flex flex-wrap items-center gap-1.5 flex-1 min-w-[210px]">
+                <label class="inline-flex items-center gap-1 bg-white border border-slate-300 rounded-lg px-2 py-1 shadow-2xs" title="Orden de parada (#)">
                   <span class="text-xs font-extrabold text-slate-500">#</span>
                   <input
                     type="number"
@@ -1353,59 +1359,59 @@ document.addEventListener('click',function(event){
               </div>
 
               <div class="flex flex-wrap items-center gap-1">
-                ${cronosPhotoBtn}
-                <button type="button" onclick="moveStopStep(${index}, -1)" ${index === 0 ? 'disabled' : ''} class="px-2 py-1 text-xs font-bold bg-slate-50 border border-slate-200 rounded-lg hover:bg-slate-100 disabled:opacity-40" title="Subir">↑</button>
-                <button type="button" onclick="moveStopStep(${index}, 1)" ${index === state.stops.length - 1 ? 'disabled' : ''} class="px-2 py-1 text-xs font-bold bg-slate-50 border border-slate-200 rounded-lg hover:bg-slate-100 disabled:opacity-40" title="Bajar">↓</button>
-                ${
-                  hasValidCoords
-                    ? `<a href="${singleGmapsUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg transition">Ir (Maps)</a>`
-                    : ''
-                }
-                <button type="button" onclick="removeStop(${index})" class="px-2 py-1 text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-lg" title="Eliminar">✕</button>
+                <button type="button" onclick="moveStopStep(${index}, -1)" ${index === 0 ? 'disabled' : ''} class="px-2.5 py-1 text-xs font-bold bg-white border border-slate-200 rounded-lg hover:bg-slate-100 disabled:opacity-40" title="Subir">↑</button>
+                <button type="button" onclick="moveStopStep(${index}, 1)" ${index === state.stops.length - 1 ? 'disabled' : ''} class="px-2.5 py-1 text-xs font-bold bg-white border border-slate-200 rounded-lg hover:bg-slate-100 disabled:opacity-40" title="Bajar">↓</button>
+                <a href="${singleGmapsUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg transition">
+                  Ir (Maps)
+                </a>
+                <button type="button" onclick="removeStop(${index})" class="px-2.5 py-1 text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-lg" title="Eliminar">✕</button>
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2">
-              ${vallaNumberBoxHtml}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 bg-white p-2.5 rounded-xl border border-slate-200">
+              <div class="flex items-center gap-1.5 bg-indigo-50/70 border border-indigo-200 rounded-lg px-2.5 py-1.5">
+                <span class="text-[11px] font-extrabold text-indigo-900 whitespace-nowrap">Nº Valla:</span>
+                <input
+                  type="text"
+                  value="${escapeHtml(stop.vallaNumber)}"
+                  placeholder="Nº de valla de la captura"
+                  onchange="state.stops[${index}].vallaNumber = this.value.trim(); state.stops[${index}].manualNumber = true; persistActiveSession(); renderStopsList();"
+                  class="w-full font-extrabold text-xs text-slate-900 bg-transparent focus:outline-none"
+                />
+              </div>
+              <div class="flex items-center gap-1.5 bg-emerald-50/70 border border-emerald-200 rounded-lg px-2.5 py-1.5">
+                <span class="text-[11px] font-extrabold text-emerald-900 whitespace-nowrap">📍 Población:</span>
+                <input
+                  type="text"
+                  value="${escapeHtml(stop.city)}"
+                  placeholder="Municipio / Población"
+                  onchange="state.stops[${index}].city = cleanCityValue(this.value); persistActiveSession(); renderStopsList();"
+                  class="w-full font-bold text-xs text-slate-900 bg-transparent focus:outline-none"
+                />
+              </div>
             </div>
 
-            ${cityBoxHtml}
+            <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1">
+              <label class="text-[10px] font-extrabold uppercase text-emerald-800 block">🎨 Creatividad a poner</label>
+              <input
+                type="text"
+                value="${escapeHtml(stop.newCreatividad)}"
+                placeholder="Escribe o corrige aquí la creatividad a poner..."
+                onchange="state.stops[${index}].newCreatividad = this.value.trim(); persistActiveSession();"
+                class="w-full px-2.5 py-1.5 text-xs font-bold text-slate-900 bg-white border border-emerald-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              />
+            </div>
 
-            ${
-              stop.photoUrl
-                ? `
-                  <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-50 relative group">
-                    <img
-                      src="${escapeAttr(stop.thumbUrl || stop.photoUrl)}"
-                      alt="Captura de valla"
-                      onclick="openPhotoViewer(${index})"
-                      class="w-full max-h-56 object-contain bg-slate-100 cursor-pointer"
-                    />
-                    <button
-                      type="button"
-                      onclick="openPhotoViewer(${index})"
-                      class="absolute bottom-2 right-2 px-2.5 py-1 text-[11px] font-bold bg-slate-900/80 text-white rounded-lg hover:bg-slate-900 transition"
-                    >
-                      🔍 Tocar para ampliar
-                    </button>
-                  </div>
-                `
-                : ''
-            }
-
-            ${creatividadesHtml}
-            ${missingCoordsBanner}
+            ${photoHtml}
 
             <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600 pt-1.5 border-t border-slate-200/70">
-              <div class="font-mono text-[11px] bg-slate-50 px-2 py-1 rounded-md border border-slate-200">
-                ${hasValidCoords ? `${latNum}, ${lngNum}` : 'Sin coordenadas'}
-              </div>
+              ${coordsBlockHtml}
 
               <div class="flex items-center gap-2">
                 <span class="font-semibold text-slate-700">Fijación:</span>
-                <input type="number" min="0" max="24" value="${wHours}" onchange="updateStopWorkTime(${index}, this.value, ${wMins})" class="w-11 px-1 py-1 text-center font-bold bg-slate-50 border border-slate-300 rounded-md" />
+                <input type="number" min="0" max="24" value="${wHours}" onchange="updateStopWorkTime(${index}, this.value, ${wMins})" class="w-11 px-1 py-1 text-center font-bold bg-white border border-slate-300 rounded-md" />
                 <span>h</span>
-                <input type="number" min="0" max="59" step="5" value="${wMins}" onchange="updateStopWorkTime(${index}, ${wHours}, this.value)" class="w-13 px-1 py-1 text-center font-bold bg-slate-50 border border-slate-300 rounded-md" />
+                <input type="number" min="0" max="59" step="5" value="${wMins}" onchange="updateStopWorkTime(${index}, ${wHours}, this.value)" class="w-12 px-1 py-1 text-center font-bold bg-white border border-slate-300 rounded-md" />
                 <span>min</span>
               </div>
 
@@ -1419,15 +1425,15 @@ document.addEventListener('click',function(event){
         `;
       });
 
-      if (state.roundTrip && state.legs && state.legs[legIdx]) {
-        const retLeg = state.legs[legIdx];
+      if (state.roundTrip && state.stops.length >= 2 && state.legs[state.stops.length - 1]) {
+        const retLeg = state.legs[state.stops.length - 1];
         const retMin = (Number(retLeg.baseDurationMin) || 0) * trafficFactor;
         elapsedMin += retMin;
         const backTime = addMinutesToTimeStr(state.startTime, elapsedMin);
-        const originLabel = formatStopShortLabel(state.stops[0]) || 'Origen';
+        const firstLabel = formatStopShortLabel(state.stops[0]);
         html += `
           <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs flex flex-wrap items-center justify-between gap-2">
-            <span class="font-bold text-amber-900">↩ Regreso al origen (${escapeAttr(originLabel)})</span>
+            <span class="font-bold text-amber-900">↩ Regreso al origen (${escapeHtml(firstLabel)})</span>
             <span class="font-semibold text-amber-800">${(Number(retLeg.distanceKm) || 0).toFixed(1)} km · ${formatMinutes(retMin)} · Llegada final: <strong>${backTime}</strong></span>
           </div>
         `;
@@ -1436,169 +1442,20 @@ document.addEventListener('click',function(event){
       container.innerHTML = html;
     }
 
-    function findMatchingStopIndexByVallaNumber(rawCode) {
-      const cleanCode = (rawCode || '').trim().toUpperCase();
-      if (!cleanCode) return -1;
-      const digitsOnly = cleanCode.replace(/[^0-9]/g, '');
-
-      for (let i = 0; i < state.stops.length; i++) {
-        const stopNum = (state.stops[i].vallaNumber || '').trim().toUpperCase();
-        if (!stopNum) continue;
-        if (stopNum === cleanCode) return i;
-        const stopDigits = stopNum.replace(/[^0-9]/g, '');
-        if (digitsOnly && stopDigits && digitsOnly === stopDigits) return i;
-      }
-      return -1;
-    }
-
-    function cleanCreativityText(raw) {
-      return (raw || '')
-        .replace(/^\s*Fijaciones\s+(?:de|del|d'|en)\s+[^\n]+$/gim, '')
-        .replace(/^\s*(?:Creatividad|Soporte|Detalle|Orden|Fecha|Creatividad\s+Anterior|Tipo|Estatus)\s*$/gim, '')
-        .replace(/[|—–_]{2,}/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-    }
-
-    function parseFixationsListOcrText(rawText) {
-      const normalized = (rawText || '')
-        .replace(/\r/g, '\n')
-        .replace(/[|—–_]{2,}/g, ' ')
-        .replace(/\s{2,}/g, ' ');
-      const lines = normalized.split('\n').map((l) => l.trim()).filter(Boolean);
-      const entries = [];
-      let currentCity = '';
-
-      const cityHeaderRegex = /^Fijaciones\s+(?:de|del|d'|en)\s+(.+?)(?:\s+Hay\s+\d+.*)?$/i;
-      const headerRowRegex = /^(?:Creatividad|Soporte|Detalle|Orden|Fecha|Creatividad\s+Anterior|Tipo|Estatus|Hay\s+\d+\s+fijaciones)/i;
-
-      for (let i = 0; i < lines.length; i++) {
-        const line = lines[i];
-        const cityMatch = line.match(cityHeaderRegex);
-        if (cityMatch) {
-          currentCity = cleanOcrCellValue(cityMatch[1]);
-          continue;
-        }
-        if (headerRowRegex.test(line)) continue;
-
-        for (let s = 0; s < state.stops.length; s++) {
-          const stop = state.stops[s];
-          const stopDigits = (stop.vallaNumber || '').replace(/[^0-9]/g, '');
-          if (!stopDigits) continue;
-
-          const codePattern = new RegExp(`\\b${stopDigits}[A-Za-z0-9]{0,2}\\b`, 'i');
-          const m = line.match(codePattern);
-          if (m) {
-            let creativity = cleanCreativityText(line.slice(0, m.index));
-            if (!creativity || creativity.length < 3) {
-              const prevLines = [];
-              for (let b = Math.max(0, i - 3); b < i; b++) {
-                const prev = lines[b];
-                if (!cityHeaderRegex.test(prev) && !headerRowRegex.test(prev)) {
-                  prevLines.push(prev);
-                }
-              }
-              creativity = cleanCreativityText(prevLines.join(' '));
-            }
-            if (creativity) {
-              entries.push({
-                vallaNumber: stop.vallaNumber,
-                city: currentCity || stop.city || '',
-                newCreatividad: creativity
-              });
-            }
-          }
-        }
-      }
-
-      return entries;
-    }
-
-    async function handleCronosListScreenshotsSelected(fileList) {
-      const files = Array.from(fileList || []);
-      if (!files.length) return;
-
-      if (state.stops.length === 0) {
-        showToast('Primero carga tus vallas en la ruta (con sus fichas/coordenadas) para cruzarlas por coincidencia.', 'error');
-        return;
-      }
-
-      const progressBox = document.getElementById('cronosScanProgress');
-      const debugBox = document.getElementById('ocrDebugBox');
-      const debugText = document.getElementById('ocrDebugText');
-      progressBox.classList.remove('hidden');
-
-      let matchedUpdatedCount = 0;
-      const combinedDebug = [];
-
-      for (let i = 0; i < files.length; i++) {
-        progressBox.textContent = `Leyendo listado de fijaciones ${i + 1} de ${files.length}...`;
-        try {
-          const { ocrListLeftDataUrl } = await fileToProcessedImages(files[i]);
-          let rawText = '';
-
-          if (typeof Tesseract !== 'undefined') {
-            const ocrResult = await Tesseract.recognize(ocrListLeftDataUrl, 'spa', {
-              logger: (m) => {
-                if (m.status === 'recognizing text') {
-                  const pct = Math.round((m.progress || 0) * 100);
-                  progressBox.textContent = `Leyendo listado ${i + 1}/${files.length} (${pct}%)...`;
-                }
-              }
-            });
-            rawText = ocrResult?.data?.text || '';
-            combinedDebug.push(rawText);
-          }
-
-          const entries = parseFixationsListOcrText(rawText);
-          entries.forEach((entry) => {
-            const existingIdx = findMatchingStopIndexByVallaNumber(entry.vallaNumber);
-            if (existingIdx >= 0) {
-              if (entry.newCreatividad) {
-                state.stops[existingIdx].newCreatividad = entry.newCreatividad;
-                matchedUpdatedCount++;
-              }
-              if (entry.city && !state.stops[existingIdx].city) {
-                state.stops[existingIdx].city = entry.city;
-              }
-            }
-          });
-        } catch (err) {
-          showToast(`Error leyendo listado ${i + 1}: ${err.message || ''}`, 'error');
-        }
-      }
-
-      if (debugBox && debugText && combinedDebug.length > 0) {
-        debugBox.classList.remove('hidden');
-        debugText.textContent = combinedDebug.join('\n---\n');
-      }
-
-      progressBox.classList.add('hidden');
-      document.getElementById('cronosListScreenshotsInput').value = '';
-      document.getElementById('cronosConnectorModal').classList.add('hidden');
-
-      if (matchedUpdatedCount > 0) {
-        calculateRouteAndRender();
-        showToast(`Creatividad a poner rellenada en ${matchedUpdatedCount} valla(s) de tu ruta.`, 'success');
-      } else {
-        showToast('No se detectó coincidencia clara en el listado; puedes escribir la creatividad en su recuadro.', 'info');
-      }
-    }
-
     function renderMap() {
       if (!map || !markersLayer || !routeLineLayer) return;
       markersLayer.clearLayers();
       routeLineLayer.clearLayers();
 
-      const routable = getRoutableStops();
-      if (routable.length === 0) return;
+      const validStops = state.stops.map((s, idx) => ({ stop: normalizeStop(s, idx), idx })).filter((item) => !item.stop.missingCoords);
+      if (validStops.length === 0) return;
 
       const bounds = [];
-      routable.forEach((s, idx) => {
+      validStops.forEach(({ stop: s, idx }) => {
         bounds.push([s.lat, s.lng]);
         let color = '#2563eb';
         if (idx === 0) color = '#059669';
-        else if (idx === routable.length - 1 && !state.roundTrip) color = '#e11d48';
+        else if (idx === state.stops.length - 1 && !state.roundTrip) color = '#e11d48';
 
         const icon = L.divIcon({
           className: '',
@@ -1607,8 +1464,8 @@ document.addEventListener('click',function(event){
           iconAnchor: [13, 13]
         });
 
-        const label = formatStopShortLabel(s);
-        const popupInfo = `<strong>#${idx + 1} ${label}</strong>${s.newCreatividad ? `<br/>Poner: <b>${s.newCreatividad}</b>` : ''}<br/>${s.lat}, ${s.lng}`;
+        const shortLabel = escapeHtml(formatStopShortLabel(s));
+        const popupInfo = `<strong>#${idx + 1} ${shortLabel}</strong>${s.newCreatividad ? `<br/>Poner: <b>${escapeHtml(s.newCreatividad)}</b>` : ''}<br/>${s.lat}, ${s.lng}`;
         L.marker([s.lat, s.lng], { icon })
           .bindPopup(popupInfo)
           .addTo(markersLayer);
@@ -1629,16 +1486,16 @@ document.addEventListener('click',function(event){
     function renderGoogleMapsLinks() {
       const box = document.getElementById('gmapsExportContainer');
       const legBadge = document.getElementById('activeLegBadge');
-      const routable = getRoutableStops();
-      const waypoints = [...routable];
+      if (!box) return;
+
+      const waypoints = state.stops.map((s, idx) => normalizeStop(s, idx)).filter((s) => !s.missingCoords);
       if (state.roundTrip && waypoints.length >= 2) {
-        const firstLabel = formatStopShortLabel(waypoints[0]);
-        waypoints.push({ ...waypoints[0], city: `${firstLabel} (Regreso)` });
+        waypoints.push({ ...waypoints[0], city: `${waypoints[0].city || ''} (Regreso)`.trim() });
       }
 
       if (waypoints.length < 2) {
         if (legBadge) legBadge.textContent = 'Sin tramos';
-        box.innerHTML = `<p class="text-xs text-slate-400 italic">Añade al menos 2 ubicaciones con coordenadas para generar la navegación en Google Maps.</p>`;
+        box.innerHTML = `<p class="text-xs text-slate-400 italic">Añade al menos 2 ubicaciones con GPS para generar la navegación en Google Maps.</p>`;
         return;
       }
 
@@ -1648,8 +1505,8 @@ document.addEventListener('click',function(event){
 
       const fromPt = waypoints[state.currentLegIndex];
       const toPt = waypoints[state.currentLegIndex + 1];
-      const fromLabel = formatStopShortLabel(fromPt);
-      const toLabel = formatStopShortLabel(toPt);
+      const fromLabel = escapeHtml(formatStopShortLabel(fromPt));
+      const toLabel = escapeHtml(formatStopShortLabel(toPt));
       const stepMapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(`${fromPt.lat},${fromPt.lng}`)}&destination=${encodeURIComponent(`${toPt.lat},${toPt.lng}`)}&travelmode=driving`;
 
       if (legBadge) {
@@ -1704,7 +1561,7 @@ document.addEventListener('click',function(event){
 
           return `
             <a href="${url}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-2 px-3 bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs rounded-xl transition">
-              <span>🗺️ ${label}</span>
+              <span>🗺️ ${escapeHtml(label)}</span>
             </a>
           `;
         })
@@ -1724,9 +1581,11 @@ document.addEventListener('click',function(event){
     }
 
     function completeCurrentLegAndAdvance() {
-      const routableCount = getRoutableStops().length;
-      const waypointsCount = routableCount + (state.roundTrip && routableCount >= 2 ? 1 : 0);
-      const maxLegIndex = Math.max(0, waypointsCount - 2);
+      const waypoints = state.stops.map((s, idx) => normalizeStop(s, idx)).filter((s) => !s.missingCoords);
+      if (state.roundTrip && waypoints.length >= 2) {
+        waypoints.push({ ...waypoints[0] });
+      }
+      const maxLegIndex = Math.max(0, waypoints.length - 2);
       state.gps.arrivedAtCurrentTarget = false;
       if (state.currentLegIndex < maxLegIndex) {
         state.currentLegIndex += 1;
@@ -1735,10 +1594,6 @@ document.addEventListener('click',function(event){
         persistActiveSession();
         showToast(`Avanzado al tramo ${state.currentLegIndex + 1} de ${maxLegIndex + 1}.`, 'success');
         if (state.gps.active && state.gps.autoOpenMaps) {
-          const waypoints = [...getRoutableStops()];
-          if (state.roundTrip && waypoints.length >= 2) {
-            waypoints.push({ ...waypoints[0], city: `${formatStopShortLabel(waypoints[0])} (Regreso)` });
-          }
           const fromPt = waypoints[state.currentLegIndex];
           const toPt = waypoints[state.currentLegIndex + 1];
           if (fromPt && toPt) {
@@ -1769,9 +1624,9 @@ document.addEventListener('click',function(event){
       btn.textContent = 'Detener detección GPS';
       btn.className = 'w-full py-2 px-3 text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white rounded-xl transition';
 
-      const waypoints = [...getRoutableStops()];
+      const waypoints = state.stops.map((s, idx) => normalizeStop(s, idx)).filter((s) => !s.missingCoords);
       if (state.roundTrip && waypoints.length >= 2) {
-        waypoints.push({ ...waypoints[0], city: `${formatStopShortLabel(waypoints[0])} (Regreso)` });
+        waypoints.push({ ...waypoints[0] });
       }
       const targetPt = waypoints[state.currentLegIndex + 1];
       const distText =
@@ -1789,17 +1644,16 @@ document.addEventListener('click',function(event){
         badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-200';
       }
 
-      const targetLabel = formatStopShortLabel(targetPt);
       liveBox.textContent = targetPt
-        ? `Destino #${state.currentLegIndex + 2} (${targetLabel}): ${distText} · Llegada ≤${state.gps.arrivalRadiusM}m / Salida ≥${state.gps.departureRadiusM}m`
+        ? `Destino #${state.currentLegIndex + 2} (${formatStopShortLabel(targetPt)}): ${distText} · Llegada ≤${state.gps.arrivalRadiusM}m / Salida ≥${state.gps.departureRadiusM}m`
         : `Distancia: ${distText}`;
     }
 
     function handleGpsPositionUpdate(pos) {
       if (!state.gps.active) return;
-      const waypoints = [...getRoutableStops()];
+      const waypoints = state.stops.map((s, idx) => normalizeStop(s, idx)).filter((s) => !s.missingCoords);
       if (state.roundTrip && waypoints.length >= 2) {
-        waypoints.push({ ...waypoints[0], city: `${formatStopShortLabel(waypoints[0])} (Regreso)` });
+        waypoints.push({ ...waypoints[0] });
       }
       if (waypoints.length < 2) {
         updateGpsUiTelemetry();
@@ -1816,13 +1670,12 @@ document.addEventListener('click',function(event){
       state.gps.lastCoords = { lat: userLat, lng: userLng };
       const distM = distanceMetersExact(userLat, userLng, targetPt.lat, targetPt.lng);
       state.gps.lastDistanceM = distM;
-      const targetLabel = formatStopShortLabel(targetPt);
 
       if (!state.gps.arrivedAtCurrentTarget && distM <= state.gps.arrivalRadiusM) {
         state.gps.arrivedAtCurrentTarget = true;
-        showToast(`Llegada detectada a #${state.currentLegIndex + 2} (${targetLabel}). Al salir pasarás al siguiente tramo.`, 'success');
+        showToast(`Llegada detectada a #${state.currentLegIndex + 2} (${formatStopShortLabel(targetPt)}). Al salir pasarás al siguiente tramo.`, 'success');
       } else if (state.gps.arrivedAtCurrentTarget && distM >= state.gps.departureRadiusM) {
-        showToast(`Salida detectada de ${targetLabel}. Avanzando a la siguiente parada...`, 'info');
+        showToast(`Salida detectada de ${formatStopShortLabel(targetPt)}. Avanzando a la siguiente parada...`, 'info');
         completeCurrentLegAndAdvance();
       }
 
@@ -1868,8 +1721,8 @@ document.addEventListener('click',function(event){
         (err) => {
           const isPermissionDenied = err && err.code === 1;
           const detail = isPermissionDenied
-            ? 'Permiso de ubicación denegado. Revisa el candado en la barra de Chrome -> Permisos -> Ubicación.'
-            : (err.message || 'No se pudo obtener señal GPS.');
+            ? 'Permiso de ubicación denegado. Revisa los permisos de ubicación en el navegador.'
+            : (err && err.message ? err.message : 'No se pudo obtener señal GPS.');
           showToast(`Error de GPS: ${detail}`, 'error');
         },
         { enableHighAccuracy: true, maximumAge: 3000, timeout: 15000 }
@@ -1877,55 +1730,46 @@ document.addEventListener('click',function(event){
     }
 
     function parseBatchStopsText(rawText) {
-      const lines = (rawText || '').split('\n').map((l) => l.trim()).filter(Boolean);
+      const lines = String(rawText || '').split('\n').map((l) => l.trim()).filter(Boolean);
       const parsedStops = [];
       lines.forEach((line, idx) => {
-        const [coordPart, labelPart, minsPart] = line.split('|').map((p) => (p || '').trim());
+        const [coordPart, namePart, minsPart] = line.split('|').map((p) => (p || '').trim());
         const coords = parseCombinedCoords(coordPart);
         if (coords) {
-          const rawLabel = labelPart || '';
-          const numMatch = rawLabel.match(/\b(\d{1,5}[A-Za-z]?)\b/);
-          const vallaNumber = numMatch ? numMatch[1] : `${idx + 1}`;
-          const city = fixCommonCatalanOcrCityTypos(rawLabel.replace(/^[Vv]alla\s*\d+[A-Za-z]?\s*[·\-–:]?\s*/i, ''));
-          parsedStops.push({
+          parsedStops.push(normalizeStop({
             id: `batch-${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 5)}`,
-            vallaNumber,
-            city,
-            name: '',
-            newCreatividad: '',
+            vallaNumber: extractVallaNumber(namePart || '') || `${idx + 1}`,
+            city: namePart || '',
             lat: coords.lat,
             lng: coords.lng,
-            missingCoords: false,
             workMinutes: Math.max(0, parseInt(minsPart, 10) || 50)
-          });
+          }, idx));
         }
       });
       return parsedStops;
     }
 
     function loadSavedRoutesFromStorage() {
-      let loaded = [];
       try {
-        const rawLib = localStorage.getItem(STORAGE_KEY);
-        if (rawLib) {
-          const parsed = JSON.parse(rawLib);
-          if (Array.isArray(parsed)) loaded = parsed;
+        if (!window.localStorage) return;
+        const rawLib = window.localStorage.getItem(STORAGE_KEY);
+        if (!rawLib) return;
+        const parsed = JSON.parse(rawLib);
+        if (Array.isArray(parsed)) {
+          state.savedRoutes = parsed;
         }
       } catch (e) {}
-      if (loaded.length > 0) {
-        state.savedRoutes = loaded;
-        persistSavedRoutesToStorage();
-      }
     }
 
     function persistSavedRoutesToStorage() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.savedRoutes));
+        if (!window.localStorage) return;
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.savedRoutes));
       } catch (e) {}
     }
 
     function saveCurrentRouteWithName(routeName) {
-      const cleanName = (routeName || '').trim();
+      const cleanName = String(routeName || '').trim();
       if (!cleanName) {
         showToast('Escribe un nombre para guardar la ruta.', 'error');
         return;
@@ -1936,14 +1780,21 @@ document.addEventListener('click',function(event){
       }
 
       const existingIdx = state.savedRoutes.findIndex(
-        (r) => r.name.toLowerCase() === cleanName.toLowerCase()
+        (r) => String(r.name || '').toLowerCase() === cleanName.toLowerCase()
       );
 
       const entry = {
         id: existingIdx >= 0 ? state.savedRoutes[existingIdx].id : `route-${Date.now()}`,
         name: cleanName,
         savedAt: new Date().toLocaleString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
-        stops: JSON.parse(JSON.stringify(state.stops)),
+        stops: state.stops.map((s, idx) => {
+          const norm = normalizeStop(s, idx);
+          return {
+            ...norm,
+            photoUrl: norm.photoUrl && norm.photoUrl.length > 220000 ? '' : norm.photoUrl,
+            thumbUrl: norm.thumbUrl && norm.thumbUrl.length > 220000 ? '' : norm.thumbUrl
+          };
+        }),
         startTime: state.startTime,
         trafficPercent: state.trafficPercent,
         roundTrip: state.roundTrip
@@ -1958,29 +1809,29 @@ document.addEventListener('click',function(event){
       }
 
       persistSavedRoutesToStorage();
-      document.getElementById('saveRouteModal').classList.add('hidden');
+      const modal = document.getElementById('saveRouteModal');
+      if (modal) modal.classList.add('hidden');
     }
 
     function loadSavedRouteByIndex(idx) {
       const item = state.savedRoutes[idx];
       if (!item) return;
 
-      state.stops = JSON.parse(JSON.stringify(item.stops || [])).map((s) => ({
-        ...s,
-        name: '',
-        newCreatividad: s.newCreatividad || '',
-        city: fixCommonCatalanOcrCityTypos(s.city || '')
-      }));
+      state.stops = Array.isArray(item.stops) ? item.stops.map((s, i) => normalizeStop(s, i)) : [];
       state.startTime = item.startTime || '08:00';
       state.trafficPercent = typeof item.trafficPercent === 'number' ? item.trafficPercent : 10;
       state.roundTrip = !!item.roundTrip;
       state.currentLegIndex = 0;
 
-      document.getElementById('startTimeInput').value = state.startTime;
-      document.getElementById('trafficCustomInput').value = state.trafficPercent;
-      document.getElementById('roundTripCheckbox').checked = state.roundTrip;
+      const startEl = document.getElementById('startTimeInput');
+      const trafficEl = document.getElementById('trafficCustomInput');
+      const roundEl = document.getElementById('roundTripCheckbox');
+      const libModal = document.getElementById('routesLibraryModal');
+      if (startEl) startEl.value = state.startTime;
+      if (trafficEl) trafficEl.value = state.trafficPercent;
+      if (roundEl) roundEl.checked = state.roundTrip;
+      if (libModal) libModal.classList.add('hidden');
 
-      document.getElementById('routesLibraryModal').classList.add('hidden');
       calculateRouteAndRender();
       showToast(`Cargada #${idx + 1}: ${item.name} (${state.stops.length} paradas)`, 'success');
     }
@@ -1990,24 +1841,26 @@ document.addEventListener('click',function(event){
       if (!item) return;
       state.savedRoutes.splice(idx, 1);
       persistSavedRoutesToStorage();
-      renderSavedRoutesLibrary(document.getElementById('librarySearchInput').value);
+      const searchInput = document.getElementById('librarySearchInput');
+      renderSavedRoutesLibrary(searchInput ? searchInput.value : '');
       showToast(`Ruta "${item.name}" eliminada.`, 'info');
     }
 
     function filterSavedRoutes(query) {
-      const q = (query || '').trim().toLowerCase();
+      const q = String(query || '').trim().toLowerCase();
       return state.savedRoutes
         .map((route, originalIndex) => ({ route, originalIndex, number: originalIndex + 1 }))
         .filter(({ route, number }) => {
           if (!q) return true;
           const numMatch = q.replace('#', '') === String(number);
-          const nameMatch = route.name.toLowerCase().includes(q);
+          const nameMatch = String(route.name || '').toLowerCase().includes(q);
           return numMatch || nameMatch;
         });
     }
 
     function renderSavedRoutesLibrary(filterText = '') {
       const container = document.getElementById('savedRoutesListContainer');
+      if (!container) return;
       const matches = filterSavedRoutes(filterText);
 
       if (state.savedRoutes.length === 0) {
@@ -2023,7 +1876,7 @@ document.addEventListener('click',function(event){
       if (matches.length === 0) {
         container.innerHTML = `
           <div class="text-center py-6 px-4 bg-slate-50 rounded-xl border border-slate-200">
-            <p class="text-xs font-semibold text-slate-600">Ninguna ruta coincide con "${filterText}".</p>
+            <p class="text-xs font-semibold text-slate-600">Ninguna ruta coincide con "${escapeHtml(filterText)}".</p>
           </div>
         `;
         return;
@@ -2036,10 +1889,10 @@ document.addEventListener('click',function(event){
             <div class="space-y-0.5">
               <div class="flex items-center gap-2">
                 <span class="px-2 py-0.5 text-xs font-extrabold bg-blue-600 text-white rounded-md">#${number}</span>
-                <span class="font-bold text-sm text-slate-900">${route.name}</span>
+                <span class="font-bold text-sm text-slate-900">${escapeHtml(route.name || 'Ruta')}</span>
               </div>
               <p class="text-[11px] text-slate-500">
-                ${route.stops.length} paradas · Salida ${route.startTime || '08:00'} · Guardada: ${route.savedAt || ''}
+                ${Array.isArray(route.stops) ? route.stops.length : 0} paradas · Salida ${escapeHtml(route.startTime || '08:00')} · Guardada: ${escapeHtml(route.savedAt || '')}
               </p>
             </div>
             <div class="flex items-center gap-1.5">
@@ -2057,22 +1910,31 @@ document.addEventListener('click',function(event){
     }
 
     function openBackupModal(title, desc, textValue, showApplyBtn) {
-      document.getElementById('backupModalTitle').textContent = title;
-      document.getElementById('backupModalDesc').textContent = desc;
+      const titleEl = document.getElementById('backupModalTitle');
+      const descEl = document.getElementById('backupModalDesc');
       const ta = document.getElementById('backupModalTextarea');
-      ta.value = textValue;
       const applyBtn = document.getElementById('btnApplyRestoreCode');
-      if (showApplyBtn) applyBtn.classList.remove('hidden');
-      else applyBtn.classList.add('hidden');
       const modal = document.getElementById('backupModal');
-      modal.classList.remove('hidden');
-      modal.style.display = 'flex';
+
+      if (titleEl) titleEl.textContent = title;
+      if (descEl) descEl.textContent = desc;
+      if (ta) ta.value = textValue;
+      if (applyBtn) {
+        if (showApplyBtn) applyBtn.classList.remove('hidden');
+        else applyBtn.classList.add('hidden');
+      }
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.style.display = 'flex';
+      }
     }
 
     function closeBackupModal() {
       const modal = document.getElementById('backupModal');
-      modal.classList.add('hidden');
-      modal.style.display = 'none';
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.style.display = 'none';
+      }
     }
 
     function applyImportedLibraryJson(raw) {
@@ -2083,10 +1945,11 @@ document.addEventListener('click',function(event){
           persistSavedRoutesToStorage();
           closeBackupModal();
           renderSavedRoutesLibrary('');
-          document.getElementById('routesLibraryModal').classList.remove('hidden');
+          const libModal = document.getElementById('routesLibraryModal');
+          if (libModal) libModal.classList.remove('hidden');
           showToast(`Biblioteca importada (${parsed.length} rutas).`, 'success');
         } else if (parsed && Array.isArray(parsed.stops)) {
-          state.stops = parsed.stops;
+          state.stops = parsed.stops.map((s, i) => normalizeStop(s, i));
           closeBackupModal();
           calculateRouteAndRender();
           showToast(`Ruta cargada (${state.stops.length} paradas).`, 'success');
@@ -2098,29 +1961,44 @@ document.addEventListener('click',function(event){
       }
     }
 
+    function onEl(id, eventName, handler) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener(eventName, (ev) => {
+        try {
+          handler(ev);
+        } catch (err) {
+          console.error(`Error en ${id} (${eventName}):`, err);
+        }
+      });
+    }
+
     function setupEventListeners() {
-      document.getElementById('btnOpenCronosConnector').addEventListener('click', () => {
-        document.getElementById('cronosConnectorModal').classList.remove('hidden');
+      if (window._rutafijacionListenersBound) return;
+      window._rutafijacionListenersBound = true;
+
+      onEl('btnQuickScreenshotUpload', 'click', () => {
+        const input = document.getElementById('cronosScreenshotsInput');
+        if (input) input.click();
       });
 
-      document.getElementById('btnQuickScreenshotUpload').addEventListener('click', () => {
-        document.getElementById('cronosScreenshotsInput').click();
+      onEl('btnCloseCronosModal', 'click', () => {
+        const modal = document.getElementById('cronosConnectorModal');
+        if (modal) modal.classList.add('hidden');
       });
 
-      document.getElementById('btnCloseCronosModal').addEventListener('click', () => {
-        document.getElementById('cronosConnectorModal').classList.add('hidden');
+      onEl('btnTriggerScreenshots', 'click', () => {
+        const input = document.getElementById('cronosScreenshotsInput');
+        if (input) input.click();
       });
 
-      document.getElementById('btnTriggerScreenshots').addEventListener('click', () => {
-        document.getElementById('cronosScreenshotsInput').click();
-      });
-
-      document.getElementById('cronosScreenshotsInput').addEventListener('change', (e) => {
+      onEl('cronosScreenshotsInput', 'change', (e) => {
         handleCronosScreenshotsSelected(e.target.files);
       });
 
-      document.getElementById('btnParseCronosText').addEventListener('click', () => {
-        const raw = document.getElementById('cronosPasteTextarea').value;
+      onEl('btnParseCronosText', 'click', () => {
+        const textarea = document.getElementById('cronosPasteTextarea');
+        const raw = textarea ? textarea.value : '';
         if (!raw.trim()) {
           showToast('Pega primero el texto de la ficha o enlace.', 'info');
           return;
@@ -2138,29 +2016,36 @@ document.addEventListener('click',function(event){
           workMinutes: extracted.workMinutes,
           supportType: extracted.supportType
         });
-        document.getElementById('cronosPasteTextarea').value = '';
-        document.getElementById('cronosConnectorModal').classList.add('hidden');
+        if (textarea) textarea.value = '';
+        const modal = document.getElementById('cronosConnectorModal');
+        if (modal) modal.classList.add('hidden');
         showToast('Valla añadida desde el texto pegado.', 'success');
       });
 
-      document.getElementById('btnClosePhotoViewer').addEventListener('click', () => {
-        document.getElementById('photoViewerModal').classList.add('hidden');
+      onEl('btnClosePhotoViewer', 'click', () => {
+        const modal = document.getElementById('photoViewerModal');
+        if (modal) modal.classList.add('hidden');
       });
 
-      document.getElementById('combinedCoordsInput').addEventListener('input', (e) => {
+      onEl('combinedCoordsInput', 'input', (e) => {
         const coords = parseCombinedCoords(e.target.value);
         if (coords) {
-          document.getElementById('latInput').value = coords.lat;
-          document.getElementById('lngInput').value = coords.lng;
+          const latEl = document.getElementById('latInput');
+          const lngEl = document.getElementById('lngInput');
+          if (latEl) latEl.value = coords.lat;
+          if (lngEl) lngEl.value = coords.lng;
         }
       });
 
-      document.getElementById('addStopForm').addEventListener('submit', (e) => {
+      onEl('addStopForm', 'submit', (e) => {
         e.preventDefault();
-        const combinedVal = document.getElementById('combinedCoordsInput').value.trim();
+        const combinedEl = document.getElementById('combinedCoordsInput');
+        const combinedVal = combinedEl ? combinedEl.value.trim() : '';
         const combinedCoords = parseCombinedCoords(combinedVal);
-        const latRaw = document.getElementById('latInput').value.trim().replace(',', '.');
-        const lngRaw = document.getElementById('lngInput').value.trim().replace(',', '.');
+        const latEl = document.getElementById('latInput');
+        const lngEl = document.getElementById('lngInput');
+        const latRaw = latEl ? latEl.value.trim().replace(',', '.') : '';
+        const lngRaw = lngEl ? lngEl.value.trim().replace(',', '.') : '';
         let lat = parseFloat(latRaw);
         let lng = parseFloat(lngRaw);
 
@@ -2173,10 +2058,16 @@ document.addEventListener('click',function(event){
           showToast('Introduce o pega una latitud y longitud válidas.', 'error');
           return;
         }
-        const vallaNumber = document.getElementById('vallaNumberInput').value.trim();
-        const city = document.getElementById('vallaCityInput').value.trim();
-        const supportType = document.getElementById('supportTypeInput').value.trim();
-        const mins = parseInt(document.getElementById('workMinsInput').value, 10) || 0;
+
+        const vallaNumberEl = document.getElementById('vallaNumberInput');
+        const vallaCityEl = document.getElementById('vallaCityInput');
+        const supportTypeEl = document.getElementById('supportTypeInput');
+        const workMinsEl = document.getElementById('workMinsInput');
+
+        const vallaNumber = vallaNumberEl ? vallaNumberEl.value.trim() : '';
+        const city = vallaCityEl ? vallaCityEl.value.trim() : '';
+        const supportType = supportTypeEl ? supportTypeEl.value.trim() : '';
+        const mins = workMinsEl ? (parseInt(workMinsEl.value, 10) || 50) : 50;
 
         addStop({
           vallaNumber: vallaNumber || `${state.stops.length + 1}`,
@@ -2187,127 +2078,135 @@ document.addEventListener('click',function(event){
           supportType
         });
 
-        document.getElementById('vallaNumberInput').value = '';
-        document.getElementById('vallaCityInput').value = '';
-        document.getElementById('combinedCoordsInput').value = '';
-        document.getElementById('latInput').value = '';
-        document.getElementById('lngInput').value = '';
+        if (vallaNumberEl) vallaNumberEl.value = '';
+        if (vallaCityEl) vallaCityEl.value = '';
+        if (combinedEl) combinedEl.value = '';
+        if (latEl) latEl.value = '';
+        if (lngEl) lngEl.value = '';
         showToast('Valla añadida correctamente.', 'success');
       });
 
-      document.getElementById('startTimeInput').addEventListener('change', (e) => {
+      onEl('startTimeInput', 'change', (e) => {
         state.startTime = e.target.value || '08:00';
         renderAll();
       });
 
-      document.getElementById('trafficPresetSelect').addEventListener('change', (e) => {
+      onEl('trafficPresetSelect', 'change', (e) => {
         const val = parseInt(e.target.value, 10) || 0;
         state.trafficPercent = val;
-        document.getElementById('trafficCustomInput').value = val;
+        const customEl = document.getElementById('trafficCustomInput');
+        if (customEl) customEl.value = val;
         renderAll();
       });
 
-      document.getElementById('trafficCustomInput').addEventListener('input', (e) => {
+      onEl('trafficCustomInput', 'input', (e) => {
         state.trafficPercent = Math.max(0, parseInt(e.target.value, 10) || 0);
         renderAll();
       });
 
-      document.getElementById('roundTripCheckbox').addEventListener('change', (e) => {
+      onEl('roundTripCheckbox', 'change', (e) => {
         state.roundTrip = e.target.checked;
         calculateRouteAndRender();
       });
 
-      document.getElementById('btnLoadExample').addEventListener('click', () => {
+      onEl('btnLoadExample', 'click', () => {
         state.stops = [
-          {
+          normalizeStop({
             id: 'ex-1',
             vallaNumber: '1285',
             city: 'Juià',
-            name: '',
             newCreatividad: '',
             lat: 42.033994,
             lng: 2.899625,
             missingCoords: false,
             workMinutes: 50,
             supportType: 'Lona'
-          },
-          {
+          }, 0),
+          normalizeStop({
             id: 'ex-2',
             vallaNumber: '209',
             city: 'Igualada',
-            name: '',
             newCreatividad: '',
             lat: 41.58412,
             lng: 1.63891,
             missingCoords: false,
             workMinutes: 50,
             supportType: 'Lona'
-          }
+          }, 1)
         ];
         state.currentLegIndex = 0;
         calculateRouteAndRender();
         showToast('Ejemplo cargado.', 'success');
       });
 
-      document.getElementById('btnClearAll').addEventListener('click', () => {
+      onEl('btnClearAll', 'click', () => {
         state.stops = [];
         state.legs = [];
         state.routeGeometry = null;
         state.currentLegIndex = 0;
         try {
-          localStorage.removeItem(ACTIVE_SESSION_KEY);
+          if (window.localStorage) window.localStorage.removeItem(ACTIVE_SESSION_KEY);
         } catch (e) {}
         calculateRouteAndRender();
         showToast('Ruta limpiada.', 'info');
       });
 
-      document.getElementById('btnSaveRoute').addEventListener('click', () => {
+      onEl('btnSaveRoute', 'click', () => {
         if (state.stops.length === 0) {
           showToast('Añade al menos 1 parada antes de guardar.', 'error');
           return;
         }
         const input = document.getElementById('saveRouteNameInput');
-        input.value = `Ruta ${state.savedRoutes.length + 1} (${formatStopShortLabel(state.stops[0])})`;
-        document.getElementById('saveRouteModal').classList.remove('hidden');
+        const modal = document.getElementById('saveRouteModal');
+        if (input) input.value = `Ruta ${state.savedRoutes.length + 1} (${formatStopShortLabel(state.stops[0])})`;
+        if (modal) modal.classList.remove('hidden');
         setTimeout(() => {
-          input.focus();
-          input.select();
+          if (input) {
+            input.focus();
+            input.select();
+          }
         }, 50);
       });
 
-      document.getElementById('btnCloseSaveModal').addEventListener('click', () => {
-        document.getElementById('saveRouteModal').classList.add('hidden');
+      onEl('btnCloseSaveModal', 'click', () => {
+        const modal = document.getElementById('saveRouteModal');
+        if (modal) modal.classList.add('hidden');
       });
 
-      document.getElementById('btnConfirmSaveRoute').addEventListener('click', () => {
-        saveCurrentRouteWithName(document.getElementById('saveRouteNameInput').value);
+      onEl('btnConfirmSaveRoute', 'click', () => {
+        const input = document.getElementById('saveRouteNameInput');
+        saveCurrentRouteWithName(input ? input.value : '');
       });
 
-      document.getElementById('saveRouteNameInput').addEventListener('keydown', (e) => {
+      onEl('saveRouteNameInput', 'keydown', (e) => {
         if (e.key === 'Enter') {
           e.preventDefault();
           saveCurrentRouteWithName(e.target.value);
         }
       });
 
-      document.getElementById('btnRestoreRoute').addEventListener('click', () => {
+      onEl('btnRestoreRoute', 'click', () => {
         loadSavedRoutesFromStorage();
         const searchInput = document.getElementById('librarySearchInput');
-        searchInput.value = '';
+        const modal = document.getElementById('routesLibraryModal');
+        if (searchInput) searchInput.value = '';
         renderSavedRoutesLibrary('');
-        document.getElementById('routesLibraryModal').classList.remove('hidden');
-        setTimeout(() => searchInput.focus(), 50);
+        if (modal) modal.classList.remove('hidden');
+        setTimeout(() => {
+          if (searchInput) searchInput.focus();
+        }, 50);
       });
 
-      document.getElementById('btnCloseLibraryModal').addEventListener('click', () => {
-        document.getElementById('routesLibraryModal').classList.add('hidden');
+      onEl('btnCloseLibraryModal', 'click', () => {
+        const modal = document.getElementById('routesLibraryModal');
+        if (modal) modal.classList.add('hidden');
       });
 
-      document.getElementById('librarySearchInput').addEventListener('input', (e) => {
+      onEl('librarySearchInput', 'input', (e) => {
         renderSavedRoutesLibrary(e.target.value);
       });
 
-      document.getElementById('librarySearchInput').addEventListener('keydown', (e) => {
+      onEl('librarySearchInput', 'keydown', (e) => {
         if (e.key === 'Enter') {
           e.preventDefault();
           const matches = filterSavedRoutes(e.target.value);
@@ -2319,8 +2218,9 @@ document.addEventListener('click',function(event){
         }
       });
 
-      document.getElementById('btnLoadBySearchMatch').addEventListener('click', () => {
-        const matches = filterSavedRoutes(document.getElementById('librarySearchInput').value);
+      onEl('btnLoadBySearchMatch', 'click', () => {
+        const searchInput = document.getElementById('librarySearchInput');
+        const matches = filterSavedRoutes(searchInput ? searchInput.value : '');
         if (matches.length > 0) {
           loadSavedRouteByIndex(matches[0].originalIndex);
         } else {
@@ -2328,8 +2228,9 @@ document.addEventListener('click',function(event){
         }
       });
 
-      document.getElementById('btnExportLibraryJson').addEventListener('click', () => {
-        document.getElementById('routesLibraryModal').classList.add('hidden');
+      onEl('btnExportLibraryJson', 'click', () => {
+        const libModal = document.getElementById('routesLibraryModal');
+        if (libModal) libModal.classList.add('hidden');
         openBackupModal(
           'Respaldo de todas tus rutas guardadas',
           'Copia este texto para guardar una copia de seguridad de tu biblioteca de rutas.',
@@ -2338,8 +2239,9 @@ document.addEventListener('click',function(event){
         );
       });
 
-      document.getElementById('btnImportLibraryJson').addEventListener('click', () => {
-        document.getElementById('routesLibraryModal').classList.add('hidden');
+      onEl('btnImportLibraryJson', 'click', () => {
+        const libModal = document.getElementById('routesLibraryModal');
+        if (libModal) libModal.classList.add('hidden');
         openBackupModal(
           'Importar respaldo de rutas',
           'Pega aquí el código JSON exportado previamente y pulsa "Importar respaldo ahora".',
@@ -2348,7 +2250,7 @@ document.addEventListener('click',function(event){
         );
       });
 
-      document.getElementById('btnDownloadApp').addEventListener('click', () => {
+      onEl('btnDownloadApp', 'click', () => {
         const currentStopsJson = JSON.stringify(state.stops);
         const currentSavedRoutesJson = JSON.stringify(state.savedRoutes);
         let htmlContent = initialCleanTemplate || ('<!DOCTYPE html>\n' + document.documentElement.outerHTML);
@@ -2385,10 +2287,11 @@ document.addEventListener('click',function(event){
         );
       });
 
-      document.getElementById('btnCloseBackupModal').addEventListener('click', closeBackupModal);
+      onEl('btnCloseBackupModal', 'click', closeBackupModal);
 
-      document.getElementById('btnCopyModalText').addEventListener('click', () => {
+      onEl('btnCopyModalText', 'click', () => {
         const ta = document.getElementById('backupModalTextarea');
+        if (!ta) return;
         ta.select();
         try {
           document.execCommand('copy');
@@ -2398,8 +2301,9 @@ document.addEventListener('click',function(event){
         }
       });
 
-      document.getElementById('btnApplyRestoreCode').addEventListener('click', () => {
-        const raw = document.getElementById('backupModalTextarea').value.trim();
+      onEl('btnApplyRestoreCode', 'click', () => {
+        const ta = document.getElementById('backupModalTextarea');
+        const raw = ta ? ta.value.trim() : '';
         if (!raw) {
           showToast('Pega primero el código.', 'info');
           return;
@@ -2407,12 +2311,15 @@ document.addEventListener('click',function(event){
         applyImportedLibraryJson(raw);
       });
 
-      document.getElementById('btnExportText').addEventListener('click', () => {
+      onEl('btnExportText', 'click', () => {
         if (state.stops.length === 0) {
           showToast('No hay paradas para copiar.', 'info');
           return;
         }
-        const lines = state.stops.map((s) => `${s.lat}, ${s.lng} | ${formatStopShortLabel(s)} | ${s.workMinutes}`).join('\n');
+        const lines = state.stops.map((s, idx) => {
+          const norm = normalizeStop(s, idx);
+          return `${norm.lat}, ${norm.lng} | ${formatStopShortLabel(norm)} | ${norm.workMinutes}`;
+        }).join('\n');
         const tempArea = document.createElement('textarea');
         tempArea.value = lines;
         document.body.appendChild(tempArea);
@@ -2426,12 +2333,14 @@ document.addEventListener('click',function(event){
         document.body.removeChild(tempArea);
       });
 
-      document.getElementById('btnToggleImport').addEventListener('click', () => {
-        document.getElementById('bulkImportBox').classList.toggle('hidden');
+      onEl('btnToggleImport', 'click', () => {
+        const box = document.getElementById('bulkImportBox');
+        if (box) box.classList.toggle('hidden');
       });
 
-      document.getElementById('btnApplyBulkImport').addEventListener('click', () => {
-        const raw = document.getElementById('bulkImportTextarea').value;
+      onEl('btnApplyBulkImport', 'click', () => {
+        const ta = document.getElementById('bulkImportTextarea');
+        const raw = ta ? ta.value : '';
         const imported = parseBatchStopsText(raw);
 
         if (imported.length === 0) {
@@ -2441,24 +2350,25 @@ document.addEventListener('click',function(event){
 
         state.stops = imported;
         state.currentLegIndex = 0;
-        document.getElementById('bulkImportBox').classList.add('hidden');
+        const box = document.getElementById('bulkImportBox');
+        if (box) box.classList.add('hidden');
         calculateRouteAndRender();
         showToast(`${imported.length} paradas cargadas correctamente.`, 'success');
       });
 
-      document.getElementById('btnToggleGpsWatcher').addEventListener('click', toggleGpsWatcher);
+      onEl('btnToggleGpsWatcher', 'click', toggleGpsWatcher);
 
-      document.getElementById('gpsArrivalRadiusInput').addEventListener('change', (e) => {
+      onEl('gpsArrivalRadiusInput', 'change', (e) => {
         state.gps.arrivalRadiusM = Math.max(20, parseInt(e.target.value, 10) || 100);
         updateGpsUiTelemetry();
       });
 
-      document.getElementById('gpsDepartureRadiusInput').addEventListener('change', (e) => {
+      onEl('gpsDepartureRadiusInput', 'change', (e) => {
         state.gps.departureRadiusM = Math.max(20, parseInt(e.target.value, 10) || 30);
         updateGpsUiTelemetry();
       });
 
-      document.getElementById('gpsAutoOpenMapsCheckbox').addEventListener('change', (e) => {
+      onEl('gpsAutoOpenMapsCheckbox', 'change', (e) => {
         state.gps.autoOpenMaps = !!e.target.checked;
       });
 
@@ -2471,12 +2381,16 @@ document.addEventListener('click',function(event){
       window.addEventListener('beforeunload', persistActiveSession);
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
+    function bootRutaFijacion() {
+      if (window._rutafijacionBooted) return;
+      window._rutafijacionBooted = true;
       initialCleanTemplate = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-      loadSavedRoutesFromStorage();
-      const restoredSession = restoreActiveSessionIfAvailable();
-      initMap();
-      setupEventListeners();
+      try { loadSavedRoutesFromStorage(); } catch (e) {}
+      let restoredSession = false;
+      try { restoredSession = restoreActiveSessionIfAvailable(); } catch (e) {}
+      try { initMap(); } catch (e) { console.error('Error inicializando mapa:', e); }
+      try { setupEventListeners(); } catch (e) { console.error('Error registrando eventos:', e); }
+
       if (state.stops.length > 0) {
         calculateRouteAndRender();
         if (restoredSession) {
@@ -2485,7 +2399,13 @@ document.addEventListener('click',function(event){
       } else {
         renderAll();
       }
-    });
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', bootRutaFijacion);
+    } else {
+      bootRutaFijacion();
+    }
   </script>
 
 </body></html>
