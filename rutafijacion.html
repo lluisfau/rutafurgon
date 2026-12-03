@@ -109,10 +109,10 @@ document.addEventListener('click',function(event){
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-2xl w-full p-5 space-y-4 max-h-[92vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <span class="text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-100 text-amber-800">Lector inteligente OCR</span>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-100 text-amber-800">Lector inteligente OCR HD</span>
           <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">Importar vallas desde Capturas de Cronos</h3>
           <p class="text-xs text-slate-600 mt-0.5">
-            Selecciona una o varias capturas de pantalla de Cronos. La app leerá el <strong>Número de valla</strong>, la <strong>Población</strong>, las coordenadas y guardará la foto de la valla.
+            Selecciona una o varias capturas de pantalla de Cronos. La app amplía la tabla en alta definición para leer con exactitud el <strong>Número</strong>, la <strong>Población</strong> y las coordenadas.
           </p>
         </div>
         <button id="btnCloseCronosModal" type="button" class="px-2.5 py-1 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg">
@@ -377,11 +377,11 @@ document.addEventListener('click',function(event){
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label for="vallaNumberInput" class="block text-xs font-bold text-indigo-800 mb-1">Nº de Valla</label>
-                <input id="vallaNumberInput" type="text" placeholder="Ej. 2620" class="w-full px-3 py-2 text-sm font-bold bg-indigo-50/50 border border-indigo-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <input id="vallaNumberInput" type="text" placeholder="Ej. 209" class="w-full px-3 py-2 text-sm font-bold bg-indigo-50/50 border border-indigo-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
               </div>
               <div>
                 <label for="vallaCityInput" class="block text-xs font-bold text-emerald-800 mb-1">Población</label>
-                <input id="vallaCityInput" type="text" placeholder="Ej. Lleida" class="w-full px-3 py-2 text-sm bg-emerald-50/50 border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <input id="vallaCityInput" type="text" placeholder="Ej. Julià" class="w-full px-3 py-2 text-sm bg-emerald-50/50 border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
               </div>
               <div>
                 <label for="stopNameInput" class="block text-xs font-bold text-slate-700 mb-1">Nota / Referencia (opcional)</label>
@@ -508,7 +508,7 @@ document.addEventListener('click',function(event){
             </div>
           </div>
           <div id="bulkImportBox" class="hidden space-y-2 pt-1">
-            <textarea id="bulkImportTextarea" rows="5" placeholder="41.617260, 0.661946 | Valla 2620 · Lleida | 50" class="w-full p-2.5 text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+            <textarea id="bulkImportTextarea" rows="5" placeholder="41.617260, 0.661946 | Valla 209 · Julià | 50" class="w-full p-2.5 text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
             <button id="btnApplyBulkImport" type="button" class="w-full py-2 text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white rounded-xl transition">
               Cargar estas paradas en la ruta
             </button>
@@ -577,6 +577,40 @@ document.addEventListener('click',function(event){
       }
     }
 
+    /**
+     * Genera una versión ampliada (2.5x) en escala de grises y alto contraste
+     * de la zona superior de la captura (donde está la tabla de datos de Cronos)
+     * para evitar confusiones de dígitos pequeños (ej. 209 vs 200) y tildes (Julià).
+     */
+    function buildEnhancedTableOcrCanvas(img) {
+      const tableHeight = Math.min(img.height, Math.round(img.height * 0.65));
+      const targetWidth = Math.max(1800, Math.round(img.width * 2.4));
+      const scale = targetWidth / img.width;
+      const canvas = document.createElement('canvas');
+      canvas.width = targetWidth;
+      canvas.height = Math.round(tableHeight * scale);
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, 0, 0, img.width, tableHeight, 0, 0, canvas.width, canvas.height);
+
+      try {
+        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const data = imageData.data;
+        for (let i = 0; i < data.length; i += 4) {
+          const gray = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+          // Realce de contraste lineal suave preservando tildes y curvas de números (9 vs 0)
+          const contrasted = Math.min(255, Math.max(0, (gray - 128) * 1.65 + 135));
+          data[i] = contrasted;
+          data[i + 1] = contrasted;
+          data[i + 2] = contrasted;
+        }
+        ctx.putImageData(imageData, 0, 0);
+      } catch (e) {}
+
+      return canvas.toDataURL('image/png');
+    }
+
     function fileToProcessedImages(file, maxWidth = 1400, quality = 0.88) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -591,7 +625,8 @@ document.addEventListener('click',function(event){
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
             const fullDataUrl = canvas.toDataURL('image/jpeg', quality);
             const croppedPhotoUrl = cropVallaPhotoFromScreenshot(img) || fullDataUrl;
-            resolve({ fullDataUrl, croppedPhotoUrl });
+            const ocrEnhancedDataUrl = buildEnhancedTableOcrCanvas(img);
+            resolve({ fullDataUrl, croppedPhotoUrl, ocrEnhancedDataUrl });
           };
           img.onerror = reject;
           img.src = ev.target.result;
@@ -627,6 +662,8 @@ document.addEventListener('click',function(event){
         if (foundLng !== undefined) lng = foundLng;
       }
 
+      const otherRowLabelsRegex = /^(?:Nombre|N[úu]mer[o0]|Provincia|Direcci.{0,3}n|Latitud|Longitud|Soporte|Tipo|Estado|Medidas|Zona|C.{0,2}digo|Observaciones|Cliente|Campa.{0,2}a|Poblaci.{0,3}n)\b/i;
+
       // 1. Extraer EXCLUSIVAMENTE la fila "Número" (ignorando "Nombre")
       let vallaNumber = '';
       const numLabelRegex = /^N[úu]mer[o0]\b[\s:|\-]*(.*)$/i;
@@ -634,34 +671,40 @@ document.addEventListener('click',function(event){
         const m = lines[i].match(numLabelRegex);
         if (m) {
           const rest = (m[1] || '').trim();
-          if (rest) {
+          if (rest && !otherRowLabelsRegex.test(rest)) {
             vallaNumber = rest.split(/\s+/)[0].trim();
             break;
-          } else if (lines[i + 1]) {
+          } else if (lines[i + 1] && !otherRowLabelsRegex.test(lines[i + 1])) {
             vallaNumber = lines[i + 1].split(/\s+/)[0].trim();
             break;
           }
         }
       }
       if (!vallaNumber) {
-        const inlineNum = normalized.match(/N[úu]mer[o0][\s:|\-]+([A-Za-z0-9\/-]{1,20})/i);
+        const inlineNum = normalized.match(/\bN[úu]mer[o0][\s:|\-]+([A-Za-z0-9\/-]{1,20})/i);
         if (inlineNum) vallaNumber = inlineNum[1].trim();
       }
 
-      // 2. Extraer EXCLUSIVAMENTE la fila "Población" (tolerando errores OCR en la tilde o letras)
+      // 2. Extraer EXCLUSIVAMENTE la fila "Población" (cortando antes de Provincia/Dirección si van en la misma línea)
       let city = '';
-      const poblacionLabelRegex = /^P[o0]blaci.{0,3}n\b[\s:|\-]*(.*)$/i;
-      const otherRowLabelsRegex = /^(?:Nombre|N[úu]mer[o0]|Provincia|Direcci.{0,3}n|Latitud|Longitud|Soporte|Tipo|Estado|Medidas|Zona|C.{0,2}digo|Observaciones|Cliente|Campa.{0,2}a)\b/i;
+      const poblacionLabelRegex = /^P[o0]blaci.{0,4}n\b[\s:|\-]*(.*)$/i;
+      const inlineTrailingColRegex = /\s+(?:Provincia|Direcci.{0,3}n|Latitud|Longitud|Soporte|Tipo|Estado|C.{0,2}digo)\b.*$/i;
 
       for (let i = 0; i < lines.length; i++) {
         const m = lines[i].match(poblacionLabelRegex);
         if (m) {
-          const sameLineVal = (m[1] || '').replace(/[|•].*$/, '').trim();
+          const sameLineVal = (m[1] || '')
+            .replace(inlineTrailingColRegex, '')
+            .replace(/[|•].*$/, '')
+            .trim();
           if (sameLineVal && !otherRowLabelsRegex.test(sameLineVal)) {
             city = sameLineVal;
             break;
           } else if (lines[i + 1]) {
-            const nextLineVal = lines[i + 1].replace(/[|•].*$/, '').trim();
+            const nextLineVal = lines[i + 1]
+              .replace(inlineTrailingColRegex, '')
+              .replace(/[|•].*$/, '')
+              .trim();
             if (nextLineVal && !otherRowLabelsRegex.test(nextLineVal)) {
               city = nextLineVal;
               break;
@@ -670,14 +713,16 @@ document.addEventListener('click',function(event){
         }
       }
       if (!city) {
-        const inlineCity = normalized.match(/P[o0]blaci.{0,3}n[\s:|\-]+([^\n\r]{2,45})/i);
+        const inlineCity = normalized.match(/\bP[o0]blaci.{0,4}n[\s:|\-]+([^\n\r]{2,45})/i);
         if (inlineCity) {
-          const candidate = inlineCity[1].replace(/[|•].*$/, '').trim();
-          if (!otherRowLabelsRegex.test(candidate)) city = candidate;
+          const candidate = inlineCity[1]
+            .replace(inlineTrailingColRegex, '')
+            .replace(/[|•].*$/, '')
+            .trim();
+          if (candidate && !otherRowLabelsRegex.test(candidate)) city = candidate;
         }
       }
 
-      // Título limpio basado solo en Número y Población (ignorando la fila "Nombre" de Cronos)
       const titleParts = [];
       if (vallaNumber) titleParts.push(`Valla ${vallaNumber}`);
       if (city) titleParts.push(city);
@@ -711,9 +756,9 @@ document.addEventListener('click',function(event){
       let withoutCoordsCount = 0;
 
       for (let i = 0; i < files.length; i++) {
-        progressBox.textContent = `Procesando captura ${i + 1} de ${files.length}...`;
+        progressBox.textContent = `Procesando captura ${i + 1} de ${files.length} en HD...`;
         try {
-          const { fullDataUrl, croppedPhotoUrl } = await fileToProcessedImages(files[i]);
+          const { fullDataUrl, croppedPhotoUrl, ocrEnhancedDataUrl } = await fileToProcessedImages(files[i]);
           let extracted = {
             vallaNumber: '',
             city: '',
@@ -726,11 +771,11 @@ document.addEventListener('click',function(event){
           };
 
           if (typeof Tesseract !== 'undefined') {
-            const ocrResult = await Tesseract.recognize(fullDataUrl, 'spa+eng', {
+            const ocrResult = await Tesseract.recognize(ocrEnhancedDataUrl, 'spa', {
               logger: (m) => {
                 if (m.status === 'recognizing text') {
                   const pct = Math.round((m.progress || 0) * 100);
-                  progressBox.textContent = `Leyendo texto de captura ${i + 1}/${files.length} (${pct}%)...`;
+                  progressBox.textContent = `Leyendo texto HD de captura ${i + 1}/${files.length} (${pct}%)...`;
                 }
               }
             });
@@ -1934,9 +1979,9 @@ document.addEventListener('click',function(event){
         state.stops = [
           {
             id: 'ex-1',
-            vallaNumber: '2620',
-            city: 'Lleida',
-            name: 'Valla 2620 · Lleida',
+            vallaNumber: '209',
+            city: 'Julià',
+            name: 'Valla 209 · Julià',
             lat: 41.61726,
             lng: 0.661946,
             missingCoords: false,
