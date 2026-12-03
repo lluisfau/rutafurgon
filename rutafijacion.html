@@ -120,9 +120,20 @@ document.addEventListener('click',function(event){
       </div>
 
       <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
-        <div class="text-xs font-bold text-slate-800">1. Copia este código compacto del Marcador Mágico:</div>
-        <textarea id="cronosBookmarkletTextarea" rows="4" readonly="" class="w-full p-2.5 text-[11px] font-mono bg-white border border-slate-300 rounded-xl focus:outline-none text-slate-700"></textarea>
-        <button id="btnCopyBookmarklet" type="button" class="w-full py-2.5 px-4 bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs transition">
+        <div class="text-xs font-bold text-slate-800">Método directo (Sin marcadores): Pega aquí lo copiado de Cronos</div>
+        <p class="text-[11px] text-slate-600">
+          En Cronos, mantén pulsado sobre la lista de vallas → <strong>Seleccionar todo</strong> → <strong>Copiar</strong>, y pégalo aquí abajo:
+        </p>
+        <textarea id="cronosPasteTextarea" rows="5" placeholder="Pega aquí el texto copiado de la tabla de Cronos..." class="w-full p-2.5 text-xs font-mono bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        <button id="btnParseCronosText" type="button" class="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs transition">
+          ✅ Extraer vallas del texto pegado
+        </button>
+      </div>
+
+      <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+        <div class="text-xs font-bold text-slate-800">Opción alternativa: Código del Marcador Mágico</div>
+        <textarea id="cronosBookmarkletTextarea" rows="3" readonly="" class="w-full p-2.5 text-[11px] font-mono bg-white border border-slate-300 rounded-xl focus:outline-none text-slate-700"></textarea>
+        <button id="btnCopyBookmarklet" type="button" class="w-full py-2 px-4 bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs rounded-xl shadow-xs transition">
           📋 Copiar código del Marcador Mágico
         </button>
       </div>
@@ -1476,12 +1487,34 @@ document.addEventListener('click',function(event){
         }
       });
 
-      document.getElementById('combinedCoordsInput').addEventListener('input', (e) => {
-        const coords = parseCombinedCoords(e.target.value);
-        if (coords) {
-          document.getElementById('latInput').value = coords.lat;
-          document.getElementById('lngInput').value = coords.lng;
+      document.getElementById('btnParseCronosText').addEventListener('click', () => {
+        const raw = document.getElementById('cronosPasteTextarea').value || '';
+        const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
+        const extracted = [];
+        lines.forEach((line, idx) => {
+          const coords = parseCombinedCoords(line);
+          if (coords) {
+            const parts = line.split(/\t|\|/).map(p => p.trim()).filter(Boolean);
+            extracted.push({
+              id: `paste-${Date.now()}-${idx}`,
+              name: parts.find(p => !parseCombinedCoords(p)) || `Valla #${idx + 1}`,
+              lat: coords.lat,
+              lng: coords.lng,
+              workMinutes: line.toLowerCase().includes('lona') ? 40 : 25,
+              newCreatividad: parts[2] || '',
+              supportType: line.toLowerCase().includes('lona') ? 'Lona' : 'Papel'
+            });
+          }
+        });
+        if (!extracted.length) {
+          showToast('No se detectaron coordenadas en el texto pegado. Copia las fichas o coordenadas.', 'error');
+          return;
         }
+        state.stops = extracted;
+        state.currentLegIndex = 0;
+        document.getElementById('cronosConnectorModal').classList.add('hidden');
+        calculateRouteAndRender();
+        showToast(`${extracted.length} vallas cargadas desde el texto pegado.`, 'success');
       });
 
       document.getElementById('addStopForm').addEventListener('submit', (e) => {
