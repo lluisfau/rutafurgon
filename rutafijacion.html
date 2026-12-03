@@ -381,11 +381,11 @@ document.addEventListener('click',function(event){
               </div>
               <div>
                 <label for="vallaCityInput" class="block text-xs font-bold text-emerald-800 mb-1">Población</label>
-                <input id="vallaCityInput" type="text" placeholder="Ej. Lleida (auto si va vacío)" class="w-full px-3 py-2 text-sm bg-emerald-50/50 border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <input id="vallaCityInput" type="text" placeholder="Ej. Lleida" class="w-full px-3 py-2 text-sm bg-emerald-50/50 border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
               </div>
               <div>
-                <label for="stopNameInput" class="block text-xs font-bold text-slate-700 mb-1">Ubicación / Soporte</label>
-                <input id="stopNameInput" type="text" placeholder="Ej. 2520A (B) · N240 CLH" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <label for="stopNameInput" class="block text-xs font-bold text-slate-700 mb-1">Nota / Referencia (opcional)</label>
+                <input id="stopNameInput" type="text" placeholder="Ej. N240 Junto CLH" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
               </div>
             </div>
 
@@ -428,7 +428,7 @@ document.addEventListener('click',function(event){
                 3. Itinerario de Vallas y Tiempos
               </h2>
               <p class="text-xs text-slate-500 mt-0.5">
-                Cada valla muestra su <strong>Nº de Valla</strong>, <strong>Población</strong>, ubicación, foto y horarios.
+                Cada valla muestra su <strong>Nº de Valla</strong>, <strong>Población</strong> (tomada de Población en Cronos), foto y horarios.
               </p>
             </div>
             <span id="routeStatusBadge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">
@@ -508,7 +508,7 @@ document.addEventListener('click',function(event){
             </div>
           </div>
           <div id="bulkImportBox" class="hidden space-y-2 pt-1">
-            <textarea id="bulkImportTextarea" rows="5" placeholder="41.617260, 0.661946 | 2620 (B) Lleida | 50" class="w-full p-2.5 text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+            <textarea id="bulkImportTextarea" rows="5" placeholder="41.617260, 0.661946 | Valla 2620 · Lleida | 50" class="w-full p-2.5 text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
             <button id="btnApplyBulkImport" type="button" class="w-full py-2 text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white rounded-xl transition">
               Cargar estas paradas en la ruta
             </button>
@@ -558,35 +558,6 @@ document.addEventListener('click',function(event){
       document.getElementById('photoViewerTitle').textContent = titleParts.join(' ') || 'Captura / Foto de valla';
       document.getElementById('photoViewerImg').src = stop.photoUrl;
       document.getElementById('photoViewerModal').classList.remove('hidden');
-    }
-
-    async function resolveCityFromCoords(stopId, lat, lng) {
-      if (!lat || !lng || (lat === 0 && lng === 0)) return;
-      try {
-        const res = await fetch(
-          `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}&zoom=14&accept-language=es`
-        );
-        if (!res.ok) return;
-        const data = await res.json();
-        const addr = data?.address || {};
-        const city =
-          addr.city ||
-          addr.town ||
-          addr.village ||
-          addr.municipality ||
-          addr.hamlet ||
-          addr.suburb ||
-          '';
-        if (city) {
-          const target = state.stops.find((s) => s.id === stopId);
-          if (target && !target.city) {
-            target.city = city;
-            renderStopsList(1 + (Number(state.trafficPercent) || 0) / 100);
-            renderMap();
-            persistActiveSession();
-          }
-        }
-      } catch (e) {}
     }
 
     function cropVallaPhotoFromScreenshot(img) {
@@ -656,76 +627,61 @@ document.addEventListener('click',function(event){
         if (foundLng !== undefined) lng = foundLng;
       }
 
-      // Extraer el valor exacto que sigue a la etiqueta "Número" en la tabla de Cronos
+      // 1. Extraer EXCLUSIVAMENTE la fila "Número" (ignorando "Nombre")
       let vallaNumber = '';
+      const numLabelRegex = /^N[úu]mer[o0]\b[\s:|\-]*(.*)$/i;
       for (let i = 0; i < lines.length; i++) {
-        const sameLineNum = lines[i].match(/^N[úu]mero\b[\s:|\-]*([A-Za-z0-9\/-]+)$/i);
-        if (sameLineNum && sameLineNum[1]) {
-          vallaNumber = sameLineNum[1].trim();
-          break;
-        }
-        if (/^N[úu]mero\b[\s:|\-]*$/i.test(lines[i]) && lines[i + 1]) {
-          const nextToken = lines[i + 1].match(/^([A-Za-z0-9\/-]{1,20})$/);
-          if (nextToken) {
-            vallaNumber = nextToken[1].trim();
+        const m = lines[i].match(numLabelRegex);
+        if (m) {
+          const rest = (m[1] || '').trim();
+          if (rest) {
+            vallaNumber = rest.split(/\s+/)[0].trim();
+            break;
+          } else if (lines[i + 1]) {
+            vallaNumber = lines[i + 1].split(/\s+/)[0].trim();
             break;
           }
         }
       }
       if (!vallaNumber) {
-        const inlineNum = normalized.match(/N[úu]mero[\s:|\-]+([A-Za-z0-9\/-]{1,20})/i);
+        const inlineNum = normalized.match(/N[úu]mer[o0][\s:|\-]+([A-Za-z0-9\/-]{1,20})/i);
         if (inlineNum) vallaNumber = inlineNum[1].trim();
       }
 
-      // Extraer el valor exacto que sigue a la etiqueta "Población" en la tabla de Cronos
+      // 2. Extraer EXCLUSIVAMENTE la fila "Población" (tolerando errores OCR en la tilde o letras)
       let city = '';
-      const stopLabelsRegex = /^(?:Provincia|Direcci[óo]n|Latitud|Longitud|Soporte|Tipo|Estado|Medidas|Zona|C[óo]digo|Observaciones)\b/i;
+      const poblacionLabelRegex = /^P[o0]blaci.{0,3}n\b[\s:|\-]*(.*)$/i;
+      const otherRowLabelsRegex = /^(?:Nombre|N[úu]mer[o0]|Provincia|Direcci.{0,3}n|Latitud|Longitud|Soporte|Tipo|Estado|Medidas|Zona|C.{0,2}digo|Observaciones|Cliente|Campa.{0,2}a)\b/i;
+
       for (let i = 0; i < lines.length; i++) {
-        const sameLineCity = lines[i].match(/^Poblaci[óo]n\b[\s:|\-]+(.+)$/i);
-        if (sameLineCity && sameLineCity[1]) {
-          const candidate = sameLineCity[1].replace(/[|•].*$/, '').trim();
-          if (candidate && !stopLabelsRegex.test(candidate)) {
-            city = candidate;
+        const m = lines[i].match(poblacionLabelRegex);
+        if (m) {
+          const sameLineVal = (m[1] || '').replace(/[|•].*$/, '').trim();
+          if (sameLineVal && !otherRowLabelsRegex.test(sameLineVal)) {
+            city = sameLineVal;
             break;
-          }
-        }
-        if (/^Poblaci[óo]n\b[\s:|\-]*$/i.test(lines[i]) && lines[i + 1]) {
-          const nextLine = lines[i + 1].trim();
-          if (nextLine && !stopLabelsRegex.test(nextLine)) {
-            city = nextLine;
-            break;
+          } else if (lines[i + 1]) {
+            const nextLineVal = lines[i + 1].replace(/[|•].*$/, '').trim();
+            if (nextLineVal && !otherRowLabelsRegex.test(nextLineVal)) {
+              city = nextLineVal;
+              break;
+            }
           }
         }
       }
       if (!city) {
-        const inlineCity = normalized.match(/Poblaci[óo]n[\s:|\-]+([^\n\r]{2,45})/i);
+        const inlineCity = normalized.match(/P[o0]blaci.{0,3}n[\s:|\-]+([^\n\r]{2,45})/i);
         if (inlineCity) {
           const candidate = inlineCity[1].replace(/[|•].*$/, '').trim();
-          if (!stopLabelsRegex.test(candidate)) city = candidate;
+          if (!otherRowLabelsRegex.test(candidate)) city = candidate;
         }
       }
 
-      // Extraer Dirección / Ubicación si aparece en la tabla
-      let ubicacion = '';
-      for (let i = 0; i < lines.length; i++) {
-        const sameLineDir = lines[i].match(/^Direcci[óo]n\b[\s:|\-]+(.+)$/i);
-        if (sameLineDir && sameLineDir[1]) {
-          ubicacion = sameLineDir[1].trim();
-          break;
-        }
-        if (/^Direcci[óo]n\b[\s:|\-]*$/i.test(lines[i]) && lines[i + 1]) {
-          ubicacion = lines[i + 1].trim();
-          break;
-        }
-      }
-      if (!ubicacion) {
-        const ubicLine = lines.find((l) =>
-          /(?:N-?\d+|C-?\d+|A-?\d+|AP-?\d+|Km\.?|Junto|Dir\.|Av\.|Ctra|Pol[íi]gono)/i.test(l)
-        );
-        if (ubicLine) ubicacion = ubicLine;
-      }
-
-      const name = ubicacion || (vallaNumber ? `Valla ${vallaNumber}` : `Valla Cronos #${state.stops.length + 1}`);
+      // Título limpio basado solo en Número y Población (ignorando la fila "Nombre" de Cronos)
+      const titleParts = [];
+      if (vallaNumber) titleParts.push(`Valla ${vallaNumber}`);
+      if (city) titleParts.push(city);
+      const name = titleParts.length > 0 ? titleParts.join(' · ') : `Valla Cronos #${state.stops.length + 1}`;
 
       const isLona = /lona|brida/i.test(normalized);
       const supportType = isLona ? 'Lona' : 'Papel';
@@ -808,9 +764,6 @@ document.addEventListener('click',function(event){
 
           if (hasCoords) {
             withCoordsCount++;
-            if (!extracted.city) {
-              resolveCityFromCoords(stopId, extracted.lat, extracted.lng);
-            }
           } else {
             withoutCoordsCount++;
           }
@@ -845,9 +798,6 @@ document.addEventListener('click',function(event){
       state.stops[index].lat = coords.lat;
       state.stops[index].lng = coords.lng;
       state.stops[index].missingCoords = false;
-      if (!state.stops[index].city) {
-        resolveCityFromCoords(state.stops[index].id, coords.lat, coords.lng);
-      }
       calculateRouteAndRender();
       showToast(`Coordenadas actualizadas: ${coords.lat}, ${coords.lng}`, 'success');
     }
@@ -1014,11 +964,14 @@ document.addEventListener('click',function(event){
 
     function addStop({ vallaNumber = '', city = '', name, lat, lng, workMinutes = 50, supportType = '', cronosUrl = '', photoUrl = '', thumbUrl = '' }) {
       const id = `stop-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+      const cleanNum = (vallaNumber || '').trim();
+      const cleanCity = (city || '').trim();
+      const autoTitle = [cleanNum ? `Valla ${cleanNum}` : '', cleanCity].filter(Boolean).join(' · ');
       state.stops.push({
         id,
-        vallaNumber: (vallaNumber || '').trim(),
-        city: (city || '').trim(),
-        name: name || `Valla #${state.stops.length + 1}`,
+        vallaNumber: cleanNum,
+        city: cleanCity,
+        name: name || autoTitle || `Valla #${state.stops.length + 1}`,
         lat: Number(lat),
         lng: Number(lng),
         missingCoords: false,
@@ -1028,9 +981,6 @@ document.addEventListener('click',function(event){
         photoUrl,
         thumbUrl
       });
-      if (!city) {
-        resolveCityFromCoords(id, Number(lat), Number(lng));
-      }
       calculateRouteAndRender();
     }
 
@@ -1296,7 +1246,7 @@ document.addEventListener('click',function(event){
                 <input
                   type="text"
                   value="${(stop.city || '').replace(/"/g, '&quot;')}"
-                  placeholder="Escribe población..."
+                  placeholder="Población..."
                   onchange="state.stops[${index}].city = this.value.trim(); persistActiveSession(); renderMap(); renderGoogleMapsLinks();"
                   class="w-full font-bold text-emerald-950 bg-transparent focus:outline-none border-b border-transparent focus:border-emerald-500"
                 />
@@ -1366,7 +1316,7 @@ document.addEventListener('click',function(event){
 
         const vallaTag = s.vallaNumber ? ` · Valla #${s.vallaNumber}` : '';
         const cityTag = s.city ? `<br/>📍 <b>${s.city}</b>` : '';
-        const popupInfo = `<strong>#${idx + 1}${vallaTag}</strong>${cityTag}<br/>${s.name}<br/>${s.lat}, ${s.lng}`;
+        const popupInfo = `<strong>#${idx + 1}${vallaTag}</strong>${cityTag}<br/>${s.lat}, ${s.lng}`;
         L.marker([s.lat, s.lng], { icon })
           .bindPopup(popupInfo)
           .addTo(markersLayer);
@@ -1388,7 +1338,7 @@ document.addEventListener('click',function(event){
       const parts = [];
       if (pt.vallaNumber) parts.push(`Valla #${pt.vallaNumber}`);
       if (pt.city) parts.push(`(${pt.city})`);
-      parts.push(pt.name);
+      if (parts.length === 0 && pt.name) parts.push(pt.name);
       return parts.join(' ');
     }
 
@@ -1659,7 +1609,6 @@ document.addEventListener('click',function(event){
             missingCoords: false,
             workMinutes: Math.max(0, parseInt(minsPart, 10) || 50)
           });
-          resolveCityFromCoords(id, coords.lat, coords.lng);
         }
       });
       return parsedStops;
@@ -1891,20 +1840,20 @@ document.addEventListener('click',function(event){
           showToast('Pega primero el texto de la ficha o un enlace de Google Maps.', 'info');
           return;
         }
-        const coords = parseCombinedCoords(raw);
+        const parsed = parseCronosOcrText(raw);
+        const coords = parsed.lat !== null && parsed.lng !== null ? { lat: parsed.lat, lng: parsed.lng } : parseCombinedCoords(raw);
         if (!coords) {
           showToast('No se encontraron coordenadas válidas en el texto pegado.', 'error');
           return;
         }
-        const numMatch = raw.match(/N[úu]mero\s*[:#]?\s*([A-Z0-9-]+)/i);
-        const vallaNumber = numMatch ? numMatch[1] : '';
         addStop({
-          vallaNumber,
-          city: '',
-          name: vallaNumber ? `Valla ${vallaNumber}` : `Valla Cronos #${state.stops.length + 1}`,
+          vallaNumber: parsed.vallaNumber,
+          city: parsed.city,
+          name: parsed.name,
           lat: coords.lat,
           lng: coords.lng,
-          workMinutes: 50
+          workMinutes: parsed.workMinutes,
+          supportType: parsed.supportType
         });
         document.getElementById('cronosPasteTextarea').value = '';
         document.getElementById('cronosConnectorModal').classList.add('hidden');
@@ -1943,7 +1892,7 @@ document.addEventListener('click',function(event){
         addStop({
           vallaNumber,
           city,
-          name: name || (vallaNumber ? `Valla ${vallaNumber}` : `Valla #${state.stops.length + 1}`),
+          name,
           lat: Number(lat.toFixed(6)),
           lng: Number(lng.toFixed(6)),
           workMinutes: mins,
@@ -1987,7 +1936,7 @@ document.addEventListener('click',function(event){
             id: 'ex-1',
             vallaNumber: '2620',
             city: 'Lleida',
-            name: '2520A (B) N240 L11 Junto CLH Lleida',
+            name: 'Valla 2620 · Lleida',
             lat: 41.61726,
             lng: 0.661946,
             missingCoords: false,
@@ -1998,7 +1947,7 @@ document.addEventListener('click',function(event){
             id: 'ex-2',
             vallaNumber: '208A',
             city: 'Igualada',
-            name: '208A (C) N-II Km 555.2 Dir Fundiciones de Ódena',
+            name: 'Valla 208A · Igualada',
             lat: 41.58412,
             lng: 1.63891,
             missingCoords: false,
