@@ -1870,8 +1870,11 @@ document.addEventListener('click',function(event){
       const items = [];
       let currentCity = '';
 
-      const codeRegex = /\b(\d{2,5}[A-Za-z]?)\s*\([A-Za-z0-9]\)/;
+      // Acepta 209A (C), 209A(C), 209A [C], 209A C, o número de soporte seguido de texto de dirección
+      const codeRegex = /\b(\d{2,5}[A-Za-z]?)\s*(?:[\(\[\{]\s*[A-Za-z0-9]\s*[\)\]\}]|\b[A-C]\b)/;
       const noiseLineRegex = /^(?:Creatividad|Soporte|Detalle|Orden|Fecha|Creatividad Anterior|Tipo|Estatus|Hay \d+ fijaci|Generar PDF|Seleccionar Todos|En total hay|CHRONOS|Producci|Patrimonio|DOYCA|Con anomal|Fijaci[oó]n\(es\)|Papel|Vinilo|Lona|30-11-|02-12-|\d{2}-\d{2}-20\d{2}|\d{5,7}$)/i;
+      // Corta cualquier texto que pertenezca a columnas posteriores (Orden, Fecha, Creatividad Anterior, Tipo, Estatus)
+      const trailingColumnsRegex = /\b(?:\d{5,7}\b|\d{2}-\d{2}-20\d{2}|RETIRAR POR FINAL|Fijaci[oó]n\(es\)|Con anomal[ií]a|Papel\b|Lona\b|Vinilo\b).*$/i;
 
       for (let i = 0; i < lines.length; i++) {
         const line = lines[i];
@@ -1885,6 +1888,7 @@ document.addEventListener('click',function(event){
         const codeMatch = line.match(codeRegex);
         if (codeMatch) {
           const vallaNumber = codeMatch[1].toUpperCase();
+          // Solo tomamos lo que está A LA IZQUIERDA del código de soporte (= columna Creatividad a poner)
           const beforeCode = cleanOcrCellValue(line.slice(0, codeMatch.index));
 
           let candidateParts = [];
@@ -1900,13 +1904,17 @@ document.addEventListener('click',function(event){
             }
           }
 
-          const newCreatividad = candidateParts.join(' ').replace(/\s+/g, ' ').trim();
+          const newCreatividad = candidateParts
+            .join(' ')
+            .replace(trailingColumnsRegex, '')
+            .replace(/\s+/g, ' ')
+            .trim();
           const isLona = /lona|brida/i.test(line + ' ' + (lines[i + 1] || ''));
 
           items.push({
             vallaNumber,
             city: currentCity,
-            newCreatividad: newCreatividad || 'Revisar creatividad',
+            newCreatividad: newCreatividad || '',
             supportType: isLona ? 'Lona' : 'Papel',
             workMinutes: isLona ? 50 : 25
           });
@@ -1914,6 +1922,52 @@ document.addEventListener('click',function(event){
       }
 
       return items;
+    }
+
+    // Búsqueda directa de cada valla cargada en la ruta dentro del texto OCR del listado general
+    function extractCreatividadForLoadedStopsFromText(rawText) {
+      const lines = (rawText || '')
+        .replace(/\r/g, '\n')
+        .split('\n')
+        .map((l) => l.trim())
+        .filter(Boolean);
+
+      const noiseLineRegex = /^(?:Creatividad|Soporte|Detalle|Orden|Fecha|Creatividad Anterior|Tipo|Estatus|Hay \d+ fijaci|Generar PDF|Seleccionar Todos|En total hay|CHRONOS|Producci|Patrimonio|DOYCA|Con anomal|Fijaci[oó]n\(es\)|Papel|Vinilo|Lona|30-11-|02-12-|\d{2}-\d{2}-20\d{2}|\d{5,7}$)/i;
+      const matchesMap = new Map();
+
+      state.stops.forEach((stop, stopIdx) => {
+        const digits = normalizeVallaNumberKey(stop.vallaNumber).replace(/[A-Z]+$/g, '');
+        if (!digits) return;
+        const stopCodeRegex = new RegExp(`\\b${digits}[A-Za-z]?\\b`, 'i');
+
+        for (let i = 0; i < lines.length; i++) {
+          const m = lines[i].match(stopCodeRegex);
+          if (!m) continue;
+
+          // Ignorar si es el número de Orden (6 dígitos) o fecha
+          const afterToken = lines[i].slice(m.index + m[0].length);
+          const beforeToken = cleanOcrCellValue(lines[i].slice(0, m.index));
+
+          let parts = [];
+          if (beforeToken && !noiseLineRegex.test(beforeToken) && beforeToken.length > 2) {
+            parts.push(beforeToken);
+          } else {
+            for (let back = 1; back <= 3 && i - back >= 0; back++) {
+              const prev = cleanOcrCellValue(lines[i - back]);
+              if (!prev || noiseLineRegex.test(prev) || /Fijaciones\s+de/i.test(prev)) break;
+              parts.unshift(prev);
+            }
+          }
+
+          const creatividadText = parts.join(' ').replace(/\s+/g, ' ').trim();
+          if (creatividadText && creatividadText.length > 2) {
+            matchesMap.set(stopIdx, creatividadText);
+            break;
+          }
+        }
+      });
+
+      return matchesMap;
     }
 
     function normalizeVallaNumberKey(numStr) {
@@ -1943,12 +1997,18 @@ document.addEventListener('click',function(event){
       const files = Array.from(fileList || []);
       if (!files.length) return;
 
+      if (state.stops.length === 0) {
+        showToast('Carga primero tus vallas (con el botón 1 o manualmente) para buscar sus coincidencias.', 'info');
+        document.getElementById('cronosListScreenshotsInput').value = '';
+        return;
+      }
+
       const progressBox = document.getElementById('cronosScanProgress');
       const debugBox = document.getElementById('ocrDebugBox');
       const debugText = document.getElementById('ocrDebugText');
       progressBox.classList.remove('hidden');
 
-      let updatedExisting = 0;
+      const updatedIndices = new Set();
 
       for (let i = 0; i < files.length; i++) {
         progressBox.textContent = `Leyendo listado de fijaciones ${i + 1} de ${files.length}...`;
@@ -1958,15 +2018,18 @@ document.addEventListener('click',function(event){
             reader.onload = (ev) => {
               const img = new Image();
               img.onload = () => {
-                const targetWidth = Math.max(2200, Math.round(img.width * 2.4));
-                const scale = targetWidth / img.width;
+                // Recortamos la mitad izquierda de la tabla (donde están Creatividad a poner y Soporte),
+                // dejando fuera Creatividad Anterior para que nunca se mezclen!
+                const leftHalfWidth = Math.round(img.width * 0.56);
+                const targetWidth = Math.max(1800, Math.round(leftHalfWidth * 2.6));
+                const scale = targetWidth / leftHalfWidth;
                 const canvas = document.createElement('canvas');
                 canvas.width = targetWidth;
                 canvas.height = Math.round(img.height * scale);
                 const ctx = canvas.getContext('2d');
                 ctx.imageSmoothingEnabled = true;
                 ctx.imageSmoothingQuality = 'high';
-                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 0, 0, leftHalfWidth, img.height, 0, 0, canvas.width, canvas.height);
                 resolve({
                   ocrEnhancedDataUrl: canvas.toDataURL('image/png')
                 });
@@ -1983,7 +2046,7 @@ document.addEventListener('click',function(event){
               logger: (m) => {
                 if (m.status === 'recognizing text') {
                   const pct = Math.round((m.progress || 0) * 100);
-                  progressBox.textContent = `Extrayendo vallas y creatividades ${i + 1}/${files.length} (${pct}%)...`;
+                  progressBox.textContent = `Buscando creatividades de tus vallas ${i + 1}/${files.length} (${pct}%)...`;
                 }
               }
             });
@@ -1993,18 +2056,23 @@ document.addEventListener('click',function(event){
               debugText.textContent = rawText || '(Sin texto detectado)';
             }
 
+            // 1. Coincidencia directa por cada valla que tienes cargada
+            const directMatches = extractCreatividadForLoadedStopsFromText(rawText);
+            directMatches.forEach((creatividadText, stopIdx) => {
+              state.stops[stopIdx].newCreatividad = creatividadText;
+              updatedIndices.add(stopIdx);
+            });
+
+            // 2. Respaldo por parser de filas estándar
             const parsedItems = parseFixationsListOcrText(rawText);
             parsedItems.forEach((item) => {
               const matchIdx = findMatchingStopIndexByVallaNumber(item.vallaNumber);
-              if (matchIdx >= 0) {
+              if (matchIdx >= 0 && item.newCreatividad) {
                 state.stops[matchIdx].newCreatividad = item.newCreatividad;
                 if (!state.stops[matchIdx].city && item.city) {
                   state.stops[matchIdx].city = item.city;
                 }
-                if (!state.stops[matchIdx].vallaNumber) {
-                  state.stops[matchIdx].vallaNumber = item.vallaNumber;
-                }
-                updatedExisting++;
+                updatedIndices.add(matchIdx);
               }
             });
           }
@@ -2016,15 +2084,15 @@ document.addEventListener('click',function(event){
       progressBox.classList.add('hidden');
       document.getElementById('cronosListScreenshotsInput').value = '';
 
-      if (updatedExisting > 0) {
+      if (updatedIndices.size > 0) {
         document.getElementById('cronosConnectorModal').classList.add('hidden');
         calculateRouteAndRender();
         showToast(
-          `¡Coincidencia encontrada! Se actualizó la creatividad en ${updatedExisting} valla(s) de tu ruta.`,
+          `¡Listo! Se rellenó la creatividad a poner en ${updatedIndices.size} valla(s) de tu ruta.`,
           'success'
         );
       } else {
-        showToast('Ninguna valla del listado coincidió con las numeraciones que tienes puestas en la ruta.', 'info');
+        showToast('No coincidió ninguna numeración de valla en esta captura (puedes anotarla manualmente en el recuadro verde).', 'info');
       }
     }
 
