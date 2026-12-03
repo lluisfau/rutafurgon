@@ -656,32 +656,73 @@ document.addEventListener('click',function(event){
         if (foundLng !== undefined) lng = foundLng;
       }
 
+      // Extraer el valor exacto que sigue a la etiqueta "Número" en la tabla de Cronos
       let vallaNumber = '';
-      const numLabelMatch = normalized.match(/N[úu]mero\s*[:#]?\s*([A-Z0-9-]{1,15})/i);
-      if (numLabelMatch) {
-        vallaNumber = numLabelMatch[1].trim();
-      } else {
-        const altNumMatch = normalized.match(/(?:N[°º]|Soporte)\s*[:#]?\s*([A-Z0-9-]{2,15})/i);
-        if (altNumMatch) vallaNumber = altNumMatch[1].trim();
+      for (let i = 0; i < lines.length; i++) {
+        const sameLineNum = lines[i].match(/^N[úu]mero\b[\s:|\-]*([A-Za-z0-9\/-]+)$/i);
+        if (sameLineNum && sameLineNum[1]) {
+          vallaNumber = sameLineNum[1].trim();
+          break;
+        }
+        if (/^N[úu]mero\b[\s:|\-]*$/i.test(lines[i]) && lines[i + 1]) {
+          const nextToken = lines[i + 1].match(/^([A-Za-z0-9\/-]{1,20})$/);
+          if (nextToken) {
+            vallaNumber = nextToken[1].trim();
+            break;
+          }
+        }
+      }
+      if (!vallaNumber) {
+        const inlineNum = normalized.match(/N[úu]mero[\s:|\-]+([A-Za-z0-9\/-]{1,20})/i);
+        if (inlineNum) vallaNumber = inlineNum[1].trim();
       }
 
+      // Extraer el valor exacto que sigue a la etiqueta "Población" en la tabla de Cronos
       let city = '';
-      const cityLabelMatch = normalized.match(/(?:Poblaci[óo]n|Municipio|Localidad|Ciudad)\s*[:#]?\s*([^\n\r]{2,40})/i);
-      if (cityLabelMatch) {
-        city = cityLabelMatch[1].replace(/[|•].*$/, '').trim();
+      const stopLabelsRegex = /^(?:Provincia|Direcci[óo]n|Latitud|Longitud|Soporte|Tipo|Estado|Medidas|Zona|C[óo]digo|Observaciones)\b/i;
+      for (let i = 0; i < lines.length; i++) {
+        const sameLineCity = lines[i].match(/^Poblaci[óo]n\b[\s:|\-]+(.+)$/i);
+        if (sameLineCity && sameLineCity[1]) {
+          const candidate = sameLineCity[1].replace(/[|•].*$/, '').trim();
+          if (candidate && !stopLabelsRegex.test(candidate)) {
+            city = candidate;
+            break;
+          }
+        }
+        if (/^Poblaci[óo]n\b[\s:|\-]*$/i.test(lines[i]) && lines[i + 1]) {
+          const nextLine = lines[i + 1].trim();
+          if (nextLine && !stopLabelsRegex.test(nextLine)) {
+            city = nextLine;
+            break;
+          }
+        }
+      }
+      if (!city) {
+        const inlineCity = normalized.match(/Poblaci[óo]n[\s:|\-]+([^\n\r]{2,45})/i);
+        if (inlineCity) {
+          const candidate = inlineCity[1].replace(/[|•].*$/, '').trim();
+          if (!stopLabelsRegex.test(candidate)) city = candidate;
+        }
       }
 
+      // Extraer Dirección / Ubicación si aparece en la tabla
       let ubicacion = '';
-      const ubicLine = lines.find((l) =>
-        /(?:N-?\d+|C-?\d+|A-?\d+|AP-?\d+|Km\.?|Junto|Dir\.|Av\.|Ctra|Pol[íi]gono|Lleida|Igualada|Manresa|Tarragona|Girona|Barcelona|Castellar|Sabadell|Terrassa|Granollers|Matar[óo]|Vic|Reus|Tortosa)/i.test(l)
-      );
-      if (ubicLine) ubicacion = ubicLine;
-
-      if (!city && ubicacion) {
-        const knownTownMatch = ubicacion.match(
-          /\b(Lleida|Igualada|Manresa|Tarragona|Girona|Barcelona|Castellar del Vall[èe]s|Sabadell|Terrassa|Granollers|Matar[óo]|Vic|Reus|Tortosa|Cervera|T[àa]rrega|Mollerussa|Balaguer|Vilafranca|Vilanova|Martorell|Rub[íi]|Sant Cugat|Badalona|Hospitalet)\b/i
+      for (let i = 0; i < lines.length; i++) {
+        const sameLineDir = lines[i].match(/^Direcci[óo]n\b[\s:|\-]+(.+)$/i);
+        if (sameLineDir && sameLineDir[1]) {
+          ubicacion = sameLineDir[1].trim();
+          break;
+        }
+        if (/^Direcci[óo]n\b[\s:|\-]*$/i.test(lines[i]) && lines[i + 1]) {
+          ubicacion = lines[i + 1].trim();
+          break;
+        }
+      }
+      if (!ubicacion) {
+        const ubicLine = lines.find((l) =>
+          /(?:N-?\d+|C-?\d+|A-?\d+|AP-?\d+|Km\.?|Junto|Dir\.|Av\.|Ctra|Pol[íi]gono)/i.test(l)
         );
-        if (knownTownMatch) city = knownTownMatch[1];
+        if (ubicLine) ubicacion = ubicLine;
       }
 
       const name = ubicacion || (vallaNumber ? `Valla ${vallaNumber}` : `Valla Cronos #${state.stops.length + 1}`);
