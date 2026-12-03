@@ -428,7 +428,7 @@ document.addEventListener('click',function(event){
                 3. Itinerario de Vallas y Tiempos
               </h2>
               <p class="text-xs text-slate-500 mt-0.5">
-                Cada valla muestra su <strong>Nº de Valla</strong>, <strong>Población</strong> (tomada de Población en Cronos), foto y horarios.
+                Cada valla muestra su <strong>Nº de Valla</strong>, <strong>Población</strong>, foto y horarios sin textos repetidos.
               </p>
             </div>
             <span id="routeStatusBadge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">
@@ -560,43 +560,25 @@ document.addEventListener('click',function(event){
       document.getElementById('photoViewerModal').classList.remove('hidden');
     }
 
-    function cropVallaPhotoFromScreenshot(img) {
-      try {
-        const canvas = document.createElement('canvas');
-        const maxW = 900;
-        const scale = Math.min(1, maxW / img.width);
-        canvas.width = Math.round(img.width * scale);
-        canvas.height = Math.round(img.height * scale);
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        return canvas.toDataURL('image/jpeg', 0.85);
-      } catch (e) {
-        return '';
-      }
-    }
-
-    /**
-     * Genera una versión ampliada (2.2x) en escala de grises nitida
-     * de toda la captura para que el OCR lea tanto la tabla superior
-     * como las coordenadas (Latitud/Longitud) aunque esten mas abajo.
-     */
     function buildEnhancedTableOcrCanvas(img) {
-      const targetWidth = Math.max(1800, Math.round(img.width * 2.2));
+      // En las fichas de Cronos en móvil, la tabla "Información del Soporte" ocupa la parte superior
+      const tableHeight = Math.min(img.height, Math.round(img.height * 0.42));
+      const targetWidth = Math.max(2200, Math.round(img.width * 3.0));
       const scale = targetWidth / img.width;
       const canvas = document.createElement('canvas');
       canvas.width = targetWidth;
-      canvas.height = Math.round(img.height * scale);
+      canvas.height = Math.round(tableHeight * scale);
       const ctx = canvas.getContext('2d');
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, img.width, tableHeight, 0, 0, canvas.width, canvas.height);
 
       try {
         const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
         const data = imageData.data;
         for (let i = 0; i < data.length; i += 4) {
           const gray = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
-          const contrasted = Math.min(255, Math.max(0, (gray - 128) * 1.35 + 132));
+          const contrasted = Math.min(255, Math.max(0, (gray - 135) * 1.45 + 140));
           data[i] = contrasted;
           data[i + 1] = contrasted;
           data[i + 2] = contrasted;
@@ -620,9 +602,8 @@ document.addEventListener('click',function(event){
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
             const fullDataUrl = canvas.toDataURL('image/jpeg', quality);
-            const croppedPhotoUrl = cropVallaPhotoFromScreenshot(img) || fullDataUrl;
             const ocrEnhancedDataUrl = buildEnhancedTableOcrCanvas(img);
-            resolve({ fullDataUrl, croppedPhotoUrl, ocrEnhancedDataUrl });
+            resolve({ fullDataUrl, thumbUrl: fullDataUrl, ocrEnhancedDataUrl });
           };
           img.onerror = reject;
           img.src = ev.target.result;
@@ -632,12 +613,18 @@ document.addEventListener('click',function(event){
       });
     }
 
+    function cleanOcrCellValue(str) {
+      return (str || '')
+        .replace(/^[\s|—–\-_.:;•·]+/, '')
+        .replace(/[\s|—–\-_.:;•·]+$/, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
     function parseCronosOcrText(rawText) {
       const normalized = (rawText || '')
         .replace(/\r/g, '\n')
-        .replace(/(\d)\s*[.,·•]\s*(\d)/g, '$1.$2')
-        .replace(/\b(4[0-3]|3[5-9])\s+(\d{4,7})\b/g, '$1.$2')
-        .replace(/\b(-?[0-4])\s+(\d{4,7})\b/g, '$1.$2')
+        .replace(/(\d)\s*[.,·]\s*(\d)/g, '$1.$2')
         .replace(/\b[Oo]\.(\d{3,})/g, '0.$1');
 
       const lines = normalized.split('\n').map((l) => l.trim()).filter(Boolean);
@@ -645,13 +632,14 @@ document.addEventListener('click',function(event){
       let lat = null;
       let lng = null;
 
-      const latLabelMatch = normalized.match(/Lat[il1]tud[^\d-]*(-?\d{1,2}\.\d{3,})/i);
-      const lngLabelMatch = normalized.match(/Long[il1]tud[^\d-]*(-?\d{1,3}\.\d{3,})/i);
+      // Buscar Latitud y Longitud (permitiendo separadores de celda | — - :)
+      const latLabelMatch = normalized.match(/Lat[il1]tud[\s|—–\-:]*(-?\d{1,2}\.\d{3,})/i);
+      const lngLabelMatch = normalized.match(/Long[il1]tud[\s|—–\-:]*(-?\d{1,3}\.\d{3,})/i);
       if (latLabelMatch) lat = parseFloat(latLabelMatch[1]);
       if (lngLabelMatch) lng = parseFloat(lngLabelMatch[1]);
 
       if (lat === null || isNaN(lat) || lng === null || isNaN(lng)) {
-        const allDecimals = (normalized.match(/-?\d{1,3}\.\d{3,}/g) || [])
+        const allDecimals = (normalized.match(/-?\d{1,3}\.\d{4,}/g) || [])
           .map((n) => parseFloat(n))
           .filter((n) => !isNaN(n));
         const foundLat = allDecimals.find((n) => n >= 35 && n <= 44.5);
@@ -660,71 +648,43 @@ document.addEventListener('click',function(event){
         if (foundLng !== undefined) lng = foundLng;
       }
 
-      const otherRowLabelsRegex = /^(?:Nombre|N[úu]mer[o0]|Provincia|Direcci.{0,3}n|Latitud|Longitud|Soporte|Tipo|Estado|Medidas|Zona|C.{0,2}digo|Observaciones|Cliente|Campa.{0,2}a|Poblaci.{0,3}n)\b/i;
+      const otherRowLabelsRegex = /^(?:Nombre|N[úu]mer[o0]|Provincia|Direcci.{0,3}n|Latitud|Longitud|Soporte|Tipo|Estado|Medidas|Zona|C.{0,2}digo|Observaciones|Cliente|Campa.{0,2}a|Poblaci.{0,3}n|Formato|Posici.{0,3}n|Limitaci.{0,3}n)\b/i;
 
-      // 1. Extraer EXCLUSIVAMENTE la fila "Número" (ignorando "Nombre")
+      // Extraer Número de Valla (ej. "Número | 1285 | Tipo | Valla")
       let vallaNumber = '';
-      const numLabelRegex = /^N[úu]mer[o0]\b[\s:|\-]*(.*)$/i;
-      for (let i = 0; i < lines.length; i++) {
-        const m = lines[i].match(numLabelRegex);
-        if (m) {
-          const rest = (m[1] || '').trim();
-          if (rest && !otherRowLabelsRegex.test(rest)) {
-            vallaNumber = rest.split(/\s+/)[0].trim();
-            break;
-          } else if (lines[i + 1] && !otherRowLabelsRegex.test(lines[i + 1])) {
-            vallaNumber = lines[i + 1].split(/\s+/)[0].trim();
+      const inlineNum = normalized.match(/\bN[úu]mer[o0][\s|—–\-:]+([A-Za-z0-9\/-]{1,16})/i);
+      if (inlineNum && !otherRowLabelsRegex.test(inlineNum[1])) {
+        vallaNumber = cleanOcrCellValue(inlineNum[1]);
+      } else {
+        for (let i = 0; i < lines.length; i++) {
+          if (/^N[úu]mer[o0]\b/i.test(lines[i]) && lines[i + 1] && !otherRowLabelsRegex.test(lines[i + 1])) {
+            vallaNumber = cleanOcrCellValue(lines[i + 1].split(/\s+/)[0]);
             break;
           }
         }
       }
-      if (!vallaNumber) {
-        const inlineNum = normalized.match(/\bN[úu]mer[o0][\s:|\-]+([A-Za-z0-9\/-]{1,20})/i);
-        if (inlineNum) vallaNumber = inlineNum[1].trim();
-      }
 
-      // 2. Extraer EXCLUSIVAMENTE la fila "Población" (cortando antes de Provincia/Dirección si van en la misma línea)
+      // Extraer Población (ej. "Dirección ... | Población | Juià")
       let city = '';
-      const poblacionLabelRegex = /^P[o0]blaci.{0,4}n\b[\s:|\-]*(.*)$/i;
-      const inlineTrailingColRegex = /\s+(?:Provincia|Direcci.{0,3}n|Latitud|Longitud|Soporte|Tipo|Estado|C.{0,2}digo)\b.*$/i;
-
-      for (let i = 0; i < lines.length; i++) {
-        const m = lines[i].match(poblacionLabelRegex);
-        if (m) {
-          const sameLineVal = (m[1] || '')
-            .replace(inlineTrailingColRegex, '')
-            .replace(/[|•].*$/, '')
-            .trim();
-          if (sameLineVal && !otherRowLabelsRegex.test(sameLineVal)) {
-            city = sameLineVal;
-            break;
-          } else if (lines[i + 1]) {
-            const nextLineVal = lines[i + 1]
-              .replace(inlineTrailingColRegex, '')
-              .replace(/[|•].*$/, '')
-              .trim();
-            if (nextLineVal && !otherRowLabelsRegex.test(nextLineVal)) {
-              city = nextLineVal;
+      const inlineTrailingColRegex = /\s*(?:[|—–]\s*)?(?:Provincia|Direcci.{0,3}n|Latitud|Longitud|Soporte|Tipo|Estado|C.{0,2}digo|Formato|Posici.{0,3}n)\b.*$/i;
+      const inlineCity = normalized.match(/\bP[o0]blaci.{0,4}n[\s|—–\-:]+([^\n\r]{2,45})/i);
+      if (inlineCity) {
+        const candidate = cleanOcrCellValue(inlineCity[1].replace(inlineTrailingColRegex, ''));
+        if (candidate && !otherRowLabelsRegex.test(candidate)) {
+          city = candidate;
+        }
+      }
+      if (!city) {
+        for (let i = 0; i < lines.length; i++) {
+          if (/^P[o0]blaci.{0,4}n\b/i.test(lines[i]) && lines[i + 1]) {
+            const nextVal = cleanOcrCellValue(lines[i + 1].replace(inlineTrailingColRegex, ''));
+            if (nextVal && !otherRowLabelsRegex.test(nextVal)) {
+              city = nextVal;
               break;
             }
           }
         }
       }
-      if (!city) {
-        const inlineCity = normalized.match(/\bP[o0]blaci.{0,4}n[\s:|\-]+([^\n\r]{2,45})/i);
-        if (inlineCity) {
-          const candidate = inlineCity[1]
-            .replace(inlineTrailingColRegex, '')
-            .replace(/[|•].*$/, '')
-            .trim();
-          if (candidate && !otherRowLabelsRegex.test(candidate)) city = candidate;
-        }
-      }
-
-      const titleParts = [];
-      if (vallaNumber) titleParts.push(`Valla ${vallaNumber}`);
-      if (city) titleParts.push(city);
-      const name = titleParts.length > 0 ? titleParts.join(' · ') : `Valla Cronos #${state.stops.length + 1}`;
 
       const isLona = /lona|brida/i.test(normalized);
       const supportType = isLona ? 'Lona' : 'Papel';
@@ -732,7 +692,7 @@ document.addEventListener('click',function(event){
       return {
         vallaNumber,
         city,
-        name,
+        name: '',
         lat: lat !== null && !isNaN(lat) ? Number(lat.toFixed(6)) : null,
         lng: lng !== null && !isNaN(lng) ? Number(lng.toFixed(6)) : null,
         supportType,
@@ -756,11 +716,11 @@ document.addEventListener('click',function(event){
       for (let i = 0; i < files.length; i++) {
         progressBox.textContent = `Procesando captura ${i + 1} de ${files.length} en HD...`;
         try {
-          const { fullDataUrl, croppedPhotoUrl, ocrEnhancedDataUrl } = await fileToProcessedImages(files[i]);
+          const { fullDataUrl, thumbUrl, ocrEnhancedDataUrl } = await fileToProcessedImages(files[i]);
           let extracted = {
             vallaNumber: '',
             city: '',
-            name: `Valla Cronos #${state.stops.length + 1}`,
+            name: '',
             lat: null,
             lng: null,
             supportType: 'Lona',
@@ -773,7 +733,7 @@ document.addEventListener('click',function(event){
               logger: (m) => {
                 if (m.status === 'recognizing text') {
                   const pct = Math.round((m.progress || 0) * 100);
-                  progressBox.textContent = `Leyendo texto HD de captura ${i + 1}/${files.length} (${pct}%)...`;
+                  progressBox.textContent = `Leyendo tabla HD de captura ${i + 1}/${files.length} (${pct}%)...`;
                 }
               }
             });
@@ -795,14 +755,14 @@ document.addEventListener('click',function(event){
             id: stopId,
             vallaNumber: extracted.vallaNumber,
             city: extracted.city,
-            name: extracted.name,
+            name: '',
             lat: hasCoords ? extracted.lat : 0,
             lng: hasCoords ? extracted.lng : 0,
             missingCoords: !hasCoords,
             workMinutes: extracted.workMinutes,
             supportType: extracted.supportType,
             photoUrl: fullDataUrl,
-            thumbUrl: croppedPhotoUrl
+            thumbUrl
           });
 
           if (hasCoords) {
@@ -1005,16 +965,16 @@ document.addEventListener('click',function(event){
       return R * c;
     }
 
-    function addStop({ vallaNumber = '', city = '', name, lat, lng, workMinutes = 50, supportType = '', cronosUrl = '', photoUrl = '', thumbUrl = '' }) {
+    function addStop({ vallaNumber = '', city = '', name = '', lat, lng, workMinutes = 50, supportType = '', cronosUrl = '', photoUrl = '', thumbUrl = '' }) {
       const id = `stop-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
       const cleanNum = (vallaNumber || '').trim();
       const cleanCity = (city || '').trim();
-      const autoTitle = [cleanNum ? `Valla ${cleanNum}` : '', cleanCity].filter(Boolean).join(' · ');
+      const cleanNote = (name || '').trim();
       state.stops.push({
         id,
         vallaNumber: cleanNum,
         city: cleanCity,
-        name: name || autoTitle || `Valla #${state.stops.length + 1}`,
+        name: cleanNote,
         lat: Number(lat),
         lng: Number(lng),
         missingCoords: false,
@@ -1208,14 +1168,18 @@ document.addEventListener('click',function(event){
           ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-200 text-slate-800">${stop.supportType}</span>`
           : '';
 
+        // Solo mostramos una nota extra si es distinta de la combinación automática "Valla X · Población"
+        const autoDupTitle = [stop.vallaNumber ? `Valla ${stop.vallaNumber}` : '', stop.city].filter(Boolean).join(' · ');
+        const cleanExtraNote = stop.name && stop.name.trim() !== autoDupTitle ? stop.name.trim() : '';
+
         const cronosPhotoBtn = stop.photoUrl
           ? `<button type="button" onclick="openPhotoViewer(${index})" class="px-2.5 py-1 text-xs font-bold bg-amber-500 hover:bg-amber-600 text-slate-950 rounded-lg transition">🖼️ Captura</button>`
           : '';
 
         const inlinePhotoPreviewHtml = (stop.thumbUrl || stop.photoUrl)
           ? `
-            <div onclick="openPhotoViewer(${index})" class="cursor-pointer group relative overflow-hidden rounded-xl border border-slate-300 bg-slate-900">
-              <img src="${stop.photoUrl || stop.thumbUrl}" alt="Foto valla" class="w-full max-h-64 object-contain mx-auto group-hover:opacity-90 transition" />
+            <div onclick="openPhotoViewer(${index})" class="cursor-pointer group relative overflow-hidden rounded-xl border border-slate-300 bg-slate-100">
+              <img src="${stop.photoUrl || stop.thumbUrl}" alt="Foto valla" class="w-full max-h-56 object-contain mx-auto group-hover:opacity-95 transition" />
               <span class="absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-slate-950/80 text-white text-[11px] font-bold">
                 🔍 Tocar para ampliar
               </span>
@@ -1239,7 +1203,7 @@ document.addEventListener('click',function(event){
         html += `
           <div class="p-3.5 rounded-xl bg-slate-50 border ${hasValidCoords ? 'border-slate-200' : 'border-amber-400'} hover:border-blue-300 transition space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-1.5 flex-1 min-w-[200px]">
+              <div class="flex flex-wrap items-center gap-1.5 flex-1 min-w-[160px]">
                 <label class="inline-flex items-center gap-1 bg-white border border-slate-300 rounded-lg px-2 py-1 shadow-2xs" title="Cambia el número para mover esta parada de puesto">
                   <span class="text-xs font-extrabold text-slate-500">#</span>
                   <input
@@ -1254,12 +1218,16 @@ document.addEventListener('click',function(event){
                 </label>
                 ${roleBadge}
                 ${typeBadge}
-                <input
-                  type="text"
-                  value="${stop.name.replace(/"/g, '&quot;')}"
-                  onchange="state.stops[${index}].name = this.value; persistActiveSession(); renderGoogleMapsLinks();"
-                  class="font-bold text-sm text-slate-900 bg-transparent border-b border-transparent hover:border-slate-300 focus:border-blue-500 focus:outline-none px-1 flex-1 min-w-[140px]"
-                />
+                ${
+                  cleanExtraNote
+                    ? `<input
+                        type="text"
+                        value="${cleanExtraNote.replace(/"/g, '&quot;')}"
+                        onchange="state.stops[${index}].name = this.value; persistActiveSession(); renderGoogleMapsLinks();"
+                        class="font-semibold text-xs text-slate-700 bg-transparent border-b border-transparent hover:border-slate-300 focus:border-blue-500 focus:outline-none px-1 flex-1 min-w-[100px]"
+                      />`
+                    : ''
+                }
               </div>
 
               <div class="flex flex-wrap items-center gap-1">
@@ -1271,9 +1239,9 @@ document.addEventListener('click',function(event){
               </div>
             </div>
 
-            <!-- Fila destacada con Nº de Valla y Población -->
+            <!-- Fila limpia y única con Nº de Valla y Población -->
             <div class="flex flex-wrap items-center gap-2 text-xs">
-              <div class="inline-flex items-center gap-1.5 bg-indigo-50 border border-indigo-200 rounded-lg px-2.5 py-1">
+              <div class="inline-flex items-center gap-1.5 bg-indigo-50 border border-indigo-200 rounded-lg px-2.5 py-1.5">
                 <span class="text-[11px] font-extrabold text-indigo-700">Nº Valla:</span>
                 <input
                   type="text"
@@ -1284,7 +1252,7 @@ document.addEventListener('click',function(event){
                 />
               </div>
 
-              <div class="inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1 flex-1 min-w-[160px]">
+              <div class="inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1.5 flex-1 min-w-[160px]">
                 <span class="text-[11px] font-extrabold text-emerald-700">📍 Población:</span>
                 <input
                   type="text"
@@ -1324,9 +1292,10 @@ document.addEventListener('click',function(event){
         const retMin = retLeg.baseDurationMin * trafficFactor;
         elapsedMin += retMin;
         const backTime = addMinutesToTimeStr(state.startTime, elapsedMin);
+        const originLabel = formatStopShortLabel(state.stops[0]) || 'Origen';
         html += `
           <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs flex flex-wrap items-center justify-between gap-2">
-            <span class="font-bold text-amber-900">↩ Regreso al origen (${state.stops[0].name})</span>
+            <span class="font-bold text-amber-900">↩ Regreso al origen (${originLabel})</span>
             <span class="font-semibold text-amber-800">${retLeg.distanceKm.toFixed(1)} km · ${formatMinutes(retMin)} · Llegada final: <strong>${backTime}</strong></span>
           </div>
         `;
@@ -1378,6 +1347,7 @@ document.addEventListener('click',function(event){
     }
 
     function formatStopShortLabel(pt) {
+      if (!pt) return '';
       const parts = [];
       if (pt.vallaNumber) parts.push(`Valla #${pt.vallaNumber}`);
       if (pt.city) parts.push(`(${pt.city})`);
@@ -1390,7 +1360,7 @@ document.addEventListener('click',function(event){
       const legBadge = document.getElementById('activeLegBadge');
       const waypoints = [...getRoutableStops()];
       if (state.roundTrip && waypoints.length >= 2) {
-        waypoints.push({ ...waypoints[0], name: `${waypoints[0].name} (Regreso)` });
+        waypoints.push({ ...waypoints[0], name: `${formatStopShortLabel(waypoints[0])} (Regreso)` });
       }
 
       if (waypoints.length < 2) {
@@ -1492,7 +1462,7 @@ document.addEventListener('click',function(event){
         if (state.gps.active && state.gps.autoOpenMaps) {
           const waypoints = [...routable];
           if (state.roundTrip && routable.length >= 2) {
-            waypoints.push({ ...routable[0], name: `${routable[0].name} (Regreso)` });
+            waypoints.push({ ...routable[0], name: `${formatStopShortLabel(routable[0])} (Regreso)` });
           }
           const fromPt = waypoints[state.currentLegIndex];
           const toPt = waypoints[state.currentLegIndex + 1];
@@ -1527,7 +1497,7 @@ document.addEventListener('click',function(event){
       const routable = getRoutableStops();
       const waypoints = [...routable];
       if (state.roundTrip && routable.length >= 2) {
-        waypoints.push({ ...routable[0], name: `${routable[0].name} (Regreso)` });
+        waypoints.push({ ...routable[0], name: `${formatStopShortLabel(routable[0])} (Regreso)` });
       }
       const targetPt = waypoints[state.currentLegIndex + 1];
       const distText =
@@ -1555,7 +1525,7 @@ document.addEventListener('click',function(event){
       const routable = getRoutableStops();
       const waypoints = [...routable];
       if (state.roundTrip && routable.length >= 2) {
-        waypoints.push({ ...routable[0], name: `${routable[0].name} (Regreso)` });
+        waypoints.push({ ...routable[0], name: `${formatStopShortLabel(routable[0])} (Regreso)` });
       }
       if (waypoints.length < 2) {
         updateGpsUiTelemetry();
@@ -1892,7 +1862,7 @@ document.addEventListener('click',function(event){
         addStop({
           vallaNumber: parsed.vallaNumber,
           city: parsed.city,
-          name: parsed.name,
+          name: '',
           lat: coords.lat,
           lng: coords.lng,
           workMinutes: parsed.workMinutes,
@@ -1979,7 +1949,7 @@ document.addEventListener('click',function(event){
             id: 'ex-1',
             vallaNumber: '209',
             city: 'Julià',
-            name: 'Valla 209 · Julià',
+            name: '',
             lat: 41.61726,
             lng: 0.661946,
             missingCoords: false,
@@ -1990,7 +1960,7 @@ document.addEventListener('click',function(event){
             id: 'ex-2',
             vallaNumber: '208A',
             city: 'Igualada',
-            name: 'Valla 208A · Igualada',
+            name: '',
             lat: 41.58412,
             lng: 1.63891,
             missingCoords: false,
@@ -2021,7 +1991,7 @@ document.addEventListener('click',function(event){
           return;
         }
         const input = document.getElementById('saveRouteNameInput');
-        const firstLabel = state.stops[0].city || state.stops[0].name;
+        const firstLabel = state.stops[0].city || formatStopShortLabel(state.stops[0]) || 'Ruta';
         input.value = `Ruta ${state.savedRoutes.length + 1} (${firstLabel})`;
         document.getElementById('saveRouteModal').classList.remove('hidden');
         setTimeout(() => {
