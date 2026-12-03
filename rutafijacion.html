@@ -584,6 +584,9 @@ document.addEventListener('click',function(event){
       const matchHash = cleaned.match(/#\s*(\d{2,6})\b/);
       if (matchHash && matchHash[1] !== '1') return normalizeOcrDigits(matchHash[1]);
 
+      const matchFichaNum = cleaned.match(/ficha\s*n[úu]m\.?\s*[:#-]?\s*(\d{2,6})\b/i);
+      if (matchFichaNum && matchFichaNum[1] !== '1') return normalizeOcrDigits(matchFichaNum[1]);
+
       const candidateNums = [];
       for (const line of lines) {
         if (/leyendo\s+captura|\d+\s+de\s+\d+|\.jpg|\.png|\.jpeg|fijaci[oó]n|llegada|salida|mapa|sat[eé]lite|5441|11079/i.test(line)) continue;
@@ -604,8 +607,12 @@ document.addEventListener('click',function(event){
 
     function cleanCityValue(rawVal) {
       let val = String(rawVal || '').replace(/\s+/g, ' ').trim();
+      val = val.replace(/^[\s|·\-–—:]+|[\s|·\-–—:]+$/g, '').trim();
       val = val.replace(/\s*[-–—·|]*\s*\bvo\b\s*$/i, '').replace(/^\bvo\b\s*[-–—·|]*\s*/i, '').trim();
       if (!val || isNoiseOrUiText(val)) return '';
+      if (/\b(?:sda\.?|salida|calle|c\/|carretera|ctra\.?|autopista|autov[ií]a|paseo|pg\.?|avda\.?|avenida|km\.?|margen|sentido|dir\.?|n-ii|n-240|ap-7|c-65|c-66)\b/i.test(val)) {
+        return '';
+      }
       const words = val.split(/\s+/);
       if (words.length > 1 && /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñàèòíóúçÇ]{1,2}$/.test(words[words.length - 1])) {
         words.pop();
@@ -613,16 +620,17 @@ document.addEventListener('click',function(event){
       }
       if (/^juiz$/i.test(val)) {
         val = 'Juià';
+      } else if (/^(?:sa[li1t]{1,3}|sal[t1il]?|s[a4]lt|[5s][a4][li1t][t1il]?)$/i.test(val) || /^sal\s+provincia$/i.test(val)) {
+        val = 'Salt';
       }
       if (!val || isNoiseOrUiText(val)) return '';
       return val;
     }
 
-    function isNoiseOrUiText(val) {
-      const t = String(val || '').trim();
+    function isNoiseOrUiText(raw) {
+      const t = String(raw || '').trim();
       if (!t) return true;
-      if (/^[-–—·|]*\s*vo\s*$/i.test(t)) return true;
-      if (/leyendo\s+captura|elegir\s+captura|ficha\s+individual|creatividad\s+a\s+poner|tocar\s+para\s+ampliar|latitud|longitud|poblaci[oó]n|localidad|municipio|chronos|ruta\s+fijaci[oó]n|pars\s+fotos|fotos\s+de\s+[a-z]?|\.jpg|\.png|\.jpeg|mapa|sat[eé]lite/i.test(t)) {
+      if (/^(?:nombre|direcci[oó]n|poblaci[oó]n|pobla[cç][ií][oó]n|provincia|latitud|longitud|formato|posici[oó]n|tipo|limitaci[oó]n|de\s+campa[ñn]a|id\s+soportes|n[úu]mero|numero|mapa|sat[eé]lite|google|imagen|caracter[ií]sticas|soporte|visibilidad|orientaci[oó]n|ejes\s+de\s+visibilidad|velocidad|proximidad|tr[aá]fico|iluminaci[oó]n|ficha\s*n[úu]m\.?|alpha|media\s+group)$/i.test(t)) {
         return true;
       }
       if (/^valla\s*\d*$/i.test(t)) return true;
@@ -795,15 +803,28 @@ document.addEventListener('click',function(event){
 
     function parseCronosOcrText(rawText) {
       const text = String(rawText || '');
-      const normalizedText = text.replace(/(\d),(\d{3,})/g, '$1.$2');
+      const normalizedText = text
+        .replace(/(\d),(\d{3,})/g, '$1.$2')
+        .replace(/\b(4[12])\s*[.,]\s*(\d{4,10})\b/g, '$1.$2')
+        .replace(/\b([0-4])\s*[.,]\s*(\d{4,10})\b/g, '$1.$2');
       let lat = null;
       let lng = null;
 
-      const latMatch = normalizedText.match(/lat(?:itud)?[^-\d]{0,12}(-?\d{1,2}\.\d{3,10})/i);
-      const lngMatch = normalizedText.match(/lon(?:gitud)?[^-\d]{0,12}(-?\d{1,3}\.\d{3,10})/i);
+      const latMatch = normalizedText.match(/lat(?:itud)?[^-\d]{0,18}(-?\d{1,2}\.\d{3,10})/i);
+      const lngMatch = normalizedText.match(/lon(?:gitud)?[^-\d]{0,18}(-?\d{1,3}\.\d{3,10})/i);
       if (latMatch && lngMatch) {
         lat = parseFloat(latMatch[1]);
         lng = parseFloat(lngMatch[1]);
+      }
+
+      if (lat === null || lng === null || isNaN(lat) || isNaN(lng)) {
+        const allDecimals = Array.from(normalizedText.matchAll(/(-?\d{1,2}\.\d{4,10})/g)).map((m) => parseFloat(m[1]));
+        const latCand = allDecimals.find((n) => n >= 35 && n <= 44);
+        const lngCand = allDecimals.find((n) => n >= -10 && n <= 5);
+        if (typeof latCand === 'number' && !isNaN(latCand) && typeof lngCand === 'number' && !isNaN(lngCand)) {
+          lat = latCand;
+          lng = lngCand;
+        }
       }
 
       if (lat === null || lng === null || isNaN(lat) || isNaN(lng)) {
@@ -821,21 +842,30 @@ document.addEventListener('click',function(event){
       for (let i = 0; i < lines.length; i++) {
         const line = lines[i];
         const nextLine = lines[i + 1] || '';
-        const cityMatch = line.match(/(?:poblaci[oó]n|localidad|municipio|ciudad|lugar)\s*[:\-]?\s*([A-Za-zÁÉÍÓÚÜÑáéíóúüñàèòíóúçÇ' -]{2,35})/i);
+        const cityMatch = line.match(/(?:poblaci[oó]n|localidad|municipio|ciudad|lugar)\s*[:\-|]?\s*([A-Za-zÁÉÍÓÚÜÑáéíóúüñàèòíóúçÇ' -]{2,25})/i);
         if (cityMatch && !isNoiseOrUiText(cityMatch[1])) {
-          city = cleanCityValue(cityMatch[1]);
-          break;
+          const candidateCity = cleanCityValue(cityMatch[1].replace(/\s+provincia\b.*$/i, '').trim());
+          if (candidateCity && !/^provincia$/i.test(candidateCity)) {
+            city = candidateCity;
+            break;
+          }
         }
         if (/^(?:poblaci[oó]n|localidad|municipio)$/i.test(line) && nextLine && !isNoiseOrUiText(nextLine)) {
-          city = cleanCityValue(nextLine);
-          break;
+          const candidateCity = cleanCityValue(nextLine.replace(/\s+provincia\b.*$/i, '').trim());
+          if (candidateCity && !/^provincia$/i.test(candidateCity)) {
+            city = candidateCity;
+            break;
+          }
         }
       }
 
       if (!city) {
-        const gasolMatch = normalizedText.match(/gasolinera\s+(?:de\s+)?([A-Za-zÁÉÍÓÚÜÑáéíóúüñàèòíóúçÇ' -]{3,25})/i);
-        if (gasolMatch) {
-          city = cleanCityValue(gasolMatch[1]);
+        for (const line of lines) {
+          const tokens = line.split(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñàèòíóúçÇ]+/).filter(Boolean);
+          if (tokens.some((tok) => /^(?:sa[li1t]{1,3}|sal[t1il]?|s[a4]lt)$/i.test(tok))) {
+            city = 'Salt';
+            break;
+          }
         }
       }
 
@@ -893,35 +923,88 @@ document.addEventListener('click',function(event){
           img.onload = () => {
             try {
               const ocrCanvas = document.createElement('canvas');
-              const maxOcrW = 2000;
-              const scale = img.width > maxOcrW ? maxOcrW / img.width : Math.max(1.25, 1400 / Math.max(1, img.width));
+              const maxOcrW = 2400;
+              const scale = img.width > maxOcrW ? maxOcrW / img.width : Math.max(1.6, 1700 / Math.max(1, img.width));
               ocrCanvas.width = Math.max(1, Math.round(img.width * scale));
               ocrCanvas.height = Math.max(1, Math.round(img.height * scale));
               const octx = ocrCanvas.getContext('2d');
               octx.imageSmoothingEnabled = true;
               octx.imageSmoothingQuality = 'high';
-              octx.filter = 'contrast(1.25) brightness(1.05)';
+              octx.filter = 'contrast(1.4) brightness(1.06)';
               octx.drawImage(img, 0, 0, ocrCanvas.width, ocrCanvas.height);
               octx.filter = 'none';
               try {
                 sharpenCanvasData(octx, ocrCanvas.width, ocrCanvas.height);
               } catch (e) {}
 
-              const thumbCanvas = document.createElement('canvas');
+              // Recorte ampliado y nítido de la franja superior / tabla Soporte donde aparece Población
+              const cropCanvas = document.createElement('canvas');
+              const hasTopBottomBars = img.height > img.width * 1.45;
+              const cropX = hasTopBottomBars ? Math.round(img.width * 0.10) : Math.round(img.width * 0.02);
+              const cropY = hasTopBottomBars ? Math.round(img.height * 0.37) : Math.round(img.height * 0.25);
+              const cropW = hasTopBottomBars ? Math.max(1, Math.round(img.width * 0.30)) : Math.max(1, Math.round(img.width * 0.75));
+              const cropH = hasTopBottomBars ? Math.max(1, Math.round(img.height * 0.06)) : Math.max(1, Math.round(img.height * 0.30));
+              const cScale = Math.min(3.5, 2400 / Math.max(1, cropW));
+              cropCanvas.width = Math.max(1, Math.round(cropW * cScale));
+              cropCanvas.height = Math.max(1, Math.round(cropH * cScale));
+              const cctx = cropCanvas.getContext('2d');
+              cctx.imageSmoothingEnabled = true;
+              cctx.imageSmoothingQuality = 'high';
+              cctx.filter = 'contrast(1.55) brightness(1.08)';
+              cctx.drawImage(img, cropX, cropY, cropW, cropH, 0, 0, cropCanvas.width, cropCanvas.height);
+              cctx.filter = 'none';
+              try {
+                sharpenCanvasData(cctx, cropCanvas.width, cropCanvas.height);
+              } catch (e) {}
+
+              // Recorte ultra-nítido y binarizado de la celda exacta de Población en fichas ALPHA con bandas negras
+              const cityCellCanvas = document.createElement('canvas');
+              const cellX = hasTopBottomBars ? Math.round(img.width * 0.115) : Math.round(img.width * 0.10);
+              const cellY = hasTopBottomBars ? Math.round(img.height * 0.384) : Math.round(img.height * 0.14);
+              const cellW = hasTopBottomBars ? Math.max(1, Math.round(img.width * 0.18)) : Math.max(1, Math.round(img.width * 0.22));
+              const cellH = hasTopBottomBars ? Math.max(1, Math.round(img.height * 0.018)) : Math.max(1, Math.round(img.height * 0.035));
+              const cellScale = 6;
+              cityCellCanvas.width = Math.max(1, Math.round(cellW * cellScale));
+              cityCellCanvas.height = Math.max(1, Math.round(cellH * cellScale));
+              const cityCtx = cityCellCanvas.getContext('2d');
+              cityCtx.imageSmoothingEnabled = true;
+              cityCtx.imageSmoothingQuality = 'high';
+              cityCtx.drawImage(img, cellX, cellY, cellW, cellH, 0, 0, cityCellCanvas.width, cityCellCanvas.height);
+              try {
+                const cImgData = cityCtx.getImageData(0, 0, cityCellCanvas.width, cityCellCanvas.height);
+                const px = cImgData.data;
+                for (let p = 0; p < px.length; p += 4) {
+                  const lum = 0.299 * px[p] + 0.587 * px[p + 1] + 0.114 * px[p + 2];
+                  const bin = lum < 175 ? 0 : 255;
+                  px[p] = bin;
+                  px[p + 1] = bin;
+                  px[p + 2] = bin;
+                }
+                cityCtx.putImageData(cImgData, 0, 0);
+              } catch (e) {}
+
+              // Recorte sin bandas negras superiores/inferiores para la vista de la ficha
+              const cleanCardCanvas = document.createElement('canvas');
+              const srcX = 0;
+              const srcY = hasTopBottomBars ? Math.round(img.height * 0.32) : 0;
+              const srcW = img.width;
+              const srcH = hasTopBottomBars ? Math.round(img.height * 0.36) : img.height;
               const maxThumbW = 1440;
-              const tScale = img.width > maxThumbW ? maxThumbW / img.width : 1;
-              thumbCanvas.width = Math.max(1, Math.round(img.width * tScale));
-              thumbCanvas.height = Math.max(1, Math.round(img.height * tScale));
-              const tctx = thumbCanvas.getContext('2d');
+              const tScale = srcW > maxThumbW ? maxThumbW / srcW : 1;
+              cleanCardCanvas.width = Math.max(1, Math.round(srcW * tScale));
+              cleanCardCanvas.height = Math.max(1, Math.round(srcH * tScale));
+              const tctx = cleanCardCanvas.getContext('2d');
               tctx.imageSmoothingEnabled = true;
               tctx.imageSmoothingQuality = 'high';
-              tctx.filter = 'contrast(1.12)';
-              tctx.drawImage(img, 0, 0, thumbCanvas.width, thumbCanvas.height);
+              tctx.filter = 'contrast(1.18) saturate(1.05)';
+              tctx.drawImage(img, srcX, srcY, srcW, srcH, 0, 0, cleanCardCanvas.width, cleanCardCanvas.height);
               tctx.filter = 'none';
 
               resolve({
                 ocrDataUrl: ocrCanvas.toDataURL('image/png'),
-                thumbDataUrl: thumbCanvas.toDataURL('image/jpeg', 0.94)
+                cropDataUrl: cropCanvas.toDataURL('image/png'),
+                cityCellDataUrl: cityCellCanvas.toDataURL('image/png'),
+                thumbDataUrl: cleanCardCanvas.toDataURL('image/jpeg', 0.95)
               });
             } catch (err) {
               reject(err);
@@ -978,15 +1061,43 @@ document.addEventListener('click',function(event){
           if (progressLabel) {
             progressLabel.textContent = `Leyendo captura ${i + 1} de ${files.length} (0%)...`;
           }
+
           try {
-            const { ocrDataUrl, thumbDataUrl } = await fileToProcessedImages(f);
-            const ret = await worker.recognize(ocrDataUrl);
-            if (progressBar) progressBar.style.width = '100%';
-            if (progressLabel) {
-              progressLabel.textContent = `Leyendo captura ${i + 1} de ${files.length} (100%)...`;
+            const { ocrDataUrl, cropDataUrl, cityCellDataUrl, thumbDataUrl } = await fileToProcessedImages(f);
+            let fullText = '';
+            try {
+              const ret = await worker.recognize(ocrDataUrl);
+              fullText = (ret && ret.data && ret.data.text) ? ret.data.text : '';
+            } catch (ocrErr) {}
+
+            let parsed = parseCronosOcrText(fullText);
+
+            if (cityCellDataUrl) {
+              try {
+                const cellRet = await worker.recognize(cityCellDataUrl);
+                const cellText = ((cellRet && cellRet.data && cellRet.data.text) ? cellRet.data.text : '').trim();
+                const cellCleaned = cleanCityValue(cellText) || (/\bsa[lt1i]{1,3}\b/i.test(cellText) ? 'Salt' : '');
+                if (cellCleaned) {
+                  parsed.city = cellCleaned;
+                }
+              } catch (cellErr) {}
             }
-            const ocrText = (ret && ret.data && ret.data.text) ? ret.data.text : '';
-            const parsed = parseCronosOcrText(ocrText);
+
+            if (!parsed.city && cropDataUrl) {
+              try {
+                const cropRet = await worker.recognize(cropDataUrl);
+                const cropText = (cropRet && cropRet.data && cropRet.data.text) ? cropRet.data.text : '';
+                const cropParsed = parseCronosOcrText(cropText);
+                parsed = {
+                  lat: parsed.lat !== null ? parsed.lat : cropParsed.lat,
+                  lng: parsed.lng !== null ? parsed.lng : cropParsed.lng,
+                  vallaNumber: parsed.vallaNumber || cropParsed.vallaNumber,
+                  city: parsed.city || cropParsed.city,
+                  supportType: parsed.supportType || cropParsed.supportType,
+                  workMinutes: parsed.workMinutes || cropParsed.workMinutes
+                };
+              } catch (cropErr) {}
+            }
 
             const hasCoords = parsed.lat !== null && parsed.lng !== null;
             addStop({
@@ -1130,6 +1241,23 @@ document.addEventListener('click',function(event){
       const total = Math.max(0, (parseInt(hours, 10) || 0) * 60 + (parseInt(mins, 10) || 0));
       state.stops[index].workMinutes = total;
       renderAll();
+    }
+
+    // Alterna el material de la valla entre Lona y Papel con un toque en la etiqueta
+    function toggleStopSupportType(index) {
+      if (!state.stops[index]) return;
+      const current = String(state.stops[index].supportType || '').trim().toLowerCase();
+      const isCurrentlyLona = current.includes('lona');
+      const nextType = isCurrentlyLona ? 'Papel' : 'Lona';
+      const prevDefaultMins = isCurrentlyLona ? 50 : 25;
+      const nextDefaultMins = isCurrentlyLona ? 25 : 50;
+
+      state.stops[index].supportType = nextType;
+      if ((Number(state.stops[index].workMinutes) || 0) === prevDefaultMins) {
+        state.stops[index].workMinutes = nextDefaultMins;
+      }
+      renderAll();
+      showToast(`Material cambiado a ${nextType}`, 'info');
     }
 
     function updateStopCoordsFromText(index, rawCoords) {
@@ -1306,8 +1434,8 @@ document.addEventListener('click',function(event){
         else if (isLast) roleBadge = '<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-rose-100 text-rose-800">Fin</span>';
 
         const typeBadge = stop.supportType
-          ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-200 text-slate-800">${escapeHtml(stop.supportType)}</span>`
-          : '';
+          ? `<button type="button" onclick="toggleStopSupportType(${index})" title="Toca para cambiar entre Lona y Papel" class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-200 hover:bg-amber-200 text-slate-800 hover:text-amber-950 transition cursor-pointer">${escapeHtml(stop.supportType)} ↻</button>`
+          : `<button type="button" onclick="toggleStopSupportType(${index})" title="Toca para asignar Lona o Papel" class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 hover:bg-amber-200 text-slate-600 hover:text-amber-950 transition cursor-pointer">Lona/Papel ↻</button>`;
 
         const photoHtml = stop.photoUrl
           ? `
