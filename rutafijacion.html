@@ -357,14 +357,14 @@ document.addEventListener('click',function(event){
             </button>
           </div>
 
-          <form id="addStopForm" class="space-y-3">
+          <form id="addStopForm" novalidate="" class="space-y-3">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label for="stopNameInput" class="block text-xs font-bold text-slate-700 mb-1">Nº Valla y Ubicación</label>
                 <input id="stopNameInput" type="text" placeholder="Ej. 2620 (B) · N240 Junto CLH Lleida" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
               </div>
               <div>
-                <label for="combinedCoordsInput" class="block text-xs font-bold text-slate-700 mb-1">Pegar Lat, Lng juntas (rápido)</label>
+                <label for="combinedCoordsInput" class="block text-xs font-bold text-slate-700 mb-1">Pegar Lat, Lng juntas o enlace Maps (rápido)</label>
                 <input id="combinedCoordsInput" type="text" placeholder="Ej. 41.617260, 0.661946" class="w-full px-3 py-2 text-sm font-mono bg-blue-50/50 border border-blue-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
               </div>
             </div>
@@ -378,12 +378,12 @@ document.addEventListener('click',function(event){
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div>
-                <label for="latInput" class="block text-xs font-bold text-slate-700 mb-1">Latitud *</label>
-                <input id="latInput" type="number" step="any" required="" placeholder="41.617260" class="w-full px-3 py-2 text-sm font-mono bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <label for="latInput" class="block text-xs font-bold text-slate-700 mb-1">Latitud</label>
+                <input id="latInput" type="number" step="any" placeholder="41.617260" class="w-full px-3 py-2 text-sm font-mono bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
               </div>
               <div>
-                <label for="lngInput" class="block text-xs font-bold text-slate-700 mb-1">Longitud *</label>
-                <input id="lngInput" type="number" step="any" required="" placeholder="0.661946" class="w-full px-3 py-2 text-sm font-mono bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <label for="lngInput" class="block text-xs font-bold text-slate-700 mb-1">Longitud</label>
+                <input id="lngInput" type="number" step="any" placeholder="0.661946" class="w-full px-3 py-2 text-sm font-mono bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
               </div>
               <div>
                 <label for="supportTypeInput" class="block text-xs font-bold text-slate-700 mb-1">Material / Tipo</label>
@@ -639,7 +639,16 @@ document.addEventListener('click',function(event){
 
     function parseCombinedCoords(raw) {
       if (!raw) return null;
-      const cleaned = raw.replace(/[()[\]]/g, '').trim();
+      const text = String(raw).trim();
+      const pairMatch = text.match(/(-?\d{1,2}\.\d+)\s*[,;\s]+\s*(-?\d{1,3}\.\d+)/);
+      if (pairMatch) {
+        const lat = parseFloat(pairMatch[1]);
+        const lng = parseFloat(pairMatch[2]);
+        if (!isNaN(lat) && !isNaN(lng) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) {
+          return { lat: Number(lat.toFixed(6)), lng: Number(lng.toFixed(6)) };
+        }
+      }
+      const cleaned = text.replace(/[()[\]]/g, '').trim();
       const parts = cleaned.split(/[\s,;]+/).filter(Boolean);
       if (parts.length < 2) return null;
       const lat = parseFloat(parts[0]);
@@ -840,7 +849,7 @@ document.addEventListener('click',function(event){
         container.innerHTML = `
           <div class="text-center py-8 px-4 bg-slate-50 rounded-xl border border-dashed border-slate-300">
             <p class="text-sm font-semibold text-slate-600">Aún no hay vallas en la ruta</p>
-            <p class="text-xs text-slate-500 mt-1">Usa <strong>⚡ Conectar Cronos</strong> arriba para importar las vallas marcadas hoy, o añádelas manualmente.</p>
+            <p class="text-xs text-slate-500 mt-1">Usa <strong>⚡ Conectar Cronos</strong> arriba o pega las coordenadas juntas en el modo rápido.</p>
           </div>
         `;
         return;
@@ -1517,12 +1526,38 @@ document.addEventListener('click',function(event){
         showToast(`${extracted.length} vallas cargadas desde el texto pegado.`, 'success');
       });
 
+      const syncCombinedCoords = (val) => {
+        const coords = parseCombinedCoords(val);
+        if (coords) {
+          document.getElementById('latInput').value = coords.lat;
+          document.getElementById('lngInput').value = coords.lng;
+        }
+      };
+
+      document.getElementById('combinedCoordsInput').addEventListener('input', (e) => {
+        syncCombinedCoords(e.target.value);
+      });
+
+      document.getElementById('combinedCoordsInput').addEventListener('paste', (e) => {
+        setTimeout(() => syncCombinedCoords(e.target.value), 10);
+      });
+
       document.getElementById('addStopForm').addEventListener('submit', (e) => {
         e.preventDefault();
-        const lat = parseFloat(document.getElementById('latInput').value);
-        const lng = parseFloat(document.getElementById('lngInput').value);
+        const combinedVal = document.getElementById('combinedCoordsInput').value.trim();
+        let lat = parseFloat(String(document.getElementById('latInput').value).replace(',', '.'));
+        let lng = parseFloat(String(document.getElementById('lngInput').value).replace(',', '.'));
+
+        if ((isNaN(lat) || isNaN(lng)) && combinedVal) {
+          const coords = parseCombinedCoords(combinedVal);
+          if (coords) {
+            lat = coords.lat;
+            lng = coords.lng;
+          }
+        }
+
         if (isNaN(lat) || isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
-          showToast('Introduce una latitud y longitud válidas.', 'error');
+          showToast('Pega Lat, Lng juntas o escribe una latitud y longitud válidas.', 'error');
           return;
         }
         const name = document.getElementById('stopNameInput').value.trim();
