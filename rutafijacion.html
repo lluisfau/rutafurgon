@@ -563,44 +563,40 @@ document.addEventListener('click',function(event){
     function cropVallaPhotoFromScreenshot(img) {
       try {
         const canvas = document.createElement('canvas');
-        const cropY = Math.round(img.height * 0.45);
-        const cropH = Math.max(120, img.height - cropY);
         const maxW = 900;
         const scale = Math.min(1, maxW / img.width);
         canvas.width = Math.round(img.width * scale);
-        canvas.height = Math.round(cropH * scale);
+        canvas.height = Math.round(img.height * scale);
         const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, cropY, img.width, cropH, 0, 0, canvas.width, canvas.height);
-        return canvas.toDataURL('image/jpeg', 0.82);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        return canvas.toDataURL('image/jpeg', 0.85);
       } catch (e) {
         return '';
       }
     }
 
     /**
-     * Genera una versión ampliada (2.5x) en escala de grises y alto contraste
-     * de la zona superior de la captura (donde está la tabla de datos de Cronos)
-     * para evitar confusiones de dígitos pequeños (ej. 209 vs 200) y tildes (Julià).
+     * Genera una versión ampliada (2.2x) en escala de grises nitida
+     * de toda la captura para que el OCR lea tanto la tabla superior
+     * como las coordenadas (Latitud/Longitud) aunque esten mas abajo.
      */
     function buildEnhancedTableOcrCanvas(img) {
-      const tableHeight = Math.min(img.height, Math.round(img.height * 0.65));
-      const targetWidth = Math.max(1800, Math.round(img.width * 2.4));
+      const targetWidth = Math.max(1800, Math.round(img.width * 2.2));
       const scale = targetWidth / img.width;
       const canvas = document.createElement('canvas');
       canvas.width = targetWidth;
-      canvas.height = Math.round(tableHeight * scale);
+      canvas.height = Math.round(img.height * scale);
       const ctx = canvas.getContext('2d');
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(img, 0, 0, img.width, tableHeight, 0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
       try {
         const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
         const data = imageData.data;
         for (let i = 0; i < data.length; i += 4) {
           const gray = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
-          // Realce de contraste lineal suave preservando tildes y curvas de números (9 vs 0)
-          const contrasted = Math.min(255, Math.max(0, (gray - 128) * 1.65 + 135));
+          const contrasted = Math.min(255, Math.max(0, (gray - 128) * 1.35 + 132));
           data[i] = contrasted;
           data[i + 1] = contrasted;
           data[i + 2] = contrasted;
@@ -639,7 +635,9 @@ document.addEventListener('click',function(event){
     function parseCronosOcrText(rawText) {
       const normalized = (rawText || '')
         .replace(/\r/g, '\n')
-        .replace(/(\d)\s*[.,]\s*(\d)/g, '$1.$2')
+        .replace(/(\d)\s*[.,·•]\s*(\d)/g, '$1.$2')
+        .replace(/\b(4[0-3]|3[5-9])\s+(\d{4,7})\b/g, '$1.$2')
+        .replace(/\b(-?[0-4])\s+(\d{4,7})\b/g, '$1.$2')
         .replace(/\b[Oo]\.(\d{3,})/g, '0.$1');
 
       const lines = normalized.split('\n').map((l) => l.trim()).filter(Boolean);
@@ -1217,7 +1215,7 @@ document.addEventListener('click',function(event){
         const inlinePhotoPreviewHtml = (stop.thumbUrl || stop.photoUrl)
           ? `
             <div onclick="openPhotoViewer(${index})" class="cursor-pointer group relative overflow-hidden rounded-xl border border-slate-300 bg-slate-900">
-              <img src="${stop.thumbUrl || stop.photoUrl}" alt="Foto valla" class="w-full h-40 sm:h-48 object-cover group-hover:opacity-90 transition" />
+              <img src="${stop.photoUrl || stop.thumbUrl}" alt="Foto valla" class="w-full max-h-64 object-contain mx-auto group-hover:opacity-90 transition" />
               <span class="absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-slate-950/80 text-white text-[11px] font-bold">
                 🔍 Tocar para ampliar
               </span>
