@@ -1172,24 +1172,55 @@ document.addEventListener('click',function(event){
 
       const totalJourneyMin = totalDriveMin + totalWorkMin;
 
-      document.getElementById('statStops').textContent = state.stops.length;
-      document.getElementById('statDistance').textContent = `${totalKm.toFixed(1)} km`;
-      document.getElementById('statDriveTime').textContent = formatMinutes(totalDriveMin);
-      document.getElementById('statWorkTime').textContent = formatMinutes(totalWorkMin);
-      document.getElementById('statTotalTime').textContent = formatMinutes(totalJourneyMin);
-      document.getElementById('statEndTime').textContent =
-        state.stops.length > 0 ? addMinutesToTimeStr(state.startTime, totalJourneyMin) : '--:--';
+      const statStopsEl = document.getElementById('statStops');
+      const statDistanceEl = document.getElementById('statDistance');
+      const statDriveTimeEl = document.getElementById('statDriveTime');
+      const statWorkTimeEl = document.getElementById('statWorkTime');
+      const statTotalTimeEl = document.getElementById('statTotalTime');
+      const statEndTimeEl = document.getElementById('statEndTime');
 
-      renderStopsList(trafficFactor);
-      renderMap();
-      renderGoogleMapsLinks();
-      updateGpsUiTelemetry();
-      persistActiveSession();
+      if (statStopsEl) statStopsEl.textContent = state.stops.length;
+      if (statDistanceEl) statDistanceEl.textContent = `${totalKm.toFixed(1)} km`;
+      if (statDriveTimeEl) statDriveTimeEl.textContent = formatMinutes(totalDriveMin);
+      if (statWorkTimeEl) statWorkTimeEl.textContent = formatMinutes(totalWorkMin);
+      if (statTotalTimeEl) statTotalTimeEl.textContent = formatMinutes(totalJourneyMin);
+      if (statEndTimeEl) {
+        statEndTimeEl.textContent =
+          state.stops.length > 0 ? addMinutesToTimeStr(state.startTime, totalJourneyMin) : '--:--';
+      }
+
+      try {
+        renderStopsList(trafficFactor);
+      } catch (err) {
+        console.error('Error renderizando paradas:', err);
+      }
+      try {
+        renderMap();
+      } catch (err) {}
+      try {
+        renderGoogleMapsLinks();
+      } catch (err) {}
+      try {
+        updateGpsUiTelemetry();
+      } catch (err) {}
+      try {
+        persistActiveSession();
+      } catch (err) {}
+    }
+
+    function escapeAttr(val) {
+      return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
     }
 
     function renderStopsList(trafficFactor = 1) {
       const container = document.getElementById('stopsListContainer');
-      if (state.stops.length === 0) {
+      if (!container) return;
+
+      if (!Array.isArray(state.stops) || state.stops.length === 0) {
         container.innerHTML = `
           <div class="text-center py-8 px-4 bg-slate-50 rounded-xl border border-dashed border-slate-300">
             <p class="text-sm font-semibold text-slate-600">Aún no hay vallas en la ruta</p>
@@ -1203,21 +1234,24 @@ document.addEventListener('click',function(event){
       let legIdx = 0;
       let html = '';
 
-      state.stops.forEach((stop, index) => {
+      state.stops.forEach((rawStop, index) => {
+        const stop = rawStop && typeof rawStop === 'object' ? rawStop : {};
+        const latNum = Number(stop.lat);
+        const lngNum = Number(stop.lng);
+        const hasValidCoords = !stop.missingCoords && !isNaN(latNum) && !isNaN(lngNum) && (latNum !== 0 || lngNum !== 0);
         const isFirst = index === 0;
         const isLast = index === state.stops.length - 1 && !state.roundTrip;
-        const hasValidCoords = !stop.missingCoords && (stop.lat !== 0 || stop.lng !== 0);
 
-        if (index > 0 && hasValidCoords && state.legs[legIdx]) {
+        if (index > 0 && hasValidCoords && state.legs && state.legs[legIdx]) {
           const leg = state.legs[legIdx];
           legIdx++;
-          const legDriveMin = leg.baseDurationMin * trafficFactor;
+          const legDriveMin = (Number(leg.baseDurationMin) || 0) * trafficFactor;
           elapsedMin += legDriveMin;
           html += `
             <div class="flex items-center justify-center gap-2 py-1 text-[11px] font-semibold text-slate-500">
               <span class="h-px flex-1 bg-slate-200"></span>
               <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
-                ↓ ${leg.distanceKm.toFixed(1)} km · ${formatMinutes(legDriveMin)} conducción
+                ↓ ${(Number(leg.distanceKm) || 0).toFixed(1)} km · ${formatMinutes(legDriveMin)} conducción
               </span>
               <span class="h-px flex-1 bg-slate-200"></span>
             </div>
@@ -1225,19 +1259,23 @@ document.addEventListener('click',function(event){
         }
 
         const arrivalStr = addMinutesToTimeStr(state.startTime, elapsedMin);
-        elapsedMin += Number(stop.workMinutes) || 0;
+        const workMinsTotal = Math.max(0, Number(stop.workMinutes) || 0);
+        elapsedMin += workMinsTotal;
         const departureStr = addMinutesToTimeStr(state.startTime, elapsedMin);
 
-        const wHours = Math.floor((stop.workMinutes || 0) / 60);
-        const wMins = (stop.workMinutes || 0) % 60;
-        const singleGmapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${stop.lat},${stop.lng}&travelmode=driving`;
+        const wHours = Math.floor(workMinsTotal / 60);
+        const wMins = workMinsTotal % 60;
+        const singleGmapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${latNum},${lngNum}&travelmode=driving`;
+
+        const displayVallaNumber = stop.vallaNumber || stop.name || `${index + 1}`;
+        const displayCity = stop.city || '';
 
         let roleBadge = '<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-blue-100 text-blue-800">Valla</span>';
         if (isFirst) roleBadge = '<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800">Origen</span>';
         else if (isLast) roleBadge = '<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-rose-100 text-rose-800">Fin</span>';
 
         const typeBadge = stop.supportType
-          ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-200 text-slate-800">${stop.supportType}</span>`
+          ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-200 text-slate-800">${escapeAttr(stop.supportType)}</span>`
           : '';
 
         const cronosPhotoBtn = stop.photoUrl
@@ -1249,7 +1287,7 @@ document.addEventListener('click',function(event){
             <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800 block">🎨 Creatividad a poner</span>
             <input
               type="text"
-              value="${(stop.newCreatividad || '').replace(/"/g, '&quot;')}"
+              value="${escapeAttr(stop.newCreatividad || '')}"
               placeholder="Se rellena al subir el listado (o escribe aquí si hace falta)"
               onchange="state.stops[${index}].newCreatividad = this.value.trim(); persistActiveSession();"
               class="w-full font-extrabold text-slate-900 placeholder:font-normal placeholder:text-slate-400 bg-white/80 px-2.5 py-1.5 rounded border border-emerald-200 focus:outline-none focus:border-emerald-600"
@@ -1262,7 +1300,7 @@ document.addEventListener('click',function(event){
             <span class="font-bold text-emerald-900 shrink-0">📍 Población:</span>
             <input
               type="text"
-              value="${(stop.city || '').replace(/"/g, '&quot;')}"
+              value="${escapeAttr(displayCity)}"
               placeholder="Población de Cronos..."
               onchange="state.stops[${index}].city = fixCommonCatalanOcrCityTypos(this.value); persistActiveSession(); renderGoogleMapsLinks();"
               class="w-full font-bold text-slate-900 bg-transparent border-b border-transparent hover:border-emerald-300 focus:border-emerald-600 focus:outline-none px-1 text-right"
@@ -1275,10 +1313,10 @@ document.addEventListener('click',function(event){
             <span class="font-extrabold text-indigo-900">Nº Valla:</span>
             <input
               type="text"
-              value="${(stop.vallaNumber || '').replace(/"/g, '&quot;')}"
+              value="${escapeAttr(displayVallaNumber)}"
               placeholder="Ej. 1285"
               onchange="state.stops[${index}].vallaNumber = this.value.trim(); persistActiveSession(); renderGoogleMapsLinks();"
-              class="w-24 font-extrabold text-indigo-950 bg-transparent border-b border-transparent hover:border-indigo-300 focus:border-indigo-600 focus:outline-none px-0.5"
+              class="w-28 font-extrabold text-indigo-950 bg-transparent border-b border-transparent hover:border-indigo-300 focus:border-indigo-600 focus:outline-none px-0.5"
             />
           </div>
         `;
@@ -1342,7 +1380,7 @@ document.addEventListener('click',function(event){
                 ? `
                   <div class="rounded-xl overflow-hidden border border-slate-200 bg-white relative group">
                     <img
-                      src="${stop.thumbUrl || stop.photoUrl}"
+                      src="${escapeAttr(stop.thumbUrl || stop.photoUrl)}"
                       alt="Captura de valla"
                       onclick="openPhotoViewer(${index})"
                       class="w-full max-h-56 object-contain bg-slate-100 cursor-pointer"
@@ -1364,7 +1402,7 @@ document.addEventListener('click',function(event){
 
             <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600 pt-1.5 border-t border-slate-200/70">
               <div class="font-mono text-[11px] bg-white px-2 py-1 rounded-md border border-slate-200">
-                ${hasValidCoords ? `${stop.lat}, ${stop.lng}` : 'Sin coordenadas'}
+                ${hasValidCoords ? `${latNum}, ${lngNum}` : 'Sin coordenadas'}
               </div>
 
               <div class="flex items-center gap-2">
@@ -1385,16 +1423,16 @@ document.addEventListener('click',function(event){
         `;
       });
 
-      if (state.roundTrip && state.legs[legIdx]) {
+      if (state.roundTrip && state.legs && state.legs[legIdx]) {
         const retLeg = state.legs[legIdx];
-        const retMin = retLeg.baseDurationMin * trafficFactor;
+        const retMin = (Number(retLeg.baseDurationMin) || 0) * trafficFactor;
         elapsedMin += retMin;
         const backTime = addMinutesToTimeStr(state.startTime, elapsedMin);
         const originLabel = formatStopShortLabel(state.stops[0]) || 'Origen';
         html += `
           <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs flex flex-wrap items-center justify-between gap-2">
-            <span class="font-bold text-amber-900">↩ Regreso al origen (${originLabel})</span>
-            <span class="font-semibold text-amber-800">${retLeg.distanceKm.toFixed(1)} km · ${formatMinutes(retMin)} · Llegada final: <strong>${backTime}</strong></span>
+            <span class="font-bold text-amber-900">↩ Regreso al origen (${escapeAttr(originLabel)})</span>
+            <span class="font-semibold text-amber-800">${(Number(retLeg.distanceKm) || 0).toFixed(1)} km · ${formatMinutes(retMin)} · Llegada final: <strong>${backTime}</strong></span>
           </div>
         `;
       }
